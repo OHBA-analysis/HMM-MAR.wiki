@@ -42,5 +42,9 @@ In the parametric case, we can use the MAR coefficients as returned by the model
 
 In the non-parametric case, we instead take advantage of the inferred HMM state time courses as temporal windows for estimating the state-specific spectral properties using a weighted version of the multitaper.
 
-In general, because of its benefits in terms of accuracy and robustness, and the fact that we need to specify the order _P_ in the parametric case, the non-parametric method is recommended unless there is a strong frequency component on the state time courses themselves, in which case the spectral content of the state time courses can contaminate the final estimation. To verify this, the same tools can be used on the state time courses to inspect for possible peaks in their spectrum. 
+In general, because of its benefits in terms of accuracy and robustness, and the fact that we need to specify the order _P_ in the parametric case, the non-parametric method is recommended unless there is a strong frequency component on the state time courses themselves, in which case the spectral content of the state time courses can contaminate the final estimation. To verify this, the same multitaper tool can be used on the state time courses to inspect for possible peaks in their spectrum. 
+
+### Semisupervised learning
+
+![Network](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/SupervisedLearning.png)
 
