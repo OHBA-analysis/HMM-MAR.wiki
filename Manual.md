@@ -6,7 +6,7 @@ The estimation of the HMM-MAR model is done through the function _hmmmar()_
 
 Input arguments
 
-* _X_: a (no. of time points X no. of channels) matrix containing the time series 
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
 * _T_: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
 * _options_: a structure with the HMM-MAR training options (see below for further specification)
 
