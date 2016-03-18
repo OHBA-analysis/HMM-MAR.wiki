@@ -20,5 +20,13 @@ Output arguments
 * residuals: if the model is trained on the residuals (which happens if some of the connections have been clamped to a global value so that they do not drive the states), the value of such residuals
 * fehist: historial of the free energy, with one element per iteration of the variational inference.
 
+The structure _options_ has, or can have, the following fields: 
+
+* K: maximum number of HMM states (mandatory, with no default)
+* Fs: Sampling frequency (default to 1) 
+* covtype: choice of the covariance matrix of the noise 
+** hola 
+* order: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
+
 
 **Semisupervised prediction** is done using the standard _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
