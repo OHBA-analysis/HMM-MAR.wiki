@@ -47,5 +47,19 @@ The structure _options_ has, or can have, the following fields:
 * **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
+### Semisupervised estimation
 
-**Semisupervised prediction** is done using the standard _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
+Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
+
+### Estimation of the state time courses and Viterbi path
+
+Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the functions 
+
+`[Gamma,Gammasum,Xi,LL,scale,B] = hsinference(data,T,hmm)
+vpath = hmmdecode(X,T,hmm)`
+
+Input arguments
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_options_**: a structure with the HMM-MAR training options (see below for further specification)
