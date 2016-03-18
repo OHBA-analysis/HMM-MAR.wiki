@@ -36,7 +36,7 @@ Because of the MAR correspondence with the frequency domain, the state segmentat
 The estimation of these quantities can be done by one of these two methods:
 
 1. A parametric estimation, using the MAR coefficients.
-2. A nonparametric estimation, using a novel statewise version of the multitaper introduced [here](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+2. A nonparametric estimation, using a novel statewise version of the multitaper introduced in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
 In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they has been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation, i.e. using lags (_t-1_,_t-2_,...,_t-P_). This is the default behaviour of the toolbox. 
 
@@ -52,3 +52,6 @@ In the figure, the coloured segment represents a periods of time where the state
 
 ![semisupervised](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/SupervisedLearning.png)
 
+### Sign ambiguity
+
+Source-localised MEG recordings suffer from an undesirable proper- ty: the equivalent current dipole model used in many source reconstruction techniques (e.g., beamforming) is unable to distinguish the polarity of a dipolar source, given that a dipole with a particular orientation will generate the same magnetic field pattern at the sensor array as one with the same orientation but opposite polarity. As such, the signs of the estimated source–space time course are arbitrary across cortical locations and across different recording sessions or subjects. As a result, the covariance between a pair of time courses may be positive in certain sessions, and negative in other sessions. This means that data from different sessions subjects cannot be straightforwardly compared or averaged at the group level. Whereas this does not present a problem when we use the amplitude envelope of the signals (Baker et al., 2014), this is a potential issue for MAR models, where we want to work with raw time courses.
