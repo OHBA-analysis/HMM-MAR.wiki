@@ -1,18 +1,5 @@
-[[HMM-MAR model estimation|hmmmar]]
+### HMM-MAR model estimation
 
+The estimation of the HMM-MAR model is done through the function _hmmmar()_
 
-
-asd
-as
-das
-dsa
-sa
-d
-asd
-asd
-sad
-as
-das
-
-
-<a name="hmmmar">HMM-MAR model estimation</a>
+`function [hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (data,T,options)`
