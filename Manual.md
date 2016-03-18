@@ -39,7 +39,10 @@ The structure _options_ has, or can have, the following fields:
 * **_initcyc_**: maximum number of optimisation cycles in the initialisation algorithm, per repetition (default is 100).
 * **_repetitions_**: The variational inference algorithm is not guaranteed to find the global best solution; a potential solution to skip local minima is to run the algorithm more than once by specifying _repetitions_ higher than 1 and keep the one with the best free energy (default to 1). 
 * **_Gamma_**: initial estimate for the states probabilities; if provided the initialisation procedure will not be run (optional)
+* **_hmm_**: initial estimate for the HMM-MAR structure; it is typically used as a warm restart using the output of a previous run as a starting point. 
 * **_updateGamma_**: If 0, the posterior state probabilities are left fixed to the initial value, which needs to be specified by parameter _Gamma_ (default to 1). 
 * **_decodeGamma_**: if 1, the Viterbi algorithm will be run at the end of the traning to provide the Viterbi path in the output argument _vpath_ (default to 1). 
+* **_verbose_**: whether to show algorithm progress (default to 1). 
+
 
 **Semisupervised prediction** is done using the standard _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
