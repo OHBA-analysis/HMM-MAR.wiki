@@ -24,14 +24,16 @@ The structure _options_ has, or can have, the following fields:
 
 * **_K_**: maximum number of HMM states (mandatory, with no default).
 * **_Fs_**: Sampling frequency (default to 1). 
-* **_covtype_**: choice of the covariance matrix of the noise; "full" to have a full covariance matrix for each state (with off-diagonal elements different from zero), "uniquefull" to have one full covariance matrix for all states, "diag" to have a diagonal full covariance matrix for each state, and "uniquediag" to have one diagonal covariance matrix for all states (default to "full").
 * **_order_**: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
 * **_timelag_**: the lapse between lags; for example, _timelag==2_ skips one sample for each sample that is taken, time_lag=3 skips 2, etc (default to 1). 
 * **_exptimelag_**: base for the exponential spacing of regressor samples. Samples are spaced by _round(exptimelags^n)_ with n=0,1,2, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_.
 * **_orderoffset_**: offset to set the starting lag. For example, assuming _order==4_ and _timelag==1_, we will use lags {1,2,3,4} for _orderoffset=0_, or lags {3,4,5,6} for _orderoffset==2_. This parameter becomes particularly useful in situations of strong autocorrelations, as for example in MEG (default to 0).
+* **_covtype_**: choice of the covariance matrix of the noise; "full" to have a full covariance matrix for each state (with off-diagonal elements different from zero), "uniquefull" to have one full covariance matrix for all states, "diag" to have a diagonal full covariance matrix for each state, and "uniquediag" to have one diagonal covariance matrix for all states (default to "full").
+* **_zeromean_**: if 1, the mean of the time series will not be used to drive the states (default to 1 if order is higher than 0, and 0 otherwise). 
 * **_DirichletDiag_**: value of the diagonal of the prior of the transition probability matrix; the higher, the more persistent the states will be (default to 2).  
 * **_symmetricprior_**: if 1, the prior for the autoregressive coefficients relative to the relation from channel _j_ to channel _i_ is the same than the prior for the autoregressive coefficients modelling the relation from channel _i_ to channel _j_  (default to 1).
 * **_S_**: a (no. of channels X no. of channels matrix), defining which autoregression coefficients are to be modelled and how. If the position (i,j) is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of S are -1, then the model would be an ensemble of unrelated AR models). If the position (i,j) is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position (i,j) is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1).
+* **_dropstates_**: if 1, states whose fractional occupancy falls below a given threshold are eliminated from the model; if 0, they are kept but they are not updated anymore (default to 1).
 * **_tol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for the algorithm to stop (default to 1E-5).
 * **_cyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _tol_ is reached. (Default to 1000).
 * **_inittype_**: "GMM" for Gaussian Mixture model initialisation, "hmmmar" for HMM-MAR initialisation or "random" for random initialisation. (default to "hmmmar" if _order_ is higher than 0, and "GMM" otherwise).
@@ -42,6 +44,7 @@ The structure _options_ has, or can have, the following fields:
 * **_hmm_**: initial estimate for the HMM-MAR structure; this is typically used as a warm restart using the output of a previous run as a starting point. 
 * **_updateGamma_**: If 0, the posterior state probabilities are left fixed to the initial value, which needs to be specified by parameter _Gamma_ (default to 1). 
 * **_decodeGamma_**: if 1, the Viterbi algorithm will be run at the end of the traning to provide the Viterbi path in the output argument _vpath_ (default to 1). 
+* **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
 
