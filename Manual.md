@@ -55,11 +55,19 @@ Semisupervised prediction is also done using the _hmmmar()_ function, but the fi
 
 Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the functions 
 
-    [Gamma,Gammasum,Xi,LL,scale,B] = hsinference(data,T,hmm) 
-    vpath = hmmdecode(X,T,hmm)
+    [Gamma,Gammasum,Xi] = hsinference(X,T,hmm) 
+    [vpath] = hmmdecode(X,T,hmm)
 
 Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_data_**: with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
 * **_options_**: a structure with the HMM-MAR training options (see below for further specification)
+
+Output arguments
+
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, Gamma has less rows than X because the first _order_ time points of each trial do not have an associated state time course estimation. 
+* **_Gammasum_**: a (no. of trials X no. of states) matrix containing the state fractional occupancy per trial.
+* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
+* **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
