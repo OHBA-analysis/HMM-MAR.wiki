@@ -26,11 +26,21 @@ The HMM-MAR toolbox allows for clamping certain connections to a certain global 
 
 ### Spectral description of the states
 
-Because of the MAR correspondence with the frequency domain, the state segmentation is driven by the spectral content of each separate channel and the spectral relations between channels. Once the HMM-MAR model is trained and we have the state time courses, we can estimate the spectral content of the model following one of these two methods:
+Because of the MAR correspondence with the frequency domain, the state segmentation is driven by the spectral content of each separate channel and the spectral relations between channels. Once the HMM-MAR model is trained and we have the state time courses, we can estimate the spectral content of the model, including the following measures
+
+* Power spectral density
+* Coherence
+* Partial directed coherence
+* Phase 
+
+The estimation of these quantities can be done by one of these two methods:
 
 1. A parametric estimation, using the MAR coefficients.
 2. A nonparametric estimation, using a novel statewise version of the multitaper introduced [here](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
 In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they has been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation, i.e. using lags (_t-1_,_t-2_,...,_t-P_). This is the default behaviour of the toolbox. 
 
-In the non-parametric case
+In the non-parametric case, we instead take advantage of the inferred HMM state time courses as temporal windows for estimating the state-specific spectral properties using a weighted version of the multitaper.
+
+In general, because of its benefits in terms of accuracy and robustness, and the fact that we need to specify the order _P_ in the parametric case, the non-parametric method is recommended unless there is a strong frequency component on the state time courses themselves, in which case the spectral content of the state time courses can contaminate the final estimation. To verify this, the same tools can be used on the state time courses to inspect for possible peaks in their spectrum. 
+
