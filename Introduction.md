@@ -10,14 +10,14 @@ HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segm
 HMM-MAR only requires Matlab and is experimental software.
 
 ***
-# Documentation index
+### Documentation index
 
 1. Introduction
 2. Theory
 3. User Guide
 4. Examples
 
-# References
+### References
 
 The main reference for the HMM-MAR is 
 
