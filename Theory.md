@@ -52,7 +52,7 @@ In the figure, the coloured segment represents a periods of time where the state
 
 ![semisupervised](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/SupervisedLearning.png)
 
-### Sign ambiguity
+### Sign disambiguity
 
 Source-localised MEG recordings suffer from an undesirable property: the equivalent current dipole model used in many source reconstruction techniques (e.g., beamforming) is unable to distinguish the polarity of a dipolar source, given that a dipole with a particular orientation will generate the same magnetic field pattern at the sensor array as one with the same orientation but opposite polarity. As such, the signs of the estimated source–space time course are arbitrary across cortical locations and across different recording sessions or subjects. As a result, the covariance between a pair of time courses may be positive in certain sessions, and negative in other sessions. This means that data from different sessions subjects cannot be straightforwardly compared or averaged at the group level. Whereas this does not present a problem when we use the amplitude envelope of the signals [(Baker et al., 2014)](http://elifesciences.org/content/3/e01867v1/abstract), this is a potential issue for MAR models, where we want to work with raw time courses.
 
