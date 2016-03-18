@@ -12,7 +12,7 @@ HMM-MAR only requires Matlab and is experimental software.
 ***
 ### Documentation index
 
-1. [Introduction](https://github.com/OHBA-analysis/HMM-MAR/wiki/Introduction)
+1. [Introduction](https://github.com/OHBA-analysis/HMM-MAR/wiki/Home)
 2. [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory)
 3. User Guide
 4. Examples
