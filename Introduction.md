@@ -17,6 +17,7 @@ HMM-MAR only requires Matlab and is experimental software.
 3. User Guide
 4. Examples
 
+***
 ### References
 
 The main reference for the HMM-MAR is 
