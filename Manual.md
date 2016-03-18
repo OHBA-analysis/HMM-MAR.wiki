@@ -55,7 +55,7 @@ Semisupervised prediction is also done using the _hmmmar()_ function, but the fi
 
 Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the functions 
 
-`[Gamma,Gammasum,Xi,LL,scale,B] = hsinference(data,T,hmm) \\
+`[Gamma,Gammasum,Xi,LL,scale,B] = hsinference(data,T,hmm) //
 vpath = hmmdecode(X,T,hmm)`
 
 Input arguments
