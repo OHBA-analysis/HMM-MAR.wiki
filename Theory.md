@@ -46,7 +46,9 @@ In general, because of its benefits in terms of accuracy and robustness, and the
 
 ### Semisupervised learning
 
-So far, we have described the HMM-MAR in a completely unsupervised setting. An alternative use for the toolbox is about prediction. The method could be used in the situation where we have pre-specified the value of the hidden state for segments of the time series, so that this remained fixed all through the learning process. In a typical application we would have labelled and unlabelled trials, the objective being to assign labels to the unlabelled ones. This can considered a case of semi-supervised learning and is of potential interest, for instance, in the field of brain–computer interfaces
+So far, we have described the HMM-MAR in a completely unsupervised setting. An alternative use for the toolbox is about prediction. The method could be used in the situation where we have pre-specified the value of the hidden state for segments of the time series, so that this remained fixed all through the learning process. In a typical application we would have labelled and unlabelled trials, the objective being to assign labels to the unlabelled ones. This can considered a case of semi-supervised learning and is of potential interest, for instance, in the field of brain–computer interfaces. 
+
+In the figure, the coloured segment represents a periods of time where the states have been fixed, each colour being a different state, and the uncoloured part the segment where the HMM-MAR will estimate the state time courses.
 
 ![semisupervised](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/SupervisedLearning.png)
 
