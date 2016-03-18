@@ -10,7 +10,17 @@ We provide a full Bayesian formulation of the model, where every element of the 
 
 ### MAR parametrisation
 
-MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_).
+MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). Depending on the type of data, this is not necessarily the best parametrisation. For example, in the case of MEG data, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. To get around this issue, we can 
+
+* use an initial offset _P0_ so that the first lag is P0+1. 
+* use a lapse L higher than 1, so that the MAR model uses lags (_t-1_,t-2L,t-3L,...,t-P_)
+* use an exponential lapse, so that the separation between lags is exponential, and we concentrate more statistical power on the lags with more information, 
+
+In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. We recommend to start to start with the default, complete parametrisation, and then start by increasing _P0_ to a low value (1 or 2) and playing with a few values of the linear lapse _L_. The use of the free energy (described below) as an automatic model selection criterion is also an option. 
+
+### Targeting specific connections
+
+The HMM-MAR toolbox allows for clamping certain connections to a certain global value so that they do not drive the state transitions. This can be used for investigating the transient dynamics of a particular set of connections. For example, we can force the HMM dynamics to be driven by just the PSD by setting to zero the cross-channel connections, or we can focus on coherence modulations by holding the diagonal elements of the autoregression coefficient matrices to a fixed maximum likelihood value. 
 
 ### Spectral description of the states
 
@@ -19,6 +29,6 @@ Because of the MAR correspondence with the frequency domain, the state segmentat
 1. A parametric estimation, using the MAR coefficients.
 2. A nonparametric estimation, using a novel statewise version of the multitaper introduced [here](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
-In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they has been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation (using lags 1,2,...,order). This is the default behaviour of the toolbox. 
+In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they has been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation, i.e. using lags (_t-1_,_t-2_,...,_t-P_). This is the default behaviour of the toolbox. 
 
 In the non-parametric case
