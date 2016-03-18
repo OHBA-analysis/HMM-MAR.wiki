@@ -24,6 +24,14 @@ The HMM-MAR toolbox allows for clamping certain connections to a certain global 
 
 ![Network](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/Network.png)
 
+
+### Model selection
+
+In order to determine the number of HMM states, _K_, a possible strategy is to fix the maximum number, and then the Bayesian inference process can discard some of them if there is insufficient evidence to support their presence in the data. The free energy, a quantity that approximates the model evidence, can also be used to choose _K_. For the other parameters (such as the order) we can utilise the free energy or cross-validation, where we first run the model for part of the data and, then, we would estimate the state time courses for the left-out data (without modifying the states) and obtain the data likelihood. Note that cross-validation cannot be used to choose the number of states, because, considering the model has more states to choose from at each time point, it will always choose the solution with the highest _K_. 
+
+The toolbox provides functions for both computing the free energy and perform cross-validation.
+
+
 ### Spectral description of the states
 
 Because of the MAR correspondence with the frequency domain, the state segmentation is driven by the spectral content of each separate channel and the spectral relations between channels. Once the HMM-MAR model is trained and we have the state time courses, we can estimate the spectral content of the model, including the following measures
