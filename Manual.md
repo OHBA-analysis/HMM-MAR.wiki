@@ -24,9 +24,13 @@ The structure _options_ has, or can have, the following fields:
 
 * K: maximum number of HMM states (mandatory, with no default)
 * Fs: Sampling frequency (default to 1) 
-* covtype: choice of the covariance matrix of the noise 
-** hola 
+* covtype: choice of the covariance matrix of the noise; _full_ to have a full covariance matrix for each state, _uniquefull_ to have one full covariance matrix for all states, _diag_ to have a diagonal full covariance matrix for each state, and _uniquediag_ to have one diagonal covariance matrix for all states (default to _full_)
 * order: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
+* timelag: the lapse between lags; for example, timelag==2 skips one sample for each sample that is taken, time_lag=3 skips 2, etc (default to 1) 
+* exptimelag: base for the exponential spacing of regressor samples. Samples are spaced by round(exptimelags^n) with n=0,1,2, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_.
+
+how many points to skip when regressing on the past, e.g. timelag=2 skips one sample for each sample that is taken, time_lag=3 skips 2, etc… if timelag>1, order represents how far in time the MAR model looks at. For example: with order 5 and timelag=2, the MAR regression will use samples -1, -3 and -5 (provided the present sample is represented by 0). Default = 1.
+* orderoffset: 
 
 
 **Semisupervised prediction** is done using the standard _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
