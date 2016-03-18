@@ -1,4 +1,4 @@
-HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segment multivariate time series into states that are characterised by their unique spectral properties. In the context of neuroscience applications, it can be used on both resting and task data. The toolbox comprises a number of additional features:
+HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segment multivariate time series into states that are characterised by their unique quasi-stationary spectral properties. In the context of neuroscience applications, it can be used on both resting and task data. The toolbox comprises a number of additional features:
 
 * Estimation of the spectral properties for each state, using either a parametric (MAR) or a non-parametric approach (statewise multitaper).
 * Semi-supervised prediction of events.
@@ -22,6 +22,6 @@ HMM-MAR only requires Matlab and is experimental software.
 
 The main reference for the HMM-MAR is 
 
-_Diego Vidaurre, Andrew Quinn, David Dupret, Alvaro Tejero-Cantero. [Spectrally resolved fast transient brain states in electrophysiological data](http://www.sciencedirect.com/science/article/pii/S1053811915010691). NeuroImage. Volume 126, 1 February 2016, Pages 81–95._
+_Diego Vidaurre, Andrew J. Quinn, Adam P. Baker, David Dupret, Alvaro Tejero-Cantero and Mark W. Woolrich [Spectrally resolved fast transient brain states in electrophysiological data](http://www.sciencedirect.com/science/article/pii/S1053811915010691). NeuroImage. Volume 126, 1 February 2016, Pages 81–95._
 
 The paper describing an efficient inference method for big amounts of data is currently work in progress, but will be referenced here soon. 
