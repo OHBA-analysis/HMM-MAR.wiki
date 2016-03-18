@@ -7,3 +7,18 @@ HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segm
 * Simulation of HMM-MAR models and data from these models. 
 * Sign disambiguation for source reconstructed M/EEG data.
 
+HMM-MAR only requires Matlab and is experimental software.
+
+***
+# Documentation index
+
+1. Introduction
+2. Theory
+3. User Guide
+4. Examples
+
+# References
+
+The main reference for the HMM-MAR is 
+
+_Diego Vidaurre, Andrew Quinn, David Dupret, Alvaro Tejero-Cantero. [Spectrally resolved fast transient brain states in electrophysiological data]<http://www.sciencedirect.com/science/article/pii/S1053811915010691>. NeuroImage. Volume 126, 1 February 2016, Pages 81–95.
