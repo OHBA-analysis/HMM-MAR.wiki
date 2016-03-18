@@ -1,0 +1,3 @@
+HMM-MAR produces a probabilistic segmentation of (possibly multichannel) data into states that are driven and characterised by their time and spectral signature. The inference procedure simultaneously estimates when the states happen and what are the parameters describing their probability distribution. This section aims to provide a short theoretical introduction about how this is done and what it can be done with the products of this segmentation. For a more detailed description, please refer to the published [paper](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+
+The HMM-MAR has to  
