@@ -68,4 +68,4 @@ In the HMM-MAR toolbox, the sign of each brain area is based on the assumption t
 
 ![signflipping](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/signflipping.png)
 
-To achieve further robustness, we can include the autocovariance matrices (for a certain number of lags) into the loss function, at the expense of some computation time. 
+To achieve further robustness, we can include the lagged autocovariance matrices (for a certain number of lags) into the loss function, at the expense of some computation time. 
