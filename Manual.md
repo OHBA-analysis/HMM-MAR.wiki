@@ -173,11 +173,11 @@ Output arguments
 * **_fit.state(k).pcoh_**: (Nf x no. of channels x no. of channels) Partial Coherence matrix
 * **_fit.state(k).pdc_**: (Nf x no. of channels x no. of channels) Baccala's Partial Directed Coherence
 * **_fit.state(k).phase_**: (Nf x no. of channels x no. of channels) Phase matrix
-* **_fit.state(k).psderr_**: interval of confidence for the cross-spectral density (2 x Nf x no. of channels x no. of channels)
-* **_fit.state(k).coherr_**: interval of confidence for the coherence (2 x Nf x no. of channels x no. of channels)
-* **_fit.state(k).pcoherr_**: interval of confidence for the partial coherence (2 x Nf x no. of channels x no. of channels)
-* **_fit.state(k).pdcerr_**: interval of confidence for the partial directed coherence (2 x Nf x no. of channels x no. of channels)
-* **_fit.state(k).f: (Nf x 1) Frequency vector
+* **_fit.state(k).psderr_**: (2 x Nf x no. of channels x no. of channels)interval of confidence for the cross-spectral density 
+* **_fit.state(k).coherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the coherence.
+* **_fit.state(k).pcoherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial coherence.
+* **_fit.state(k).pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
+* **_fit.state(k).f: (Nf x 1) Frequency vector.
 
 where _k_ ranges from 1 to K.
 ### Sign flipping
