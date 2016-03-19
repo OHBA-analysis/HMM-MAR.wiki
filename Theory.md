@@ -13,7 +13,7 @@ We provide a full Bayesian formulation of the model, where every element of the 
 MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). Depending on the type of data, this is not necessarily the best parametrisation. For example, in the case of MEG data, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. To get around this issue, we can 
 
 * use an initial offset _P0_ so that the first lag is P0+1. 
-* use a lapse L higher than 1, so that the MAR model uses lags (_t-1_,t-2L,t-3L,...,t-P_)
+* use a lapse _L_ higher than 1, so that the MAR model uses lags (_t-1,t-2L,t-3L,...,t-P_)
 * use an exponential lapse, so that the separation between lags is exponential, and we concentrate more statistical power on the lags with more information, 
 
 In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. We recommend to start to start with the default, complete parametrisation, and then start by increasing _P0_ to a low value (1 or 2) and playing with a few values of the linear lapse _L_. The use of the free energy (described below) as an automatic model selection criterion is also an option. 
