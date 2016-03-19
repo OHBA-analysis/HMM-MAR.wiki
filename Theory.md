@@ -1,5 +1,7 @@
 HMM-MAR produces a probabilistic segmentation of (possibly multichannel) data into states (or brain networks) that are driven and characterised by their time and spectral signatures. The inference procedure simultaneously estimates when the states happen and what are the parameters describing their probability distribution. This section aims to provide a short theoretical introduction about what this means, how is done and what it can be done with the products of this segmentation. For a more detailed description, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
+***
+
 ### Model description
 
 The HMM-MAR has two key ingredients: the Hidden Markov Model (HMM) and the Multivariate Autoregressive model (MAR). An HMM describes a time series as a sequence of states, where each state has its own model of the observed data (i.e., the observation model) and the probability of being at a given state at each time point depends on the states assignment in the previous time point. The transition probabilities (how likely is to be in state _j_ if we were in state _i_ just before) are also estimated by the model. 
@@ -7,6 +9,8 @@ The HMM-MAR has two key ingredients: the Hidden Markov Model (HMM) and the Multi
 Our observation model corresponds to a MAR model, which characterises the behaviour of time series by linear historical interactions between the observed time series from different brain regions. In different words, a MAR model aims to predict the multichannel signal value at each time point as a linear combination of signal values at previous time points.  MARs are able to characterise the frequency structure of the data, and by making the model multivariate, are able to capture interactions (e.g., coherence) between multiple brain regions. Therefore, each state is related to a different set of multi-region autoregression coefficients describing the neural oscillations.  
 
 We provide a full Bayesian formulation of the model, where every element of the model is described in terms of its probability distribution. Unfortunately, there is not a closed-form, analytical solution for the values of these parameters given the data; on these grounds, we use variational Bayes inference, described elsewhere. The output of the inference is then the HMM-MAR model, including the states' description and the transition probabilities, and the state time courses, that is, when each state is active. A supplementary output is the Viterbi path, defined as the most likely sequence of states. This is conceptually different to the state time course, which instead relates to the sequence of states that are individually the most probable. Also, the Viterbi path is a not-probabilistic assignment: unlike the state time courses, which are probabilities, for the Viterbi path we have at each time point a categorical assignment to one and only one state.
+
+***
 
 ### MAR parametrisation
 
@@ -18,12 +22,15 @@ MAR models have an order parameter _P_, which defines how far we go back in time
 
 In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. We recommend to start with the default, complete parametrisation, and then go on to increase _P0_ to a low value (1 or 2) and playing with a few values of the linear lapse _L_. The use of the free energy (described below) as an automatic model selection criterion is also an option. 
 
+***
+
 ### Targeting specific connections
 
 The HMM-MAR toolbox allows for clamping certain connections to a certain global value so that they do not drive the state transitions. This can be used for investigating the transient dynamics of a particular set of connections. For example, we can force the HMM dynamics to be driven by just the PSD by setting to zero the cross-channel connections, or we can focus on coherence modulations by holding the diagonal elements of the autoregression coefficient matrices to a fixed maximum likelihood value, or we might have a particular hypothesis, where we are interested only in the connections depicted in green in the Figure. 
 
 ![Network](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/Network.png)
 
+***
 
 ### Model selection
 
@@ -31,6 +38,7 @@ In order to determine the number of HMM states, _K_, a possible strategy is to f
 
 The toolbox provides functions for both computing the free energy and perform cross-validation.
 
+***
 
 ### Spectral description of the states
 
@@ -52,6 +60,8 @@ In the non-parametric case, we instead take advantage of the inferred HMM state 
 
 In general, because of its benefits in terms of accuracy and robustness, and the fact that we need to specify the order _P_ in the parametric case, the non-parametric method is recommended unless there is a strong frequency component on the state time courses themselves, in which case the spectral content of the state time courses can contaminate the final estimation. To verify this, the same multitaper tool can be used on the state time courses to inspect for possible peaks in their spectrum. 
 
+***
+
 ### Semisupervised learning
 
 So far, we have described the HMM-MAR in a completely unsupervised setting. An alternative use for the toolbox is about prediction. The method could be used in the situation where we have pre-specified the value of the hidden state for segments of the time series, so that this remained fixed all through the learning process. In a typical application we would have labelled and unlabelled trials, the objective being to assign labels to the unlabelled ones. This can considered a case of semi-supervised learning and is of potential interest, for instance, in the field of brain–computer interfaces. 
@@ -59,6 +69,8 @@ So far, we have described the HMM-MAR in a completely unsupervised setting. An a
 In the figure, the coloured segment represents a periods of time where the states have been fixed, each colour being a different state, and the uncoloured part represents the segment where the HMM-MAR will need to estimate the state time courses.
 
 ![semisupervised](https://github.com/OHBA-analysis/OHBA-analysis.github.io/blob/master/images/SupervisedLearning.png)
+
+***
 
 ### Sign disambiguity
 
