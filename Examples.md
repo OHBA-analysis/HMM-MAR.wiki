@@ -1,12 +1,13 @@
-Some basic examples of the basic HMM-MAR toolbox functionality are next provided. First we initialise the parameters.
+Some basic examples of the basic HMM-MAR toolbox functionality are next provided. Initialising the parameters:
 
     addpath(genpath('.')) % assuming we are in the HMM-MAR directory
     K = 4; % number of states
     ndim = 3; % number of channels
     N = 10; % number of trials
+    Fs = 200;
     T = 2000 * ones(N,1); % number of data points
 
-We create a HMM-MAR structure, with Gaussian observations (order equal to 0)
+Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
 
     hmmtrue = struct();
     hmmtrue.K = K;
@@ -36,14 +37,14 @@ We create a HMM-MAR structure, with Gaussian observations (order equal to 0)
     hmmtrue.Pi = ones(1,K); %rand(1,K);
     hmmtrue.Pi = hmmtrue.Pi./sum(hmmtrue.Pi);
 
-We now generate some data
+Generating some data:
 
     [X,T,Gammatrue] = simhmmmar(T,hmmtrue,[]);
     for d=1:ndim, 
         X(:,d) = smooth(X(:,d)); 
     end % doing some smoothing
 
-We flip some channels
+Flipping some channels:
 
     Flips = binornd(1,0.2,N,3);
     unflipped_X = X; 
@@ -54,7 +55,66 @@ We flip some channels
         for d = 1:ndim
             ind = (1:T(in)) + sum(T(1:in-1));
             if Flips(in,d) 
-                X_Flip(ind,d) = -X_Flip(ind,d);
+                X(ind,d) = -X(ind,d);
             end
         end
-    end    
+    end 
+
+Using the sign disambiguity to unflip them:
+
+    options_sf = struct(); 
+    options_sf.maxlag = 10; 
+    options_sf.noruns = 20; 
+    options_sf.nbatch = 3;
+    options_sf.verbose = 1;
+    [Flipshat,X] = unflipchannels(X,T,options_sf);
+    
+Training an HMM-MAR model:
+
+    options = struct();
+    options.K = K; 
+    options.Fs = Fs; 
+    options.covtype = 'full';
+    options.order = 6;
+    options.timelag = 2; 
+    options.DirichletDiag = 2; 
+    options.tol = 1e-8;
+    options.cyc = 100;
+    options.zeromean = 0;
+    options.inittype = 'hmmmar';
+    options.initcyc = 10;
+    options.initrep = 5;
+    options.verbose = 1;
+
+    [hmm, Gamma,~, ~, ~, ~, fehist] = hmmmar(X,T,options);
+    plot(fehist)
+
+Getting the parametric MAR spectra:
+
+    options.Fs = Fs; 
+    options.completelags = 1;
+    options.MLestimation = 1; 
+    options.order = 20; % increase the order
+    options.p = 0.01;
+    spectral_info = hmmspectramar(X,T,hmm,Gamma,options);
+
+Plotting the MAR spectra
+
+    for k=1:2
+        subplot(1,2,k)
+        plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k', 'LineWidth',3)
+    end
+
+Getting the non-parametric spectra:
+
+    options_mt = struct('Fs',Fs);
+    options_mt.fpass = [1 48];
+    options_mt.tapers = [4 7];
+    options_mt.p = 0;
+    options_mt.win = 500;
+    options_mt.Gamma = Gamma;
+    spectral_info = hmmspectramt(X,T,options_mt);
+    for k=1:2
+        subplot(1,2,k)
+        plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k')
+    end
