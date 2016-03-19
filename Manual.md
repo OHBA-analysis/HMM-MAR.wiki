@@ -146,7 +146,7 @@ The second, provided with the slowest frequency we want to cover (_minHz_), the 
 
 ### Computing the state spectra
 
-The state spectra can be computed using either a parametric (MAR) or a non-parametric approach. For more information about these, check the [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory), or, for even more detail, refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+The state spectra can be computed using either a parametric (MAR) or a non-parametric approach. For more information about these, check the [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory) Section, or, for even more detail, refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
 The parametric spectra is computed by the function
 
