@@ -2,7 +2,7 @@
 
 The estimation of the HMM-MAR model is done through the function _hmmmar()_
 
-`[hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (X,T,options)`
+    [hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (X,T,options)
 
 Input arguments
 
