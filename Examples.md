@@ -90,6 +90,14 @@ Training an HMM-MAR model:
     [hmm, Gamma,~, ~, ~, ~, fehist] = hmmmar(X,T,options);
     plot(fehist,'k', 'LineWidth',3)
 
+Using cross-validation to assess this configuration of parameters
+
+    [mcv,cv] = cvhmmmar (X,T,options);
+
+Getting the different components of the free energy
+
+    FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm);  
+
 Getting the parametric MAR spectra:
 
     options.Fs = Fs; 
