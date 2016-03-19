@@ -224,7 +224,7 @@ The part related to the multitaper calculation is inspired by the code in the [C
 
 The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. 
 
-    [flips,scorepath] = unflipchannels(X,T,options)
+    [flips,scorepath] = findflip(X,T,options)
 
 Input arguments
 
@@ -241,3 +241,9 @@ Output arguments
 
 * **_flips_**: (length(T) X No. channels) binary matrix saying which channels must be flipped for each of the time series.
 * **_scorepath_**: cell with the score of the winning solutions.
+
+Effectively doing the flipping is done with the function:
+
+    X = flipdata(X,T,flips)
+
+which uses the output of findflips
