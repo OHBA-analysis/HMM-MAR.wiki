@@ -61,9 +61,8 @@ Although these are outputs of the _hmmmar()_ function, they can also be estimate
 Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_data_**: with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
-* **_options_**: a structure with the HMM-MAR training options (see below for further specification)
+* **_hmm_**: a structure with the HMM-MAR training options (see below for further specification)
 
 Output arguments
 
@@ -72,4 +71,20 @@ Output arguments
 * **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
 * **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
 
+### Computation of the free energy
 
+The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different of the free energy using the function _evalfreeenergy()_
+
+`FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm)`
+
+Input arguments
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
+* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data.
+* **_hmm_**: a structure with the estimated HMM-MAR model
+
+Output arguments
+
+* **_FrEn_**: the variational free energy, separated in different terms: element 1: Gamma Entropy; element 2: data negative loglikelihood; element 3: Gamma negative loglikelihood; element 4: KL for initial and transition probabilities; elements 5 to end: KL for the state parameters. The total value for the free energy is obtained as _sum(FrEn)_.
