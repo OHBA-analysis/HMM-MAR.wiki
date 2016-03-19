@@ -130,3 +130,19 @@ Output arguments
 * **_X_**: simulated observations.
 * **_T_**: a vector containing the length of each generated trial/segment/subject.
 * **_Gamma_**: simulated state time courses. 
+
+### Handling the lags
+
+In order to manipulate the configuration of the MAR lags, there are two functions that can be useful 
+
+    [orders,order] = formorders(order,orderoffset,timelag,exptimelag)
+    [order,exptimelag] = higherorder(minHz,Fs,L,orderoffset)
+
+The first provides the set of lags for the configuration specified by the parameters (see the _hmmmar()_ function for more information about those) and the maximum lag. 
+
+The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_), check the HMM-MAR parameters above for more details), and returns the corresponding _order_ and _exptimelag_ parameters for an exponential lapse 
+
+### Computing the state spectra
+
+
+### Sign flipping
