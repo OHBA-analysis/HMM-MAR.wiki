@@ -49,12 +49,12 @@ Flipping some channels:
     Flips = binornd(1,0.2,N,3);
     unflipped_X = X; 
     for n = 1:N
-        if mean(Flips(in,:))>0.5 % we force to be more unflipped than flipped
-            Flips(in,:) = 1 - Flips(in,:);
+        if mean(Flips(n,:))>0.5 % we force to be more unflipped than flipped
+            Flips(n,:) = 1 - Flips(n,:);
         end
         for d = 1:ndim
-            ind = (1:T(in)) + sum(T(1:in-1));
-            if Flips(in,d) 
+            ind = (1:T(n)) + sum(T(1:n-1));
+            if Flips(n,d) 
                 X(ind,d) = -X(ind,d);
             end
         end
@@ -67,8 +67,9 @@ Using the sign disambiguity to unflip them:
     options_sf.noruns = 20; 
     options_sf.nbatch = 3;
     options_sf.verbose = 1;
-    [Flipshat,X] = unflipchannels(X,T,options_sf);
-    
+    flips = findflip(X,T,options_sf);
+    X = flipdata(X,T,flips);
+
 Training an HMM-MAR model:
 
     options = struct();
@@ -87,7 +88,7 @@ Training an HMM-MAR model:
     options.verbose = 1;
 
     [hmm, Gamma,~, ~, ~, ~, fehist] = hmmmar(X,T,options);
-    plot(fehist)
+    plot(fehist,'k', 'LineWidth',3)
 
 Getting the parametric MAR spectra:
 
