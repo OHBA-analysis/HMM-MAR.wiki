@@ -4,7 +4,7 @@ Some basic examples of the basic HMM-MAR toolbox functionality are next provided
     K = 4; % number of states
     ndim = 3; % number of channels
     N = 10; % number of trials
-    T = 2000*ones(N,1); % number of data points
+    T = 2000 * ones(N,1); % number of data points
 
 We create a HMM-MAR structure, with Gaussian observations (order equal to 0)
 
@@ -39,6 +39,22 @@ We create a HMM-MAR structure, with Gaussian observations (order equal to 0)
 We now generate some data
 
     [X,T,Gammatrue] = simhmmmar(T,hmmtrue,[]);
-    for d=1:ndim, X(:,d) = smooth(X(:,d)); end % doing some smoothing
+    for d=1:ndim, 
+        X(:,d) = smooth(X(:,d)); 
+    end % doing some smoothing
 
+We flip some channels
 
+    Flips = binornd(1,0.2,N,3);
+    unflipped_X = X; 
+    for n = 1:N
+        if mean(Flips(in,:))>0.5 % we force to be more unflipped than flipped
+            Flips(in,:) = 1 - Flips(in,:);
+        end
+        for d = 1:ndim
+            ind = (1:T(in)) + sum(T(1:in-1));
+            if Flips(in,d) 
+                X_Flip(ind,d) = -X_Flip(ind,d);
+            end
+        end
+    end    
