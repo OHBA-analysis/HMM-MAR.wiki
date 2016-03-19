@@ -157,7 +157,7 @@ Input arguments
 * **_hmm_**: a structure with the estimated HMM-MAR model.
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_options.Fs_**: sampling frequency of the data.
-* **_options.fpass_**: frequency band to be used [fmin fmax] (default to [0 fs/2]).
+* **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 fs/2]).
 * **_options.Nf_**: no. of frequencies to be computed in the range minHz-maxHz.
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.order_**: if we want a higher MAR order than that used for training, specify it here (a new set of MAR models will be estimated).
