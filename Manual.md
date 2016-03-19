@@ -167,17 +167,18 @@ Input arguments
 
 Output arguments
 
-* **_fit.state(k).psd_**: (Nf x no. of channels x no. of channels) Power Spectral Density matrix
-* **_fit.state(k).ipsd_**: (Nf x no. of channels x no. of channels) Inverse Power Spectral Density matrix
-* **_fit.state(k).coh_**: (Nf x no. of channels x no. of channels) Coherence matrix
-* **_fit.state(k).pcoh_**: (Nf x no. of channels x no. of channels) Partial Coherence matrix
-* **_fit.state(k).pdc_**: (Nf x no. of channels x no. of channels) Baccala's Partial Directed Coherence
-* **_fit.state(k).phase_**: (Nf x no. of channels x no. of channels) Phase matrix
-* **_fit.state(k).psderr_**: (2 x Nf x no. of channels x no. of channels)interval of confidence for the cross-spectral density 
-* **_fit.state(k).coherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the coherence.
-* **_fit.state(k).pcoherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial coherence.
-* **_fit.state(k).pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
-* **_fit.state(k).f: (Nf x 1) Frequency vector.
+The variable _fit_ contains a struct array _struct_ with K elements, each of which contains:
 
-where _k_ ranges from 1 to K.
-### Sign flipping
+* **_psd_**: (Nf x no. of channels x no. of channels) Power Spectral Density matrix
+* **_ipsd_**: (Nf x no. of channels x no. of channels) Inverse Power Spectral Density matrix
+* **_coh_**: (Nf x no. of channels x no. of channels) Coherence matrix
+* **_pcoh_**: (Nf x no. of channels x no. of channels) Partial Coherence matrix
+* **_pdc_**: (Nf x no. of channels x no. of channels) Baccala's Partial Directed Coherence
+* **_phase_**: (Nf x no. of channels x no. of channels) Phase matrix
+* **_psderr_**: (2 x Nf x no. of channels x no. of channels)interval of confidence for the cross-spectral density 
+* **_coherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the coherence.
+* **_pcoherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial coherence.
+* **_pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
+* **_f_**: (Nf x 1) Frequency vector.
+
+ ### Sign flipping
