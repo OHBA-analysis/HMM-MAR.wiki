@@ -96,7 +96,7 @@ Output arguments
 
 The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different of the free energy using the function _evalfreeenergy()_.
 
-`FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm)`
+    FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm)
 
 Input arguments
 
@@ -114,7 +114,7 @@ Output arguments
 
 Simulating both the hidden state time courses and the data is possible with the function:
  
-`[X,T,Gamma,statepath] = simhmmmar(T,hmm,Gamma,trim,X0,sim_state_tcs_only)`
+    [X,T,Gamma,statepath] = simhmmmar(T,hmm,Gamma,trim,X0,sim_state_tcs_only)
 
 Input arguments
 
