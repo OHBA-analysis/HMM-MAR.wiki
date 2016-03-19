@@ -6,7 +6,7 @@ HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segm
 * Semi-supervised prediction of events.
 * Extension to the classical inference to work with very big data sets. 
 * Routines for cross-validation and model selection.
-* Simulation of data from an HMM-MAR models. 
+* Simulation of data from an HMM-MAR model. 
 * Sign disambiguation for source reconstructed M/EEG data.
 
 HMM-MAR only requires Matlab and is experimental software. 
