@@ -157,7 +157,7 @@ Input arguments
 * **_hmm_**: a structure with the estimated HMM-MAR model.
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_options.Fs_**: sampling frequency of the data.
-* **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 fs/2]).
+* **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 options.Fs/2]).
 * **_options.Nf_**: no. of frequencies to be computed in the range minHz-maxHz.
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.order_**: if we want a higher MAR order than that used for training, specify it here (a new set of MAR models will be estimated).
@@ -165,5 +165,19 @@ Input arguments
 * **_options.completelags_**: if _MLestimation_ is true and _completelags_ is true, the MAR spectra will be calculated using maximum likelihood with the complete set of lags up to the specified order, i.e. lags=1,2,...,order (default to 1). 
 * **_options.level_**: "group" for group level estimations, or 'subject' for subject level estimation, in which case no jackknife is allowed (default to "group").
 
+Output arguments
 
+* **_fit.state(k).psd_**: (Nf x no. of channels x no. of channels) Power Spectral Density matrix
+* **_fit.state(k).ipsd_**: (Nf x no. of channels x no. of channels) Inverse Power Spectral Density matrix
+* **_fit.state(k).coh_**: (Nf x no. of channels x no. of channels) Coherence matrix
+* **_fit.state(k).pcoh_**: (Nf x no. of channels x no. of channels) Partial Coherence matrix
+* **_fit.state(k).pdc_**: (Nf x no. of channels x no. of channels) Baccala's Partial Directed Coherence
+* **_fit.state(k).phase_**: (Nf x no. of channels x no. of channels) Phase matrix
+* **_fit.state(k).psderr_**: interval of confidence for the cross-spectral density (2 x Nf x no. of channels x no. of channels)
+* **_fit.state(k).coherr_**: interval of confidence for the coherence (2 x Nf x no. of channels x no. of channels)
+* **_fit.state(k).pcoherr_**: interval of confidence for the partial coherence (2 x Nf x no. of channels x no. of channels)
+* **_fit.state(k).pdcerr_**: interval of confidence for the partial directed coherence (2 x Nf x no. of channels x no. of channels)
+* **_fit.state(k).f: (Nf x 1) Frequency vector
+
+where _k_ ranges from 1 to K.
 ### Sign flipping
