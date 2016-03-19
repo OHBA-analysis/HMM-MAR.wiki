@@ -129,8 +129,8 @@ Input arguments
 * **_options.cvverbose_**: whether to show algorithm progress (default to 0). 
 
 Output arguments
-* **_mcv_**: the averaged cross-validated likelihood and/or fractional mean squared error (one column each if cvmode==3)
-* **_cv_**: the averaged cross-validated likelihood and/or fractional mean squared error per fold (one column each if cvmode==3)
+* **_mcv_**: the averaged cross-validated likelihood and/or fractional mean squared error (one column each if cvmode==3).
+* **_cv_**: the averaged cross-validated likelihood and/or fractional mean squared error per fold (one column each if cvmode==3).
 
 
 ### Simulating data from a HMM-MAR model 
@@ -267,4 +267,4 @@ The effective flipping is done with the function:
 
     X = flipdata(X,T,flips)
 
-which uses the output of findflips
+which uses the output of _findflips()_
