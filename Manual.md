@@ -181,4 +181,24 @@ The variable _fit_ contains a struct array _struct_ with K elements, each of whi
 * **_pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
 * **_f_**: (Nf x 1) frequency vector.
 
+The non-parametric spectra is computed by the function
+
+    fit = hmmspectramt(X,T,options)
+
+Input arguments
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_options.Gamma_**: the state time courses; if not provided, the standard multitaper estimation is provided. 
+* **_options.Fs_**: sampling frequency of the data.
+* **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 options.Fs/2]).
+* **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
+* **_options._**: 
+* **_options._**: 
+* **_options._**: 
+* **_options.to_do_**: a (2 by 1) vector, with component indicating, respectively, whether a estimation of coherence and/or PDC is going to be produced (default is [1 1])
+* **_options._**: 
+
+
+
 ### Sign flipping
