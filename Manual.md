@@ -227,7 +227,7 @@ The sign ambiguity issue is taken care of by the following function, which is **
 Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X).
 * **_options.maxlag_**: max lag to consider, considering that we are including lagged autocovariance matrices in the calculation (default to 4).
 * **_options.nbatch_**: no. of channels to evaluate at each iteration of the optimisation process (default to no. of channels). 
 * **_options.noruns_**: how many random initialisations will be carried out (default to 50).
