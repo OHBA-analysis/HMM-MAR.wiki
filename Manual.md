@@ -26,7 +26,7 @@ The structure _options_ has, or can have, the following fields:
 * **_Fs_**: Sampling frequency (default to 1). 
 * **_order_**: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
 * **_timelag_**: the lapse between lags; for example, _timelag==2_ skips one sample for each sample that is taken, time_lag=3 skips 2, etc (default to 1). 
-* **_exptimelag_**: base for the exponential spacing of regressor samples. Samples are spaced by _round(exptimelags^n)_ with n=0,1,2, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_.
+* **_exptimelag_**: base for the exponential spacing of regressor samples. Samples are spaced by _round(exptimelags^n)_ with n=0,1,2, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_. If a value for _exptimelag_ higher than 1 is specified, then _timelag_ is ignored. 
 * **_orderoffset_**: offset to set the starting lag. For example, assuming _order==4_ and _timelag==1_, we will use lags {1,2,3,4} for _orderoffset=0_, or lags {3,4,5,6} for _orderoffset==2_. This parameter becomes particularly useful in situations of strong autocorrelations, as for example in MEG (default to 0).
 * **_covtype_**: choice of the covariance matrix of the noise; "full" to have a full covariance matrix for each state (with off-diagonal elements different from zero), "uniquefull" to have one full covariance matrix for all states, "diag" to have a diagonal full covariance matrix for each state, and "uniquediag" to have one diagonal covariance matrix for all states (default to "full").
 * **_zeromean_**: if 1, the mean of the time series will not be used to drive the states (default to 1 if order is higher than 0, and 0 otherwise). 
@@ -138,9 +138,9 @@ In order to manipulate the configuration of the MAR lags, there are two function
     [orders,order] = formorders(order,orderoffset,timelag,exptimelag)
     [order,exptimelag] = higherorder(minHz,Fs,L,orderoffset)
 
-The first provides the set of lags for the configuration specified by the parameters (see the _hmmmar()_ function for more information about those) and the maximum lag. 
+The first provides the set of lags and the maximum lag for the configuration specified by the input parameters (see the _hmmmar()_ function for more information about those). 
 
-The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_), check the HMM-MAR parameters above for more details), and returns the corresponding _order_ and _exptimelag_ parameters for an exponential lapse 
+The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_, check the HMM-MAR parameters above for more details), returns the corresponding _order_ and _exptimelag_ parameters that we need to specify using an exponential lapse.
 
 ### Computing the state spectra
 
