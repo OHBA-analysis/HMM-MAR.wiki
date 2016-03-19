@@ -181,4 +181,4 @@ The variable _fit_ contains a struct array _struct_ with K elements, each of whi
 * **_pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
 * **_f_**: (Nf x 1) frequency vector.
 
- ### Sign flipping
+### Sign flipping
