@@ -107,7 +107,7 @@ Getting the parametric MAR spectra:
     options.p = 0.01;
     spectral_info = hmmspectramar(X,T,hmm,Gamma,options);
 
-Plotting the MAR spectra
+Plotting the MAR spectra:
 
     for k=1:2
         subplot(1,2,k)
