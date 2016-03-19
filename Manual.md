@@ -193,12 +193,29 @@ Input arguments
 * **_options.Fs_**: sampling frequency of the data.
 * **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 options.Fs/2]).
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
-* **_options._**: 
-* **_options._**: 
-* **_options._**: 
-* **_options.to_do_**: a (2 by 1) vector, with component indicating, respectively, whether a estimation of coherence and/or PDC is going to be produced (default is [1 1])
-* **_options._**: 
+* **_options.win_**: number of time points per non-overlapping window; this parameter relates to the frequency resolution (default to min(T)).
+* **_options.tapers_**: a numeric vector [TW K] where TW is the time-bandwidth product and K is the number of tapers to be used in the multitaper calculation, which must be less than or equal to 2TW-1 (default to [4 7]).
+* **_options.pad_**: the amount of padding used by the fast Fourier transform (FFT), used to improve the efficiency of the  FFT and increase the number of frequency bins (higher than -1, default to 0).
+* **_options.tol_**: tolerance limit for the Wilson algorithm used to get PDC (default to 1e-18).
+* **_options.numIterations_**: no. iterations for the Wilson algorithm used to get PDC (default to 100).
+* **_options.to_do_**: a (2 by 1) vector, with component indicating, respectively, whether a estimation of coherence and/or PDC is going to be produced (default is [1 1]).
 
+Output arguments
+
+* **_psd_**: (Nf x no. of channels x no. of channels) power Spectral Density matrix
+* **_ipsd_**: (Nf x no. of channels x no. of channels) inverse Power Spectral Density matrix
+* **_coh_**: (Nf x no. of channels x no. of channels) coherence matrix
+* **_pcoh_**: (Nf x no. of channels x no. of channels) partial Coherence matrix
+* **_pdc_**: (Nf x no. of channels x no. of channels) Baccala's Partial Directed Coherence
+* **_phase_**: (Nf x no. of channels x no. of channels) phase matrix
+* **_psderr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the cross-spectral density 
+* **_coherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the coherence.
+* **_pcoherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial coherence.
+* **_pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
+* **_sdphase_**: (2 x Nf x no. of channels x no. of channels) jackknife standard deviation of the phase
+* **_f_**: (Nf x 1) frequency vector.
+
+The part related to the multitaper calculation is inspired by the code in the [Chronux toolbox](http://chronux.org)
 
 
 ### Sign flipping
