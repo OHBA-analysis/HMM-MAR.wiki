@@ -63,8 +63,10 @@ Each element of the _state_ field contains the information of one state in a str
 
 * **_W_**: the Gaussian-distributed MAR autoregressive coefficients containing fields _Mu\_W_ and _S\_W_ with, respectively, the mean and the covariance matrix. _Mu\_W_ is (no. of channels by no. of lags  X  number of channels), with an additional row if the mean is being modelled. If the covariance matrix is "full" or "uniquefull", _S\_W_ is (no. of channels^2 by no. of lags  X  no. of channels^2 by no. of lags), otherwise it is (no. of channels by no. of lags  X  no. of channels by no. of lags  X  no. of channels).
 * **_Omega_**: the parameters of the distribution of the covariance matrix, if modelled statewise. If the covariance matrix is "full", then it corresponds to a Wishart distribution, with parameters _Gam\_rate_, which is (no. of channels by no. of channels), and _Gam\_shape_, which is a scalar. If the covariance matrix is "diag", then it corresponds to a Gamma distribution (one per channel), with parameters _Gam\_rate_, which is (1 by no. of channels), and _Gam\_shape_, which is a scalar. 
-* **_alpha_**: the parametrre
+* **_alpha_**: the parameters of the Gamma prior distribution on the lags (time domain), with fields _Gam\_rate_, which is a (1 by no. of lags) vector, and _Gam\_shape_, which is a scalar.
+* **_sigma_**: the parameters of the Gamma prior distribution on the channels (space domain), with fields _Gam\_rate_, which is a (no. of channels by no. of channels) vector, and _Gam\_shape_, which is a scalar.
 
+For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
 ### Semisupervised estimation
 
