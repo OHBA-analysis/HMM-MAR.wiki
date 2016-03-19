@@ -55,12 +55,15 @@ The HMM-MAR structure _hmm_ has the following fields:
 * **_Dir2d_alpha_**: the parameters of the posterior Dirichlet distribution of the state transition probability matrices.
 * **_Pi_**: the (_K_ X 1) initial state probabilities. 
 * **_Dir_alpha_**: the parameters of the posterior Dirichlet distribution of the initial state probabilities.
-* **_prior_**: the parameters of the prior Dirichlet distribution of the state transition probability matrices and the initial state probabilities.
+* **_Omega_**: the parameters of the distribution of the covariance matrix, if modelled globally. If the covariance matrix is "uniquefull", then it corresponds to a Wishart distribution, with parameters _Gam\_rate_, which is (no. of channels by no. of channels), and _Gam\_shape_, which is a scalar. If the covariance matrix is "uniquediag", then it corresponds to a Gamma distribution (one per channel), with parameters _Gam\_rate_, which is (1 by no. of channels), and _Gam\_shape_, which is a scalar.
+* **_prior_**: the parameters of the prior Dirichlet distribution of the state transition probability matrices, the initial state probabilities and the covariance matrix if modelled globally.
 * **_train_**: an structure with the training options.  
 
 Each element of the _state_ field contains the information of one state in a struct with fields:
 
-* **_W_**: the MAR autoregressive coefficients, containing fields _Mu\_W_
+* **_W_**: the Gaussian-distributed MAR autoregressive coefficients containing fields _Mu\_W_ and _S\_W_ with, respectively, the mean and the covariance matrix. _Mu\_W_ is (no. of channels by no. of lags  X  number of channels), with an additional row if the mean is being modelled. If the covariance matrix is "full" or "uniquefull", _S\_W_ is (no. of channels^2 by no. of lags  X  no. of channels^2 by no. of lags), otherwise it is (no. of channels by no. of lags  X  no. of channels by no. of lags  X  no. of channels).
+* **_Omega_**: the parameters of the distribution of the covariance matrix, if modelled statewise. If the covariance matrix is "full", then it corresponds to a Wishart distribution, with parameters _Gam\_rate_, which is (no. of channels by no. of channels), and _Gam\_shape_, which is a scalar. If the covariance matrix is "diag", then it corresponds to a Gamma distribution (one per channel), with parameters _Gam\_rate_, which is (1 by no. of channels), and _Gam\_shape_, which is a scalar. 
+* **_alpha_**: the parametrre
 
 
 ### Semisupervised estimation
