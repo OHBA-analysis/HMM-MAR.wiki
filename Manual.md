@@ -47,6 +47,22 @@ The structure _options_ has, or can have, the following fields:
 * **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
+The HMM-MAR structure _hmm_ has the following fields: 
+
+* **_state_**: a struct array with the posterior and prior distributions of each state (see below).
+* **_K_**: the number of inferred states (note that this number can be lower than the specified _K_, because some states were dropped).
+* **_P_**: the (_K_ X _K_) state transition probability matrices 
+* **_Dir2d_alpha_**: the parameters of the posterior Dirichlet distribution of the state transition probability matrices.
+* **_Pi_**: the (_K_ X 1) initial state probabilities. 
+* **_Dir_alpha_**: the parameters of the posterior Dirichlet distribution of the initial state probabilities.
+* **_prior_**: the parameters of the prior Dirichlet distribution of the state transition probability matrices and the initial state probabilities.
+* **_train_**: an structure with the training options.  
+
+Each element of the _state_ field contains the information of one state in a struct with fields:
+
+* **_W_**: the MAR autoregressive coefficients, containing fields _Mu\_W_
+
+
 ### Semisupervised estimation
 
 Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
