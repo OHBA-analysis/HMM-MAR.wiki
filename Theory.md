@@ -16,7 +16,7 @@ MAR models have an order parameter _P_, which defines how far we go back in time
 * use a lapse _L_ higher than 1, so that the MAR model uses lags (_t-1,t-2L,t-3L,...,t-P_)
 * use an exponential lapse, so that the separation between lags is exponential, and we concentrate more statistical power on the lags with more information, 
 
-In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. We recommend to start to start with the default, complete parametrisation, and then start by increasing _P0_ to a low value (1 or 2) and playing with a few values of the linear lapse _L_. The use of the free energy (described below) as an automatic model selection criterion is also an option. 
+In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. We recommend to start with the default, complete parametrisation, and then go on to increase _P0_ to a low value (1 or 2) and playing with a few values of the linear lapse _L_. The use of the free energy (described below) as an automatic model selection criterion is also an option. 
 
 ### Targeting specific connections
 
