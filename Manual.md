@@ -123,7 +123,7 @@ Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
-* **_options_**: a structure with the HMM-MAR training options, which are the same than for the HMM-MAR model plus the following options
+* **_options_**: a structure with the HMM-MAR training options, which are the same than for the HMM-MAR model plus the following options:
 * **_options.cvrep_**: the number of HMM-MAR per CV iteration, out of which the best according to the free energy will be selected (default to 1).
 * **_options.cvmode_**: the routine returns the log-likelihood if 1, the fractional error if 2, and both if 3 (default to 1). 
 * **_options.cvverbose_**: whether to show algorithm progress (default to 0). 
