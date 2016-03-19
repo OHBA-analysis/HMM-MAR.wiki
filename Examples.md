@@ -92,7 +92,7 @@ Training an HMM-MAR model:
 
 Using cross-validation to assess this configuration of parameters:
 
-    [mcv,cv] = cvhmmmar (X,T,options);
+    [mcv,cv] = cvhmmmar(X,T,options);
 
 Getting the different components of the free energy:
 
