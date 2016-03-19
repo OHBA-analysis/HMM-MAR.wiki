@@ -220,6 +220,22 @@ The part related to the multitaper calculation is inspired by the code in the [C
 
 ### Sign flipping
 
-The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions
+The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. 
 
+    [flips,scorepath] = unflipchannels(X,T,options)
 
+Input arguments
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_options.maxlag_**: max lag to consider, considering that we are including lagged autocovariance matrices in the calculation (default to 4).
+* **_options.nbatch_**: no. of channels to evaluate at each iteration of the optimisation process (default to no. of channels). 
+* **_options.noruns_**: how many random initialisations will be carried out (default to 50).
+* **_options.standardize_**: if 1, standardize the data (default to 1).
+* **_options.maxcyc_**: for each initialization, maximum number of cycles of the greedy algorithm (default to 100 * N * no. of channels).
+* **_options.mincyc_**: for each initialization, minimum number of cycles of the greedy algorithm (default to 10).
+
+Output arguments
+
+* **_flips_**: (length(T) X No. channels) binary matrix saying which channels must be flipped for each of the time series.
+* **_scorepath_**: cell with the score of the winning solutions.
