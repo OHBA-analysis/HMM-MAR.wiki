@@ -47,6 +47,8 @@ The structure _options_ has, or can have, the following fields:
 * **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
+***
+
 ### Structure of the HMM-MAR object
 
 The HMM-MAR structure _hmm_ has the following fields: 
@@ -70,9 +72,13 @@ Each element of the _state_ field contains the information of one state in a str
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
+***
+
 ### Semisupervised estimation
 
 Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields X (time series, no. of time points X no. of channels) and C (states, no. of time points X no. of states). Some rows of C will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of C must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of C will be ignored. 
+
+***
 
 ### Estimation of the state time courses and Viterbi path
 
@@ -94,6 +100,8 @@ Output arguments
 * **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
 * **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
 
+***
+
 ### Computation of the free energy
 
 The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different of the free energy using the function _evalfreeenergy()_.
@@ -112,6 +120,7 @@ Output arguments
 
 * **_FrEn_**: the variational free energy, separated in different terms: element 1: Gamma Entropy; element 2: data negative loglikelihood; element 3: Gamma negative loglikelihood; element 4: KL for initial and transition probabilities; elements 5 to end: KL for the state parameters. The total value for the free energy is obtained as _sum(FrEn)_.
 
+***
 
 ### Cross-validated log-likelihood 
 
@@ -132,6 +141,7 @@ Output arguments
 * **_mcv_**: the averaged cross-validated likelihood and/or fractional mean squared error (one column each if cvmode==3).
 * **_cv_**: the averaged cross-validated likelihood and/or fractional mean squared error per fold (one column each if cvmode==3).
 
+***
 
 ### Simulating data from a HMM-MAR model 
 
@@ -154,6 +164,8 @@ Output arguments
 * **_T_**: a vector containing the length of each generated trial/segment/subject.
 * **_Gamma_**: simulated state time courses. 
 
+***
+
 ### Handling the lags
 
 In order to manipulate the configuration of the MAR lags, there are two functions that can be useful 
@@ -164,6 +176,8 @@ In order to manipulate the configuration of the MAR lags, there are two function
 The first provides the set of lags and the maximum lag for the configuration specified by the input parameters (see the _hmmmar()_ function for more information about those). 
 
 The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_, check the HMM-MAR parameters above for more details), returns the corresponding _order_ and _exptimelag_ parameters that we need to specify using an exponential lapse.
+
+***
 
 ### Computing the state spectra
 
@@ -240,6 +254,7 @@ Output arguments
 
 The part related to the multitaper calculation is inspired by the code in the [Chronux toolbox](http://chronux.org)
 
+***
 
 ### Sign flipping
 
