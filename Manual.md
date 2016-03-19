@@ -169,16 +169,16 @@ Output arguments
 
 The variable _fit_ contains a struct array _struct_ with K elements, each of which contains:
 
-* **_psd_**: (Nf x no. of channels x no. of channels) Power Spectral Density matrix
-* **_ipsd_**: (Nf x no. of channels x no. of channels) Inverse Power Spectral Density matrix
-* **_coh_**: (Nf x no. of channels x no. of channels) Coherence matrix
-* **_pcoh_**: (Nf x no. of channels x no. of channels) Partial Coherence matrix
+* **_psd_**: (Nf x no. of channels x no. of channels) power Spectral Density matrix
+* **_ipsd_**: (Nf x no. of channels x no. of channels) inverse Power Spectral Density matrix
+* **_coh_**: (Nf x no. of channels x no. of channels) coherence matrix
+* **_pcoh_**: (Nf x no. of channels x no. of channels) partial Coherence matrix
 * **_pdc_**: (Nf x no. of channels x no. of channels) Baccala's Partial Directed Coherence
-* **_phase_**: (Nf x no. of channels x no. of channels) Phase matrix
-* **_psderr_**: (2 x Nf x no. of channels x no. of channels)interval of confidence for the cross-spectral density 
+* **_phase_**: (Nf x no. of channels x no. of channels) phase matrix
+* **_psderr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the cross-spectral density 
 * **_coherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the coherence.
 * **_pcoherr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial coherence.
 * **_pdcerr_**: (2 x Nf x no. of channels x no. of channels) interval of confidence for the partial directed coherence.
-* **_f_**: (Nf x 1) Frequency vector.
+* **_f_**: (Nf x 1) frequency vector.
 
  ### Sign flipping
