@@ -242,7 +242,7 @@ Output arguments
 * **_flips_**: (length(T) X No. channels) binary matrix saying which channels must be flipped for each of the time series.
 * **_scorepath_**: cell with the score of the winning solutions.
 
-Effectively doing the flipping is done with the function:
+The effective flipping is done with the function:
 
     X = flipdata(X,T,flips)
 
