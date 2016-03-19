@@ -71,3 +71,5 @@ Output arguments
 * **_Gammasum_**: a (no. of trials X no. of states) matrix containing the state fractional occupancy per trial.
 * **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
 * **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
+
+
