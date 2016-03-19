@@ -219,3 +219,7 @@ The part related to the multitaper calculation is inspired by the code in the [C
 
 
 ### Sign flipping
+
+The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions
+
+
