@@ -47,6 +47,8 @@ The structure _options_ has, or can have, the following fields:
 * **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
+### Structure of the HMM-MAR object
+
 The HMM-MAR structure _hmm_ has the following fields: 
 
 * **_state_**: a struct array with the posterior and prior distributions of each state (see below).
