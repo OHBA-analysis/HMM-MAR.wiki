@@ -97,15 +97,15 @@ Simulating both the hidden state time courses and the data is possible with the 
 
 Input arguments
 
-* T: a vector containing the length of each trial/segment/subject.
-* hmm: an hmm structure, with options specified in hmm.train.
-* Gamma: state courses (they will be simulated if empty).
-* trim: how many time points to remove from the beginning of each trial (default to 0).
-* X0: an ( no. time points X ndim X length(T) ) array that will be used as a starting point for the time series; if not provided, Gaussian noise will be generated.
-* sim_state_tcs_only: when specified to 1, only the state time courses will be simulated (default to 0).
+* **_T_**: a vector containing the length of each trial/segment/subject.
+* **_hmm_**: an hmm structure, with options specified in hmm.train.
+* **_Gamma_**: state courses (they will be simulated if empty).
+* **_trim_**: how many time points to remove from the beginning of each trial (default to 0).
+* **_X0_**: an ( no. time points X ndim X length(T) ) array that will be used as a starting point for the time series; if not provided, Gaussian noise will be generated.
+* **_sim_state_tcs_only_**: when specified to 1, only the state time courses will be simulated (default to 0).
 
 Output arguments
 
-* X: simulated observations.
-* T: a vector containing the length of each generated trial/segment/subject.
-* Gamma: simulated state time courses. 
+* **_X_**: simulated observations.
+* **_T_**: a vector containing the length of each generated trial/segment/subject.
+* **_Gamma_**: simulated state time courses. 
