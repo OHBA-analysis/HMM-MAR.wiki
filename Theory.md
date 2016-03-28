@@ -44,9 +44,9 @@ The toolbox provides functions for both computing the free energy and performing
 
 Because of the MAR correspondence with the frequency domain, the state segmentation is driven by the spectral content of each separate channel and the spectral relations between channels. Once the HMM-MAR model is trained and we have the state time courses, we can estimate the spectral content of the model, including the following measures
 
-* Power spectral density
+* Power spectral density (PSD)
 * Coherence
-* Partial directed coherence
+* Partial directed coherence (PDC)
 * Phase 
 
 The estimation of these quantities can be done by one of these two methods:
@@ -54,7 +54,7 @@ The estimation of these quantities can be done by one of these two methods:
 1. A parametric estimation, using the MAR coefficients.
 2. A nonparametric estimation, using a novel statewise version of the multitaper introduced in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
-In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they has been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation, i.e. using lags (_t-1_,_t-2_,...,_t-P_). This is the default behaviour of the toolbox. 
+In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they have been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation, i.e. using lags (_t-1_,_t-2_,...,_t-P_). This is the default behaviour of the toolbox. 
 
 In the non-parametric case, we instead take advantage of the inferred HMM state time courses as temporal windows for estimating the state-specific spectral properties using a weighted version of the multitaper. PDC has not a closed solution in the non-parametric case, so that we need to use the so-called Wilson factorisation, as described in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) and, previously, in [(Jachan et al., 2008)](http://journals.aps.org/pre/abstract/10.1103/PhysRevE.80.011138)
 
