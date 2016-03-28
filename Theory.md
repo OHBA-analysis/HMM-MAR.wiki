@@ -36,7 +36,7 @@ The HMM-MAR toolbox allows for clamping certain connections to a certain global 
 
 In order to determine the number of HMM states, _K_, a possible strategy is to fix the maximum number, and then the Bayesian inference process can discard some of them if there is insufficient evidence to support their presence in the data. The free energy, a quantity that approximates the model evidence, can also be used to choose _K_. For the other parameters (such as the order) we can utilise the free energy or leave-one-out cross-validation, where we first run the model for part of the data and, then, we estimate the state time courses for the left-out data (without modifying the states) and obtain the data likelihood or the fractional error. Note that cross-validation cannot be used to choose the number of states, because, considering the model has more states to choose from at each time point, it will always prefer the solution with the highest _K_. Cross-validation is perhaps more principled, but computationally more demanding, especially when the number of trials/segments/subjects is high.  
 
-The toolbox provides functions for both computing the free energy and perform cross-validation.
+The toolbox provides functions for both computing the free energy and performing cross-validation.
 
 ***
 
