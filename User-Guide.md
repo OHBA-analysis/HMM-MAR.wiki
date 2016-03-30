@@ -70,7 +70,7 @@ Each element of the _state_ field contains the information of one state in a str
 * **_alpha_**: the parameters of the Gamma prior distribution on the lags (time domain), with fields _Gam\_rate_, which is a (1 by no. of lags) vector, and _Gam\_shape_, which is a scalar.
 * **_sigma_**: the parameters of the Gamma prior distribution on the channels (space domain), with fields _Gam\_rate_, which is a (no. of channels by no. of channels) vector, and _Gam\_shape_, which is a scalar.
 
-Then, each state is described by the distribution of the MAR autoregressive coefficients (and mean), which maximum a posterior is given in _W.Mu\_W_, and the covariance matrix of the error, which maximum a posterior is given by _Omega.Omega\_rate /  Omega.Omega\_shape_.
+Then, each state is described by the distribution of the MAR autoregressive coefficients (and mean), which maximum a posterior is provided in _W.Mu\_W_, and the covariance matrix of the error, which maximum a posterior is given by _Omega.Omega\_rate /  Omega.Omega\_shape_.
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
