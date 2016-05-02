@@ -45,6 +45,7 @@ The structure _options_ has, or can have, the following fields:
 * **_updateGamma_**: If 0, the posterior state probabilities are left fixed to the initial value, which needs to be specified by parameter _Gamma_ (default to 1). 
 * **_decodeGamma_**: if 1, the Viterbi algorithm will be run at the end of the traning to provide the Viterbi path in the output argument _vpath_ (default to 1). 
 * **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
+* **_DirStats_**: if supplied with a directory name, information about the computation time of the run will be saved therein.  
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
 ***
