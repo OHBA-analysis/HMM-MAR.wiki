@@ -87,8 +87,8 @@ Semisupervised prediction is also done using the _hmmmar()_ function, but the fi
 
 Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the functions 
 
-    [Gamma,Gammasum,Xi] = hsinference(X,T,hmm) 
-    [vpath] = hmmdecode(X,T,hmm)
+    [Gamma,Xi] = hmmdecode(X,T,hmm,0) 
+    [viterbipath] = hmmdecode(X,T,hmm,1)
 
 Input arguments
 
@@ -99,9 +99,8 @@ Input arguments
 Output arguments
 
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, Gamma has less rows than X because the first _order_ time points of each trial do not have an associated state time course estimation. 
-* **_Gammasum_**: a (no. of trials X no. of states) matrix containing the state fractional occupancy per trial.
 * **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
-* **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
+* **_viterbipath_**: a (no. of time points X 1) vector with the Viterbi path. 
 
 ***
 
