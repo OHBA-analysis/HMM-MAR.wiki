@@ -85,7 +85,7 @@ Semisupervised prediction is also done using the _hmmmar()_ function, but the fi
 
 ### Estimation of the state time courses and Viterbi path
 
-Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the functions 
+Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ :
 
     [Gamma,Xi] = hmmdecode(X,T,hmm,0) 
     [viterbipath] = hmmdecode(X,T,hmm,1)
