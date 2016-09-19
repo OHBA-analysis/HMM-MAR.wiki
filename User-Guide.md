@@ -272,6 +272,8 @@ The argument _Xi_subj_ is optional; if provided, the transition probability matr
 
 With this structure, we can estimate subject-specific spectral information exactly as detailed above.
 
+***
+
 ### Sign flipping
 
 The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. 
