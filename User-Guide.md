@@ -268,7 +268,7 @@ Assuming that the data for a given subject is stored in {X_subj,T_subj} and that
 
     hmm_subj = subject_hmm(data_subj,T_subj,hmm,Gamma_subj,Xi_subj);
 
-The argument _Xi_subj_ is optional; if provided, the transition probability matrix will also be updated (_hmm_subj.P_ and _hmm_subj.Pi_). Note that, if the order is higher than 0 (i.e. if the states are MAR models) then the number of time points in _Gamma_subj_ should be _length(Tsubj)*order_ shorter than the number of time points in _hmm_subj_. That's because, per segment, the state time courses have _order_ less time points than the data, considering that the first time points of the segment are not assigned a state. 
+The argument _Xi_subj_ is optional; if provided, the transition probability matrix will also be updated (_hmm_subj.P_ and _hmm_subj.Pi_). Note that, if the order is higher than 0 (i.e. if the states are MAR models) then the number of time points in _Gamma_subj_ should be _length(T_subj)*order_ shorter than the number of time points in _hmm_subj_. That's because, per segment, the state time courses have _order_ less time points than the data, considering that the first _order_ time points of the segment are not assigned a state. 
 
 With this structure, we can estimate subject-specific spectral information exactly as detailed above.
 
