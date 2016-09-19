@@ -259,6 +259,19 @@ The part related to the multitaper calculation is inspired by the code in the [C
 
 ***
 
+
+### Finding subject-specific states
+
+Once we have run the inference process on the entire data, we have state time courses for each subject and group-level states (i.e. the same states for all subjects). In some cases, we may be also interested on the specific manifestation of the states for each subject, in terms of their MAR representation or in terms of their spectral properties. To obtain subject-specific states we just need to use the state time courses for a particular subject and re-infer the states given such state time courses. From there we can estimate subject-specific spectral information:
+
+Assuming that the data for a given subject is stored in {X_subj,T_subj} and that we have the state time courses for this subject in Gamma_subj, we would do
+
+    hmm_subj = subject_hmm(data_subj,T_subj,hmm,Gamma_subj,Xi_subj);
+
+The argument _Xi_subj_ is optional; if provided, the transition probability matrix will also be updated (_hmm_subj.P_ and _hmm_subj.Pi_).
+
+With this structure, we can estimate subject-specific spectral information exactly as detailed above.
+
 ### Sign flipping
 
 The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. 
