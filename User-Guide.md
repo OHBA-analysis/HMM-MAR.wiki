@@ -52,6 +52,8 @@ The structure _options_ has, or can have, the following fields:
 
 ### Structure of the HMM-MAR object
 
+The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _Omega.Omega\_rate /  Omega.Omega\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _Omega.Omega\_rate /  Omega.Omega\_shape_.
+
 The HMM-MAR structure _hmm_ has the following fields: 
 
 * **_state_**: a struct array with the posterior and prior distributions of each state (see below).
@@ -70,8 +72,6 @@ Each element of the _state_ field contains the information of one state in a str
 * **_Omega_**: the parameters of the distribution of the covariance matrix that models the error, if this is modelled statewise. If the covariance matrix is "full", then it corresponds to a Wishart distribution, with parameters _Gam\_rate_, which is (no. of channels by no. of channels), and _Gam\_shape_, which is a scalar. If the covariance matrix is "diag", then it corresponds to a Gamma distribution (one per channel), with parameters _Gam\_rate_, which is (1 by no. of channels), and _Gam\_shape_, which is a scalar. 
 * **_alpha_**: the parameters of the Gamma prior distribution on the lags (time domain), with fields _Gam\_rate_, which is a (1 by no. of lags) vector, and _Gam\_shape_, which is a scalar.
 * **_sigma_**: the parameters of the Gamma prior distribution on the channels (space domain), with fields _Gam\_rate_, which is a (no. of channels by no. of channels) vector, and _Gam\_shape_, which is a scalar.
-
-Then, each state is described by the distribution of the MAR autoregressive coefficients (and mean), which maximum a posterior is provided in _W.Mu\_W_, and the covariance matrix of the error, which maximum a posterior is given by _Omega.Omega\_rate /  Omega.Omega\_shape_.
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
