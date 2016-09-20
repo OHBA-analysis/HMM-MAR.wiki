@@ -52,7 +52,7 @@ The structure _options_ has, or can have, the following fields:
 
 ### Structure of the HMM-MAR object
 
-The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _ hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _ hmm.state(k).Omega.Omega\_rate /  hmm.state(k). Omega.Omega\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _ hmm.state(k).Omega.Omega\_rate /   hmm.state(k).Omega.Omega\_shape_.
+The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _ hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _hmm.state(k).Omega.Omega\_rate /  hmm.state(k). Omega.Omega\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _hmm.state(k).Omega.Omega\_rate /   hmm.state(k).Omega.Omega\_shape_.
 
 The HMM-MAR structure _hmm_ has the following fields: 
 
