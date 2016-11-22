@@ -189,6 +189,7 @@ When the number of channels is high, the MAR can overparametrise and/or be compu
 
 The parameter _options.pca_ is used to select the dimensionality of the decomposition. There are various options to specify it. If _options.pca < 1_, then it represents the amount of variance, and the data will be decomposed in a number of components such that this amount of variance is explained. If _options.pca >= 1_, then it represents the number of PCA components to keep. It can also accept the option of specifying both, in a two elements vector where the first element is the amount of variance and the second is the number of components. In this case, it will use the minimum of the two. Finally, if _options.pca_ has three elements, and the third element is equal to 2, then it will take the maximum instead of the minimum.
 
+***
 
 ### Computing the state spectra
 
