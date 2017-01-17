@@ -1,6 +1,6 @@
 ###Installation
 
-The toolbox does not have any external dependency. You just need to unzip the directory somewhere and add the paths by 
+The toolbox does not have any external dependency. You just need to unzip the directory somewhere and add the paths: 
 
     addpath(genpath('my_HMM-MAR_directory'))
 
