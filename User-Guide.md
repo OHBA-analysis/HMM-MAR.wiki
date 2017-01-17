@@ -1,3 +1,8 @@
+### Installation
+
+The toolbox does not have any external dependency. You just need to unzip the directory somewhere and add the paths by 
+    addpath(genpath('my_HMM-MAR_directory'))
+
 ### HMM-MAR model estimation
 
 The estimation of the HMM-MAR model is done through the function _hmmmar()_
