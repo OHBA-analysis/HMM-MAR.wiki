@@ -20,6 +20,7 @@ MAR models have an order parameter _P_, which defines how far we go back in time
 * To work on a low-dimensional version of the data using PCA (see below).
 * To avoid using the cross-channel terms, such that each state is characterised by their spectra but not the cross-spectra
 
+How to implement these options is detailed in the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
 In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. The use of the free energy (described below) as an automatic model selection criterion is also an option.
 
 ***
