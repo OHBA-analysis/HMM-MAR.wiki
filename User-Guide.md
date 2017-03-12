@@ -287,6 +287,9 @@ Output arguments
 
 The part related to the multitaper calculation is inspired by the code in the [Chronux toolbox](http://chronux.org)
 
+Once all the spectra is computed either way, we can obtain the evoked state probabilities given certain task. For example, in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) we applied the HMM-MAR on self-paced fingertapping data, where the subjects pressed a button every now and then. Given some vector _stimulus_ with 
+
+
 ***
 
 
