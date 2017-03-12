@@ -4,6 +4,8 @@ The toolbox does not have any external dependency. You just need to unzip the di
 
     addpath(genpath('my_HMM-MAR_directory'))
 
+***
+
 
 ### General guidelines
 
@@ -15,6 +17,7 @@ In EEG/MEG/intracraneal data, it again depends on the question. If one is aiming
 
 Please note that this is not intended to be a rigorous prescription. These guidelines are empirical and are based on our own research experience, and, in any case, are aimed to get you started rather than to provide optimal results. Whether certain configurations work better than others will also depend on the specifics of the data (amount of data, signal to noise ratio, number of channels, etc). 
 
+***
 
 ### HMM-MAR model estimation
 
