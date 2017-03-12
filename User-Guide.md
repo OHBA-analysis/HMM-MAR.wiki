@@ -200,6 +200,8 @@ The first provides the set of lags and the maximum lag for the configuration spe
 
 The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_, check the HMM-MAR parameters above for more details), returns the corresponding _order_ and _exptimelag_ parameters that we need to specify using an exponential lapse.
 
+In general, based on our latest experience it is preferable to work with a low order and avoid using exptimelag or orderoffset if possible. 
+
 ***
 
 ### Working in a (PCA) reduced space
