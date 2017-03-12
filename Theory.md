@@ -14,13 +14,13 @@ We provide a full Bayesian formulation of the model, where every element of the 
 
 ### MAR parametrisation
 
-MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). Depending on the type of data, this is not necessarily the best parametrisation. For example, in the case of MEG data, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. To get around this issue, we can 
+MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). The crucial parameter is then the order _P_. Specially when the number of regions is high, it is easy that for the MAR to overfit the data. That is, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. There are a number of ways to get around this issue
 
-* use an initial offset _P0_ so that the first lag is P0+1. 
-* use a lapse _L_ higher than 1, so that the MAR model uses lags (_t-1,t-2L,t-3L,...,t-P_)
-* use an exponential lapse, so that the separation between lags is exponential, and we concentrate more statistical power on the lags with more information, 
+* To use a low order, for example 3, and, if needed, increase that value and see how the segmentation changes. 
+* To work on a low-dimensional version of the data using PCA (see below).
+* To avoid using the cross-channel terms, such that each state is characterised by their spectra but not the cross-spectra
 
-In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. We recommend to start with the default, complete parametrisation, and then go on to increase _P0_ to a low value (1 or 2) and playing with a few values of the linear lapse _L_. The use of the free energy (described below) as an automatic model selection criterion is also an option. 
+In general, the best choice depends on the data, and typically requires some trial and error for a first-time analysis. The use of the free energy (described below) as an automatic model selection criterion is also an option.
 
 ***
 
