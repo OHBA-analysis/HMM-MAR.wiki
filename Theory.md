@@ -53,7 +53,7 @@ Because of the MAR correspondence with the frequency domain, the state segmentat
 The estimation of these quantities can be done by one of these two methods:
 
 1. A parametric estimation, using the MAR coefficients.
-2. A nonparametric estimation, using a novel statewise version of the multitaper introduced in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+2. A nonparametric estimation, using a novel statewise version of the multitaper introduced in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691). This would be the way to do it for example if the states were specified to be Gaussian distributions (i.e. MAR order equal to zero). 
 
 In the parametric case, we can use the MAR coefficients as returned by the model. These coefficients correspond to a maximum a posteriori estimation (which means that they have been regularised by the prior), and, as described above, can have an incomplete parametrisation. For the sake of spectral estimation, we prefer to re-estimate the MAR coefficients using maximum likelihood, as is standard in the signal processing literature, and use a complete parametrisation, i.e. using lags (_t-1_,_t-2_,...,_t-P_). This is the default behaviour of the toolbox. 
 
