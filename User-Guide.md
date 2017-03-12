@@ -70,7 +70,7 @@ The structure _options_ has, or can have, the following fields:
 
 ***
 
-### Structure of the HMM-MAR object
+### Structure of the HMM-MAR structure
 
 The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _hmm.state(k).Omega.Gam\_rate /  hmm.state(k). Omega.Gam\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _hmm.state(k).Omega.Gam\_rate /   hmm.state(k).Omega.Gam\_shape_.
 
@@ -123,6 +123,14 @@ Output arguments
 * **_viterbipath_**: a (no. of time points X 1) vector with the Viterbi path. 
 
 ***
+
+### Evoked State Probabilities 
+
+If we are dealing with task data, we can obtain the evoked state probabilities given certain task. For example, in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) we applied the HMM-MAR on self-paced fingertapping data, where the subjects pressed a button every now and then. Given some vector _stimulus_ (time points by one) containing when the subject pressed the button (1 indicating the data points when that happened and 0 otherwise), we can obtain task-locked state time courses by
+
+    evokedGamma = evokedStateProbability(stimulus,T,Gamma,window); 
+
+where _window_ indicates the length of the window around the event, and _T_ and _Gamma_ are specified as before. 
 
 ### Computation of the free energy
 
@@ -287,8 +295,11 @@ Output arguments
 
 The part related to the multitaper calculation is inspired by the code in the [Chronux toolbox](http://chronux.org)
 
-Once all the spectra is computed either way, we can obtain the evoked state probabilities given certain task. For example, in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) we applied the HMM-MAR on self-paced fingertapping data, where the subjects pressed a button every now and then. Given some vector _stimulus_ with 
+Once all the spectra is computed either way, we use the evoked state probabilities given certain task (see above) to build a HMM-based time-frequency representation. (The same can be done on resting-state data for a any given fragment of the state time courses). This is done by 
 
+    [psd_tf,coh_tf,pdc_tf] = hmmtimefreq(fit,Gamma,centered);
+
+where the frequency information will be centered for each frequency bin if _centered_ is 1 
 
 ***
 
