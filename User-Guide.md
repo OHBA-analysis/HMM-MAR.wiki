@@ -132,6 +132,8 @@ If we are dealing with task data, we can obtain the evoked state probabilities g
 
 where _window_ indicates the length of the window around the event, and _T_ and _Gamma_ are specified as before. 
 
+***
+
 ### Computation of the free energy
 
 The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different of the free energy using the function _evalfreeenergy()_.
