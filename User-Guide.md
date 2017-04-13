@@ -105,6 +105,7 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set options.order=0  and options.onpower=1. If we use the HMM-MAR with options.onpower=0, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
 
+***
 
 ### Semisupervised estimation
 
