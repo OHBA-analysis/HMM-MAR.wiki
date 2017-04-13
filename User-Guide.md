@@ -46,6 +46,7 @@ The structure _options_ has, or can have, the following fields:
 * **_K_**: maximum number of HMM states (mandatory, with no default).
 * **_Fs_**: Sampling frequency (default to 1). 
 * **_order_**: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
+* **_onpower_**: if 1, the HMM is run on power instead on using the raw time series.
 * **_timelag_**: the lapse between lags; for example, _timelag==2_ skips one sample for each sample that is taken, time_lag=3 skips 2, etc (default to 1). 
 * **_exptimelag_**: base for the exponential spacing of regressor samples. Samples are spaced by _round(exptimelags^n)_ with n=0,1,2, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_. If a value for _exptimelag_ higher than 1 is specified, then _timelag_ is ignored. 
 * **_orderoffset_**: offset to set the starting lag. For example, assuming _order==4_ and _timelag==1_, we will use lags {1,2,3,4} for _orderoffset=0_, or lags {3,4} for _orderoffset==2_. This parameter becomes particularly useful in situations of strong autocorrelations, as for example in MEG (default to 0).
@@ -99,6 +100,11 @@ Each element of the _state_ field contains the information of one state in a str
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
 ***
+
+### Using power and/or phase 
+
+There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set options.order=0  and options.onpower=1. If we use the HMM-MAR with options.onpower=0, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
+
 
 ### Semisupervised estimation
 
