@@ -84,8 +84,11 @@ The input data comes in two variables: _X_ and _T_. The former contains the time
  
 In order to avoid compatibility issues, the data cannot be provided, though, in SPM or any other neuroimaging software format.
 
-Regarding _T_
+Regarding _T_, it can be either a (N X 1) vector (where N is the total number of trials or segments for all subjects) containing the length of each trial/segment/subject, or a (no. of subjects X 1) cell with each element containing a vector (no. of trials X 1) reflecting the length of the trials for that particular subject. 
 
+For example, if there are 2 subjects, the first having 3 trials and the second having 4 trials, and all trials are 20000 time points, then T should be either _T={[20000 20000], [20000 20000 20000]}_ or _T=[20000 20000,20000 20000 20000]_.
+
+Note that _X_ and _T_ must be either both on cell format or both in matrix/vector format. 
 
 
 ***
