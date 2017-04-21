@@ -28,8 +28,8 @@ Further details about the format of the inputs is provided in the next section.
 
 Input arguments
 
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_X_**: The data time series 
+* **_T_**: The length of each trial/segment/subject
 * **_options_**: a structure with the HMM-MAR training options (see below for further specification)
 
 Output arguments
@@ -74,6 +74,22 @@ The structure _options_ has, or can have, the following fields:
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
 ***
+### Format of the inputs
+
+The input data comes in two variables: _X_ and _T_. The former contains the time series and the latter specifies the length of each segment (or trial or subject) of data. The time series _X_ can be supplied in the following formats: 
+
+* A (no. of time points X no. of channels) matrix with double or single precision numeric elements, with all subjects concatenated
+* A (no. of subjects X 1) Matlab cell containing one (no. of time points X no. of channels) matrix per subject.
+* A (no. of subjects X 1) Matlab cell containing a string pointing at a file in disk, which contains the data for that subject. The file can be either a text file (.txt) or a Matlab file (.mat), in which case the data must be contained in a matrix with name _X_. 
+ 
+In order to avoid compatibility issues, the data cannot be provided, though, in SPM or any other neuroimaging software format.
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+
+
+***
+
 
 ### Structure of the HMM-MAR structure
 
