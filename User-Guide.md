@@ -21,7 +21,8 @@ Please note that this is not intended to be a rigorous prescription. These guide
 
 ### HMM-MAR model estimation
 
-The estimation of the HMM-MAR model is done through the function _hmmmar()_
+The estimation of the HMM-MAR model is done through the function _hmmmar()_. 
+Further details about the format of the inputs is provided in the next section. 
 
     [hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (X,T,options)
 
