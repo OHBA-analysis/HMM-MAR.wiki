@@ -80,12 +80,12 @@ The input data comes in two variables: _X_ and _T_. The former contains the time
 
 * A (no. of time points X no. of channels) matrix with double or single precision numeric elements, with all subjects concatenated
 * A (no. of subjects X 1) Matlab cell containing one (no. of time points X no. of channels) matrix per subject.
-* A (no. of subjects X 1) Matlab cell containing a string pointing at a file in disk, which contains the data for that subject. The file can be either a text file (.txt) or a Matlab file (.mat), in which case the data must be contained in a matrix with name _X_. 
+* A (no. of subjects X 1) Matlab cell containing a string pointing at a file in disk, which contains the data for that subject. The file can be either a text file (.txt) or a Matlab file (.mat), in which case the data must be enclosed in a matrix named _X_. 
  
 In order to avoid compatibility issues, the data cannot be provided, though, in SPM or any other neuroimaging software format.
 
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+Regarding _T_
+
 
 
 ***
