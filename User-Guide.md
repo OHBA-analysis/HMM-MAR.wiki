@@ -28,13 +28,13 @@ Further details about the format of the inputs is provided in the next section.
 
 Input arguments
 
-* **_data_**: The data time series 
-* **_T_**: The length of each trial/segment/subject
-* **_options_**: a structure with the HMM-MAR training options (see below for further specification)
+* **_data_**: The data time series.
+* **_T_**: The length of each trial/segment/subject.
+* **_options_**: a structure with the HMM-MAR training options (see below for further specification).
 
 Output arguments
 
-* **_hmm_**: a structure with the estimated HMM-MAR model (see below for further specification)
+* **_hmm_**: a structure with the estimated HMM-MAR model (see below for further specification).
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, _Gamma_ has less rows than _data_ because the first _order_ time points of each trial do not have an associated state time course estimation. 
 * **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. _Xi_ has one row less per trial than _Gamma_. 
 * **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
@@ -143,9 +143,9 @@ Although these are outputs of the _hmmmar()_ function, they can also be estimate
 
 Input arguments
 
-* **_data_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_data_**: a (no. of time points X no. of channels) matrix containing the time series.
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of time points contained in _data_).
-* **_hmm_**: a structure with the HMM-MAR training options (see below for further specification)
+* **_hmm_**: a structure with the HMM-MAR training options (see below for further specification).
 
 Output arguments
 
