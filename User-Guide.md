@@ -24,11 +24,11 @@ Please note that this is not intended to be a rigorous prescription. These guide
 The estimation of the HMM-MAR model is done through the function _hmmmar()_. 
 Further details about the format of the inputs is provided in the next section. 
 
-    [hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (X,T,options)
+    [hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (data,T,options)
 
 Input arguments
 
-* **_X_**: The data time series 
+* **_data_**: The data time series 
 * **_T_**: The length of each trial/segment/subject
 * **_options_**: a structure with the HMM-MAR training options (see below for further specification)
 
@@ -76,7 +76,7 @@ The structure _options_ has, or can have, the following fields:
 ***
 ### Format of the inputs
 
-The input data comes in two variables: _X_ and _T_. The former contains the time series and the latter specifies the length of each segment (or trial or subject) of data. The time series _X_ can be supplied in the following formats: 
+The input data comes in two variables: _data_ and _T_. The former contains the time series and the latter specifies the length of each segment (or trial or subject) of data. The time series _data_ can be supplied in the following formats: 
 
 * A (no. of time points X no. of channels) matrix with double or single precision numeric elements, with all subjects concatenated
 * A (no. of subjects X 1) Matlab cell containing one (no. of time points X no. of channels) matrix per subject.
@@ -88,7 +88,7 @@ Regarding _T_, it can be either a (N X 1) vector (where N is the total number of
 
 For example, if there are 2 subjects, the first having 3 trials and the second having 4 trials, and all trials are 20000 time points, then T should be either _T={[20000 20000], [20000 20000 20000]}_ or _T=[20000 20000,20000 20000 20000]_.
 
-Note that _X_ and _T_ must be either both on cell format or both in matrix/vector format. 
+Note that _data_ and _T_ must be either both on cell format or both in matrix/vector format. 
 
 
 ***
@@ -135,15 +135,16 @@ Semisupervised prediction is also done using the _hmmmar()_ function, but the fi
 
 ### Estimation of the state time courses and Viterbi path
 
-Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ :
+Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ . Further details about the format of the inputs were provided in the **Format of the inputs** section
 
-    [Gamma,Xi] = hmmdecode(X,T,hmm,0) 
-    [viterbipath] = hmmdecode(X,T,hmm,1)
+
+    [Gamma,Xi] = hmmdecode(_data_,T,hmm,0) 
+    [viterbipath] = hmmdecode(_data_,T,hmm,1)
 
 Input arguments
 
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_data_**: a (no. of time points X no. of channels) matrix containing the time series 
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of hmmpred
 * **_hmm_**: a structure with the HMM-MAR training options (see below for further specification)
 
 Output arguments
