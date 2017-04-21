@@ -35,8 +35,8 @@ Input arguments
 Output arguments
 
 * **_hmm_**: a structure with the estimated HMM-MAR model (see below for further specification)
-* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, Gamma has less rows than X because the first _order_ time points of each trial do not have an associated state time course estimation. 
-* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, _Gamma_ has less rows than _data_ because the first _order_ time points of each trial do not have an associated state time course estimation. 
+* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. _Xi_ has one row less per trial than _Gamma_. 
 * **_vpath_**: a (no. of time points X 1) vector with the Viterbi path. 
 * **_GammaInit_**: the state time courses used after initialisation.
 * **_residuals_**: if the model is trained on the residuals (which happens if some of the connections have been clamped to a global value so that they do not drive the states), the value of such residuals.
@@ -48,8 +48,8 @@ The structure _options_ has, or can have, the following fields:
 * **_Fs_**: Sampling frequency (default to 1). 
 * **_order_**: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
 * **_onpower_**: if 1, the HMM is run on power instead on using the raw time series.
-* **_timelag_**: the lapse between lags; for example, _timelag==2_ skips one sample for each sample that is taken, time_lag=3 skips 2, etc (default to 1). 
-* **_exptimelag_**: base for the exponential spacing of regressor samples. Samples are spaced by _round(exptimelags^n)_ with n=0,1,2, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_. If a value for _exptimelag_ higher than 1 is specified, then _timelag_ is ignored. 
+* **_timelag_**: the lapse between lags; for example, _timelag==2_ skips one sample for each sample that is taken, _time_lag=3_ skips 2, etc (default to 1). 
+* **_exptimelag_**: base for the exponential spacing of regressor samples. Samples are spaced by _round(exptimelags^n)_ with _n=0,1,2_, never going further in the past than indicated by _order_. To check which past samples will be used, use the function _formorders()_; for finding out which value of _exptimelag_ is needed to cover until certain frequency using a given number of lags, use _higherorder()_. If a value for _exptimelag_ higher than 1 is specified, then _timelag_ is ignored. 
 * **_orderoffset_**: offset to set the starting lag. For example, assuming _order==4_ and _timelag==1_, we will use lags {1,2,3,4} for _orderoffset=0_, or lags {3,4} for _orderoffset==2_. This parameter becomes particularly useful in situations of strong autocorrelations, as for example in MEG (default to 0).
 * **_covtype_**: choice of the covariance matrix of the noise; "full" to have a full covariance matrix for each state (with off-diagonal elements different from zero), "uniquefull" to have one full covariance matrix for all states, "diag" to have a diagonal full covariance matrix for each state, and "uniquediag" to have one diagonal covariance matrix for all states (default to "full").
 * **_zeromean_**: if 1, the mean of the time series will not be used to drive the states (default to 1 if order is higher than 0, and 0 otherwise). 
@@ -57,7 +57,7 @@ The structure _options_ has, or can have, the following fields:
 * **_pca_**: if specified, the HMM will work on a reduced PCA space - refer to Section _Working in a (PCA) reduced space_ for more information. 
 * **_symmetricprior_**: if 1, the prior for the autoregressive coefficients relative to the relation from channel _j_ to channel _i_ is the same than the prior for the autoregressive coefficients modelling the relation from channel _i_ to channel _j_  (default to 1).
 * **_AR_**: if 1 and order>0, then the state model will be an ensemble of unrelated AR models instead of a complete MAR. This is equivalent to set _S_ to have the diagonal elements equal to 1 and the off-diagonal elements equal to -1.
-* **_S_**: a (no. of channels X no. of channels matrix), defining which autoregression coefficients are to be modelled and how. If the position (i,j) is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of S are -1, then the model would be an ensemble of unrelated AR models). If the position (i,j) is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position (i,j) is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1). In the current version, this is implemented only for _diag_ or _uniquediag_ error covariance matrices (parameter _covtype_).  
+* **_S_**: a (no. of channels X no. of channels matrix), defining which autoregression coefficients are to be modelled and how. If the position _(i,j)_ is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of _S_ are -1, then the model would be an ensemble of unrelated AR models). If the position _(i,j)_ is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position _(i,j)_ is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1). In the current version, this is implemented only for _diag_ or _uniquediag_ error covariance matrices (parameter _covtype_).  
 * **_dropstates_**: if 1, states whose fractional occupancy falls below a given threshold are eliminated from the model; if 0, they are kept but they are not updated anymore (default to 1).
 * **_tol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for the algorithm to stop (default to 1E-5).
 * **_cyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _tol_ is reached. (Default to 1000).
@@ -123,7 +123,7 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 ### Using power and/or phase 
 
-There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set options.order=0  and options.onpower=1. If we use the HMM-MAR with options.onpower=0, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
+There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set _options.order=0_  and _options.onpower=1_. If we use the HMM-MAR with _options.onpower=0_, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
 
 ***
 
@@ -144,13 +144,13 @@ Although these are outputs of the _hmmmar()_ function, they can also be estimate
 Input arguments
 
 * **_data_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of hmmpred
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of time points contained in _data_).
 * **_hmm_**: a structure with the HMM-MAR training options (see below for further specification)
 
 Output arguments
 
-* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, Gamma has less rows than X because the first _order_ time points of each trial do not have an associated state time course estimation. 
-* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. Xi has one row less per trial than Gamma. 
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, Gamma has less rows than _data_ because the first _order_ time points of each trial do not have an associated state time course estimation. 
+* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data. _Xi_ has one row less per trial than Gamma. 
 * **_viterbipath_**: a (no. of time points X 1) vector with the Viterbi path. 
 
 ***
@@ -174,7 +174,7 @@ The main _hmmmar()_ function provides the history of the free energy throughout 
 Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X).
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of _T_ must be equal to the number of rows of _X_).
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data.
 * **_hmm_**: a structure with the estimated HMM-MAR model.
@@ -193,8 +193,8 @@ Cross-validation is an alternative to the free energy for model selection of the
 
 Input arguments
 
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_.
 * **_options_**: a structure with the HMM-MAR training options, which are the same than for the HMM-MAR model plus the following options:
 * **_options.cvrep_**: the number of HMM-MAR per CV iteration, out of which the best according to the free energy will be selected (default to 1).
 * **_options.cvmode_**: the routine returns the log-likelihood if 1, the fractional error if 2, and both if 3 (default to 1). 
@@ -263,17 +263,17 @@ The parametric spectra is computed by the function
 
 Input arguments
 
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of _T_ must be equal to the number of rows of _X_.
 * **_hmm_**: a structure with the estimated HMM-MAR model.
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_options.Fs_**: sampling frequency of the data.
-* **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 options.Fs/2]).
+* **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to _[0 options.Fs/2]_).
 * **_options.Nf_**: no. of frequencies to be computed in the range minHz-maxHz.
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.order_**: if we want a higher MAR order than that used for training, specify it here (a new set of MAR models will be estimated).
 * **_options.MLestimation_**: if 0, it will use the MAR models as they were returned by the HMM-MAR inference (i.e. a posterior distribution instead of maximum likelihood); if 1, it will use a maximum likelihood estimation (default to 1).
-* **_options.completelags_**: if _MLestimation_ is true and _completelags_ is true, the MAR spectra will be calculated using maximum likelihood with the complete set of lags up to the specified order, i.e. lags=1,2,...,order (default to 1). 
+* **_options.completelags_**: if _MLestimation_ is true and _completelags_ is true, the MAR spectra will be calculated using maximum likelihood with the complete set of lags up to the specified order, i.e. _lags=1,2,...,order_ (default to 1). 
 * **_options.level_**: "group" for group level estimations, or 'subject' for subject level estimation, in which case no jackknife is allowed (default to "group").
 
 Output arguments
@@ -298,8 +298,8 @@ The non-parametric spectra is computed by the function
 
 Input arguments
 
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series 
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_.
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_options.Fs_**: sampling frequency of the data.
 * **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 options.Fs/2]).
@@ -326,13 +326,13 @@ Output arguments
 * **_sdphase_**: (2 x Nf x no. of channels x no. of channels) jackknife standard deviation of the phase
 * **_f_**: (Nf x 1) frequency vector.
 
-The part related to the multitaper calculation is inspired by the code in the [Chronux toolbox](http://chronux.org)
+The part related to the multitaper calculation is inspired by the code in the [Chronux toolbox](http://chronux.org).
 
 Once all the spectra is computed either way, we use the evoked state probabilities given certain task (see above) to build a HMM-based time-frequency representation. (The same can be done on resting-state data for a any given fragment of the state time courses). This is done by 
 
     [psd_tf,coh_tf,pdc_tf] = hmmtimefreq(fit,Gamma,centered);
 
-where the frequency information will be centered for each frequency bin if _centered_ is 1 
+where the frequency information will be centered for each frequency bin if _centered_ is 1.
 
 ***
 
@@ -341,7 +341,7 @@ where the frequency information will be centered for each frequency bin if _cent
 
 Once we have run the inference process on the entire data, we have state time courses for each subject and group-level states (i.e. the same states for all subjects). In some cases, we may be also interested on the specific manifestation of the states for each subject, in terms of their MAR representation or in terms of their spectral properties. To obtain subject-specific states we just need to use the state time courses for a particular subject and re-infer the states given such state time courses. From there we can estimate subject-specific spectral information.
 
-Assuming that the data for a given subject is stored in {X_subj,T_subj} and that we have the state time courses for this subject in Gamma_subj, we would do
+Assuming that the data for a given subject is stored in _{X_subj,T_subj}_ and that we have the state time courses for this subject in Gamma_subj, we would do
 
     hmm_subj = subject_hmm(data_subj,T_subj,hmm,Gamma_subj,Xi_subj);
 
@@ -360,7 +360,7 @@ The sign ambiguity issue is taken care of by the following function, which is **
 Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of X).
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_).
 * **_options.maxlag_**: max lag to consider, considering that we are including lagged autocovariance matrices in the calculation (default to 4).
 * **_options.nbatch_**: no. of channels to evaluate at each iteration of the optimisation process (default to no. of channels). 
 * **_options.noruns_**: how many random initialisations will be carried out (default to 50).
@@ -377,4 +377,5 @@ The effective flipping is done with the function:
 
     X = flipdata(X,T,flips)
 
-which uses the output of _findflips()_
+which uses the output of _findflips()_.
+
