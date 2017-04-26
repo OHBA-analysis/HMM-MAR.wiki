@@ -275,7 +275,7 @@ Input arguments
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.order_**: if we want a higher MAR order than that used for training, specify it here (a new set of MAR models will be estimated).
 * **_options.MLestimation_**: if 0, it will use the MAR models as they were returned by the HMM-MAR inference (i.e. a posterior distribution instead of maximum likelihood); if 1, it will use a maximum likelihood estimation (default to 1).
-* **_standardise_**: whether or not to standardise each subject/trial such that each channel has mean equal to zero and standard deviation equal to one (default 0).  
+* **_options.standardise_**: whether or not to standardise each subject/trial such that each channel has mean equal to zero and standard deviation equal to one (default 0).  
 * **_options.completelags_**: if _MLestimation_ is true and _completelags_ is true, the MAR spectra will be calculated using maximum likelihood with the complete set of lags up to the specified order, i.e. _lags=1,2,...,order_ (default to 1). 
 * **_options.level_**: "group" for group level estimations, or 'subject' for subject level estimation, in which case no jackknife is allowed (default to "group").
 
@@ -309,7 +309,7 @@ Input arguments
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.win_**: number of time points per non-overlapping window; this parameter relates to the frequency resolution (default to min(T)).
 * **_options.tapers_**: a numeric vector [TW K] where TW is the time-bandwidth product and K is the number of tapers to be used in the multitaper calculation, which must be less than or equal to 2TW-1 (default to [4 7]).
-* **_standardise_**: whether or not to standardise each subject/trial such that each channel has mean equal to zero and standard deviation equal to one (default 0).  
+* **_options.standardise_**: whether or not to standardise each subject/trial such that each channel has mean equal to zero and standard deviation equal to one (default 0).  
 * **_options.pad_**: the amount of padding used by the fast Fourier transform (FFT), used to improve the efficiency of the  FFT and increase the number of frequency bins (higher than -1, default to 0).
 * **_options.tol_**: tolerance limit for the Wilson algorithm used to get PDC (default to 1e-18).
 * **_options.numIterations_**: no. iterations for the Wilson algorithm used to get PDC (default to 100).
