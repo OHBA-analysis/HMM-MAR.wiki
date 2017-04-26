@@ -25,6 +25,7 @@ Please note that this is not intended to be a rigorous prescription. These guide
 
 The estimation of the HMM-MAR model is done through the function _hmmmar()_. 
 Further details about the format of the inputs is provided in the next section. 
+(Note that, by default, the data is standardised for each subject - see _options.standardise_ below).
 
     [hmm, Gamma, Xi, vpath, GammaInit, residuals, fehist] = hmmmar (data,T,options)
 
