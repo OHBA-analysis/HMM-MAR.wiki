@@ -74,6 +74,11 @@ Using the sign disambiguity to unflip them:
     flips = findflip(X,T,options_sf);
     X = flipdata(X,T,flips);
 
+Compare the estimated flipping and the flipping that we generated earlier
+
+    flips
+    Flips
+
 Training an HMM-MAR model:
 
     options = struct();
