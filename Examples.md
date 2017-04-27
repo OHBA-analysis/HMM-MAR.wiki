@@ -90,7 +90,7 @@ Training an HMM-MAR model:
     options.zeromean = 0;
     options.verbose = 1;
 
-    [hmm, Gamma] = hmmmar(X,T,options);
+    [hmm, Gamma,Xi] = hmmmar(X,T,options);
     plot(fehist,'k', 'LineWidth',3)
 
 Using cross-validation to assess this configuration of parameters:
