@@ -1,4 +1,8 @@
-Some basic examples of the basic HMM-MAR toolbox functionality are next provided. Initialising the parameters:
+The next shows some basic examples of the basic HMM-MAR toolbox functionality. 
+This is similar to what's in the file example.m.
+Additionally, the file run_HMMMAR.m contains some typical settings that can be used in real data. 
+
+Initialising the parameters:
 
     addpath(genpath('.')) % assuming we are in the HMM-MAR directory
     K = 4; % number of states
