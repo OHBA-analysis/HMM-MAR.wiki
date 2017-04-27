@@ -86,7 +86,7 @@ Training an HMM-MAR model:
     options.Fs = Fs; 
     options.covtype = 'full';
     options.order = 6;
-    options.timelag = 2; 
+    options.timelag = 1; 
     options.DirichletDiag = 2; 
     options.tol = 1e-8;
     options.cyc = 100;
