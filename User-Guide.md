@@ -172,7 +172,10 @@ where _window_ indicates the length of the window around the event, and _T_ and 
 
 ### Computation of the free energy
 
-The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different of the free energy using the function _evalfreeenergy()_.
+The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different parts of the free energy using the function _evalfreeenergy()_. 
+Note that the hmmmar() function by default normalise the data for each subject (see options.standarise), 
+which is not done in the function _evalfreeenergy()_. For that reason, the output of _evalfreeenergy()_
+can be different than the free energy reported during training.  
 
     FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm)
 
