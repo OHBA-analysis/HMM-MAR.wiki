@@ -126,7 +126,7 @@ Getting the non-parametric spectra:
     options_mt.p = 0;
     options_mt.win = 500;
     options_mt.Gamma = Gamma;
-    spectral_info = hmmspectramt(X,T,options_mt);
+    spectral_info = hmmspectramt(X,T,Gamma,options_mt);
 
 Plotting the non-parametric spectra:
 
