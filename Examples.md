@@ -100,6 +100,7 @@ Using cross-validation to assess this configuration of parameters:
 Getting the different components of the free energy:
 
     FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm);  
+    sum(FrEn)
 
 Getting the parametric MAR spectra:
 
