@@ -86,14 +86,8 @@ Training an HMM-MAR model:
     options.Fs = Fs; 
     options.covtype = 'full';
     options.order = 6;
-    options.timelag = 1; 
     options.DirichletDiag = 2; 
-    options.tol = 1e-8;
-    options.cyc = 100;
     options.zeromean = 0;
-    options.inittype = 'hmmmar';
-    options.initcyc = 10;
-    options.initrep = 5;
     options.verbose = 1;
 
     [hmm, Gamma] = hmmmar(X,T,options);
