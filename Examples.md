@@ -102,6 +102,11 @@ Getting the different components of the free energy:
     FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm);  
     sum(FrEn)
 
+Note that the free energy we obtained this way is not the same than we got in the training.
+That is because the hmmmar() function by default standardised the data for each subject
+(see _options.standarise_), whereas, in this call to _evalfreeenergy()_, the data have not
+been standardise.
+
 Getting the parametric MAR spectra:
 
     options.Fs = Fs; 
