@@ -109,7 +109,7 @@ Getting the parametric MAR spectra:
     options.MLestimation = 1; 
     options.order = 20; % increase the order
     options.p = 0.01;
-    spectral_info = hmmspectramar(X,T,hmm,Gamma,options);
+    spectral_info = hmmspectramar(X,T,[],Gamma,options);
 
 Plotting the MAR spectra:
 
