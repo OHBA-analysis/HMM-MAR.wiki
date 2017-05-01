@@ -143,8 +143,8 @@ Semisupervised prediction is also done using the _hmmmar()_ function, but the fi
 Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ . Further details about the format of the inputs were provided in the **Format of the inputs** section
 
 
-    [Gamma,Xi] = hmmdecode(_data_,T,hmm,0) 
-    [viterbipath] = hmmdecode(_data_,T,hmm,1)
+    [Gamma,Xi] = hmmdecode(data,T,hmm,0) 
+    [viterbipath] = hmmdecode(data,T,hmm,1)
 
 Input arguments
 
