@@ -91,7 +91,6 @@ Training an HMM-MAR model:
     options.verbose = 1;
 
     [hmm, Gamma,Xi] = hmmmar(X,T,options);
-    plot(fehist,'k', 'LineWidth',3)
 
 Using cross-validation to assess this configuration of parameters:
 
