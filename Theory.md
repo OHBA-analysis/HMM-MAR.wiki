@@ -2,19 +2,19 @@ HMM-MAR produces a probabilistic segmentation of (possibly multichannel) data in
 
 Contents of this page: 
 
-[Model description](#model-description)
+- [Model description](#model-description)
 
-[MAR parametrisation](#param)
+- [MAR parametrisation](#param)
 
-[Targeting specific connections](#targetconn)
+- [Targeting specific connections](#targetconn)
 
-[Model selection](#model)
+- [Model selection](#model)
 
-[Spectral description of the states](#spectral)
+- [Spectral description of the states](#spectral)
 
-[Semisupervised learning](#semi)
+- [Semisupervised learning](#semi)
 
-[Sign ambiguity](#sign)
+- [Sign ambiguity](#sign)
 
 
 ***
