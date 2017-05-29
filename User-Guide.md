@@ -162,6 +162,20 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 ### <a name="preproc"></a> Preprocessing 
 
+The toolbox offers a few basic preprocessing options:
+
+- Detrending the data: In M/EEG it is often the case that there are strong trends in the data (e.g. the magnitude of the signal going up continuously for an entire trial). By using _options.detrend=1_, we would remove the linear trends in the data for each channel and trial separately. 
+
+- Standardisation: In order to avoid the segmentation to be dominated by differences between trials in terms of signal scaling or shifting (which would hamper the model to focus on the dynamics), we can standardise (center and make the standard deviation equal to one) the signal for each trial, such that all trials and channels have the same mean and standard deviation. This is done by using _options.standardise=1_ (which is the option by default). 
+
+- Computing the Hilbert envelope of the signal, in order to focus on changes in power and ignore phase. This is done with _options.onpower=1_. 
+
+- PCA: The data can be projected in a low-dimensional PCA space in order to alleviate computations. See [Working in a (PCA) reduced space](#pca) later. 
+
+- Downsampling: The data can be downsampled to a new frequency, indicated (in Hz) in the field _options.downsample_. This is particularly convenient when working on the power time series, given that changes in power are known to be relatively slow.  
+
+Importantly, the preprocessing is done in this order. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as implemented). Currently, it is not an option to change the order of these steps, so, if desired, must be done manually. 
+
 There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set _options.order=0_  and _options.onpower=1_. If we use the HMM-MAR with _options.onpower=0_, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
 
 ***
