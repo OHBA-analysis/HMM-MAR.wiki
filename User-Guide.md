@@ -10,9 +10,9 @@ Contents of this page:
 
 - [Structure of the HMM-MAR object](#struct)
 
-- [Using power and/or phase](#semi)
+- [Using power and/or phase](#power)
 
-- [Semisupervised estimation](#sign)
+- [Semisupervised estimation](#semi)
 
 - [Estimation of the state time courses and Viterbi path](#stc)
 
@@ -133,7 +133,7 @@ Note that _data_ and _T_ must be either both on cell format or both in matrix/ve
 
 ***
 
-### Structure of the HMM-MAR object
+### <a name="struct"></a> Structure of the HMM-MAR object
 
 The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _hmm.state(k).Omega.Gam\_rate /  hmm.state(k). Omega.Gam\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _hmm.state(k).Omega.Gam\_rate /   hmm.state(k).Omega.Gam\_shape_.
 
@@ -160,19 +160,19 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 ***
 
-### Using power and/or phase 
+### <a name="power"></a> Using power and/or phase 
 
 There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set _options.order=0_  and _options.onpower=1_. If we use the HMM-MAR with _options.onpower=0_, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
 
 ***
 
-### Semisupervised estimation
+### <a name="semi"></a> Semisupervised estimation
 
 Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields _X_ (time series; with dimension no. of time points X no. of channels) and _C_ (states, no. of time points X no. of states). Some rows of _C_ will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of _C_ must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of _C_ will be ignored. 
 
 ***
 
-### Estimation of the state time courses and Viterbi path
+### <a name="stc"></a> Estimation of the state time courses and Viterbi path
 
 Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ . Further details about the format of the inputs were provided in the **Format of the inputs** section
 
@@ -194,7 +194,7 @@ Output arguments
 
 ***
 
-### Evoked State Probabilities 
+### <a name="evoked"></a> Evoked State Probabilities 
 
 If we are dealing with task data, we can obtain the evoked state probabilities given certain task. For example, in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) we applied the HMM-MAR on self-paced fingertapping data, where the subjects pressed a button every now and then. Given some vector _stimulus_ (time points by one) containing when the subject pressed the button (1 indicating the data points when that happened and 0 otherwise), we can obtain task-locked state time courses by
 
@@ -204,7 +204,7 @@ where _window_ indicates the length of the window around the event, and _T_ and 
 
 ***
 
-### Computation of the free energy
+### <a name="fe"></a> Computation of the free energy
 
 The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can have more detail on the different parts of the free energy using the function _evalfreeenergy()_. 
 Note that the _hmmmar()_ function by default normalises the data for each subject (see _options.standarise_), 
@@ -227,7 +227,7 @@ Output arguments
 
 ***
 
-### Cross-validated log-likelihood 
+### <a name="cv"></a> Cross-validated log-likelihood 
 
 Cross-validation is an alternative to the free energy for model selection of the MAR parameters (yet not of _K_), more principled but computationally more demanding
 
@@ -248,7 +248,7 @@ Output arguments
 
 ***
 
-### Simulating data from a HMM-MAR model 
+### <a name="sim"></a> Simulating data from a HMM-MAR model 
 
 Simulating both the hidden state time courses and the data is possible with the function:
  
@@ -272,7 +272,7 @@ Output arguments
 
 ***
 
-### Handling the lags
+### <a name="lags"></a> Handling the lags
 
 In order to manipulate the configuration of the MAR lags, there are two functions that can be useful 
 
@@ -287,7 +287,7 @@ In general, based on our latest experience it is preferable to work with a low o
 
 ***
 
-### Working in a (PCA) reduced space
+### <a name="pca"></a> Working in a (PCA) reduced space
 
 When the number of channels is high, the MAR can overparametrise and/or be computationally expensive. To get around this issue, one possibility is to work in a low-dimensional space that represents the data as faithfully as possible. In the toolbox, the possibility of working in PCA space is implemented. Other options would be possible (ICA, nonlinear PCA, etc) but they are not currently implemented. The PCA decomposition also works for the Gaussian model (order=0).
 
@@ -295,7 +295,7 @@ The parameter _options.pca_ is used to select the dimensionality of the decompos
 
 ***
 
-### Computing the state spectra
+### <a name="spectra"></a> Computing the state spectra
 
 The state spectra can be computed using either a parametric (MAR) or a non-parametric approach. For more information about these, check the [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory) Section, or, for even more detail, refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
@@ -380,7 +380,7 @@ where the frequency information will be centered for each frequency bin if _cent
 
 ***
 
-### Finding subject-specific states
+### <a name="dual"></a> Finding subject-specific states
 
 Once we have run the inference process on the entire data, we have state time courses for each subject and group-level states (i.e. the same states for all subjects). In some cases, we may be also interested on the specific manifestation of the states for each subject, in terms of their MAR representation or in terms of their spectral properties. To obtain subject-specific states we just need to use the state time courses for a particular subject and re-infer the states given such state time courses. From there we can estimate subject-specific spectral information.
 
@@ -394,7 +394,7 @@ With this structure, we can estimate subject-specific spectral information exact
 
 ***
 
-### Sign flipping
+### <a name="sign"></a> Sign flipping
 
 The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. 
 
