@@ -1,3 +1,39 @@
+Contents of this page: 
+
+- [Installation](#model-description)
+
+- [General guidelines](#guide)
+
+- [HMM-MAR model estimation](#estimation)
+
+- [Format of the inputs](#inputs)
+
+- [Structure of the HMM-MAR object](#struct)
+
+- [Using power and/or phase](#semi)
+
+- [Semisupervised estimation](#sign)
+
+- [Estimation of the state time courses and Viterbi path](#stc)
+
+- [Evoked State Probabilities](#evoked)
+
+- [Computation of the free energy](#fe)
+
+- [Cross-validated log-likelihood](#cv)
+
+- [Simulating data from a HMM-MAR model]{#sim)
+
+- [Handling the lags](#lags)
+
+- [Working in a (PCA) reduced space](#pca)
+
+- [Computing the state spectra](#spectra)
+
+- [Finding subject-specific states](#dual)
+
+- [Sign flipping](#sign)
+
 ### Installation
 
 The toolbox does not have any external dependency. You just need to unzip the directory somewhere and add the paths: 
@@ -99,7 +135,7 @@ Note that _data_ and _T_ must be either both on cell format or both in matrix/ve
 ***
 
 
-### Structure of the HMM-MAR structure
+### Structure of the HMM-MAR object
 
 The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _hmm.state(k).Omega.Gam\_rate /  hmm.state(k). Omega.Gam\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _hmm.state(k).Omega.Gam\_rate /   hmm.state(k).Omega.Gam\_shape_.
 
@@ -345,7 +381,6 @@ Once all the spectra is computed either way, we use the evoked state probabiliti
 where the frequency information will be centered for each frequency bin if _centered_ is 1.
 
 ***
-
 
 ### Finding subject-specific states
 
