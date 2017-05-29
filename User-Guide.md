@@ -1,6 +1,6 @@
 Contents of this page: 
 
-- [Installation](#model-description)
+- [Installation](#installation)
 
 - [General guidelines](#guide)
 
@@ -22,7 +22,7 @@ Contents of this page:
 
 - [Cross-validated log-likelihood](#cv)
 
-- [Simulating data from a HMM-MAR model]{#sim)
+- [Simulating data from a HMM-MAR model](#sim)
 
 - [Handling the lags](#lags)
 
@@ -34,7 +34,7 @@ Contents of this page:
 
 - [Sign flipping](#sign)
 
-### Installation
+### <a name="installation"></a> Installation
 
 The toolbox does not have any external dependency. You just need to unzip the directory somewhere and add the paths: 
 
@@ -43,7 +43,7 @@ The toolbox does not have any external dependency. You just need to unzip the di
 ***
 
 
-### General guidelines
+### <a name="guide"></a> General guidelines
 
 The toolbox can be applied to any data modality (EEG,MEG,fMRI,ECoG,etc). However, although the HMM is a general framework, different configurations can adapt better to the different modalities. 
 
@@ -57,7 +57,7 @@ Please note that this is not intended to be a rigorous prescription. These guide
 
 ***
 
-### HMM-MAR model estimation
+### <a name="estimation"></a> HMM-MAR model estimation
 
 The estimation of the HMM-MAR model is done through the function _hmmmar()_. 
 Further details about the format of the inputs is provided in the next section. 
@@ -115,7 +115,7 @@ The structure _options_ has, or can have, the following fields:
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
 ***
-### Format of the inputs
+### <a name="inputs"></a> Format of the inputs
 
 The input data comes in two variables: _data_ and _T_. The former contains the time series and the latter specifies the length of each segment (or trial or subject) of data. The time series _data_ can be supplied in the following formats: 
 
@@ -131,9 +131,7 @@ For example, if there are 2 subjects, the first having 3 trials and the second h
 
 Note that _data_ and _T_ must be either both on cell format or both in matrix/vector format. 
 
-
 ***
-
 
 ### Structure of the HMM-MAR object
 
