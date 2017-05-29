@@ -168,7 +168,7 @@ The toolbox offers a few basic preprocessing options:
 
 - Standardisation: In order to avoid the segmentation to be dominated by differences between trials in terms of signal scaling or shifting (which would hamper the model to focus on the dynamics), we can standardise (center and make the standard deviation equal to one) the signal for each trial, such that all trials and channels have the same mean and standard deviation. This is done by using _options.standardise=1_ (which is the option by default). 
 
-- Computing the Hilbert envelope of the signal, in order to focus on changes in power and ignore phase. This is done with _options.onpower=1_. 
+- Computing the Hilbert envelope of the signal, in order to focus on changes in power and ignore phase. In this case, dealing with sign ambiguity is no longer necessary. This is done with _options.onpower=1_. 
 
 - PCA: The data can be projected in a low-dimensional PCA space in order to alleviate computations. See [Working in a (PCA) reduced space](#pca) later. 
 
@@ -410,7 +410,7 @@ With this structure, we can estimate subject-specific spectral information exact
 
 ### <a name="sign"></a> Sign flipping
 
-The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. 
+The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. This step is however not necessary if working with the power time series (by setting _options.onpower=1_).
 
     [flips,scorepath] = findflip(X,T,options)
 
