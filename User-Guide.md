@@ -10,7 +10,7 @@ Contents of this page:
 
 - [Structure of the HMM-MAR object](#struct)
 
-- [Using power and/or phase](#power)
+- [Preprocessing](#preproc)
 
 - [Semisupervised estimation](#semi)
 
@@ -160,7 +160,7 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 ***
 
-### <a name="power"></a> Using power and/or phase 
+### <a name="preproc"></a> Preprocessing 
 
 There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set _options.order=0_  and _options.onpower=1_. If we use the HMM-MAR with _options.onpower=0_, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
 
