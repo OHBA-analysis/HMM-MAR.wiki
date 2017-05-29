@@ -1,8 +1,14 @@
 HMM-MAR produces a probabilistic segmentation of (possibly multichannel) data into states (or brain networks) that are driven and characterised by their time and spectral signatures. The inference procedure simultaneously estimates when the states happen and what are the parameters describing their probability distribution. This section aims to provide a short theoretical introduction about what this means, how is done and what it can be done with the products of this segmentation. For a more detailed description, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691). To go straight to the practicalities, visit the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
 
+[Model description](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory#model-description)
+
+[MAR parametrisation](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory#MAR-parametrisation)
+
+[Targeting specific connections](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory#Targeting-specific-connections)
+
 ***
 
-### Model description
+### [Model description](#Model-description)
 
 The HMM-MAR has two key ingredients: the Hidden Markov Model (HMM) and the Multivariate Autoregressive model (MAR). An HMM describes a time series as a sequence of states, where each state has its own model of the observed data (i.e., the observation model) and the probability of being at a given state at each time point depends on the states assignment in the previous time point. The transition probabilities (how likely is to be in state _j_ if we were in state _i_ just before) are also estimated by the model. 
 
@@ -12,7 +18,7 @@ We provide a full Bayesian formulation of the model, where every element of the 
 
 ***
 
-### MAR parametrisation
+### [MAR parametrisation](#MAR-parametrisation)  
 
 MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). The crucial parameter is then the order _P_. Specially when the number of regions is high, it is easy that for the MAR to overfit the data. That is, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. There are a number of ways to get around this issue
 
@@ -25,7 +31,7 @@ In general, the best choice depends on the data, and typically requires some tri
 
 ***
 
-### Targeting specific connections
+### [Targeting specific connections](Targeting-specific-connections)
 
 The HMM-MAR toolbox allows for clamping certain connections to a certain global value so that they do not drive the state transitions. This can be used for investigating the transient dynamics of a particular set of connections. For example, we can force the HMM dynamics to be driven by just the spectral power of each channel separately by setting to zero the cross-channel connections, or we can focus on coherence modulations by holding the diagonal elements of the autoregression coefficient matrices to a fixed maximum likelihood value, or we might have a particular hypothesis, where we are interested only in the connections depicted in green in the Figure. 
 
