@@ -4,7 +4,7 @@ Contents of this page:
 
 [Model description](#model-description)
 
-[MAR parametrisation](#MAR-parametrisation)
+[MAR parametrisation](#param)
 
 [Targeting specific connections](#targetconn)
 
@@ -29,7 +29,7 @@ We provide a full Bayesian formulation of the model, where every element of the 
 
 ***
 
-### <a name="#MAR-parametrisation"></a> MAR parametrisation  
+### <a name="param"></a> MAR parametrisation  
 
 MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). The crucial parameter is then the order _P_. Specially when the number of regions is high, it is easy that for the MAR to overfit the data. That is, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. There are a number of ways to get around this issue
 
@@ -50,7 +50,7 @@ The HMM-MAR toolbox allows for clamping certain connections to a certain global 
 
 ***
 
-### <a name="#model"></a> Model selection
+### <a name="model"></a> Model selection
 
 In order to determine the number of HMM states, _K_, a possible strategy is to fix the maximum number, and then the Bayesian inference process can discard some of them if there is insufficient evidence to support their presence in the data. The free energy, a quantity that approximates the model evidence, can also be used to choose _K_. For the other parameters (such as the order) we can utilise the free energy or leave-one-out cross-validation, where we first run the model for part of the data and, then, we estimate the state time courses for the left-out data (without modifying the states) and obtain the data likelihood or the fractional error. Note that cross-validation cannot be used to choose the number of states, because, considering the model has more states to choose from at each time point, it will always prefer the solution with the highest _K_. Cross-validation is perhaps more principled, but computationally more demanding, especially when the number of trials/segments/subjects is high.  
 
