@@ -1,14 +1,24 @@
 HMM-MAR produces a probabilistic segmentation of (possibly multichannel) data into states (or brain networks) that are driven and characterised by their time and spectral signatures. The inference procedure simultaneously estimates when the states happen and what are the parameters describing their probability distribution. This section aims to provide a short theoretical introduction about what this means, how is done and what it can be done with the products of this segmentation. For a more detailed description, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691). To go straight to the practicalities, visit the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
 
-[Model description](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory#model-description)
+Contents of this page: 
 
-[MAR parametrisation](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory#MAR-parametrisation)
+[Model description](#model-description)
+
+[MAR parametrisation](#MAR-parametrisation)
 
 [Targeting specific connections](#targetconn)
 
+[Spectral description of the states](#spectral)
+
+[Semisupervised learning](#semi)
+
+[Sign ambiguity](#sign)
+
+Model selection
+
 ***
 
-### [Model description](#Model-description)
+### <a name="model-description"></a> Model description
 
 The HMM-MAR has two key ingredients: the Hidden Markov Model (HMM) and the Multivariate Autoregressive model (MAR). An HMM describes a time series as a sequence of states, where each state has its own model of the observed data (i.e., the observation model) and the probability of being at a given state at each time point depends on the states assignment in the previous time point. The transition probabilities (how likely is to be in state _j_ if we were in state _i_ just before) are also estimated by the model. 
 
@@ -18,7 +28,7 @@ We provide a full Bayesian formulation of the model, where every element of the 
 
 ***
 
-### [MAR parametrisation](#MAR-parametrisation)  
+### <a name="#MAR-parametrisation"></a> MAR parametrisation  
 
 MAR models have an order parameter _P_, which defines how far we go back in time to predict each time point. The most typical MAR model uses a complete parametrisation, where the prediction of each time point _t_ uses lags (_t-1_,_t-2_,...,_t-P_). The crucial parameter is then the order _P_. Specially when the number of regions is high, it is easy that for the MAR to overfit the data. That is, a relatively simple MAR model can explain a lot of variance, which will induce the HMM-MAR inference process to drop most of the states of the model by letting a few (or even one) dominant states to control the entire time series, thus hindering the discovery of quasi-stationary connectivity networks. There are a number of ways to get around this issue
 
@@ -31,7 +41,7 @@ In general, the best choice depends on the data, and typically requires some tri
 
 ***
 
-### <a name="targetconn"></a>Targeting specific connections
+### <a name="targetconn"></a> Targeting specific connections
 
 The HMM-MAR toolbox allows for clamping certain connections to a certain global value so that they do not drive the state transitions. This can be used for investigating the transient dynamics of a particular set of connections. For example, we can force the HMM dynamics to be driven by just the spectral power of each channel separately by setting to zero the cross-channel connections, or we can focus on coherence modulations by holding the diagonal elements of the autoregression coefficient matrices to a fixed maximum likelihood value, or we might have a particular hypothesis, where we are interested only in the connections depicted in green in the Figure. 
 
@@ -39,7 +49,7 @@ The HMM-MAR toolbox allows for clamping certain connections to a certain global 
 
 ***
 
-### Model selection
+### <a name="#Model selection"></a> Model selection
 
 In order to determine the number of HMM states, _K_, a possible strategy is to fix the maximum number, and then the Bayesian inference process can discard some of them if there is insufficient evidence to support their presence in the data. The free energy, a quantity that approximates the model evidence, can also be used to choose _K_. For the other parameters (such as the order) we can utilise the free energy or leave-one-out cross-validation, where we first run the model for part of the data and, then, we estimate the state time courses for the left-out data (without modifying the states) and obtain the data likelihood or the fractional error. Note that cross-validation cannot be used to choose the number of states, because, considering the model has more states to choose from at each time point, it will always prefer the solution with the highest _K_. Cross-validation is perhaps more principled, but computationally more demanding, especially when the number of trials/segments/subjects is high.  
 
@@ -47,7 +57,7 @@ The toolbox provides functions for both computing the free energy and performing
 
 ***
 
-### Spectral description of the states
+### <a name="spectral"></a> Spectral description of the states
 
 Because of the MAR correspondence with the frequency domain, the state segmentation is driven by the spectral content of each separate channel and the spectral relations between channels. Once the HMM-MAR model is trained and we have the state time courses, we can estimate the spectral content of the model, including the following measures
 
@@ -69,7 +79,7 @@ In general, because of its benefits in terms of accuracy and robustness, and the
 
 ***
 
-### Semisupervised learning
+### <a name="semi"></a> Semisupervised learning
 
 So far, we have described the HMM-MAR in a completely unsupervised setting. An alternative use for the toolbox is about prediction. The method could be used in the situation where we have pre-specified the value of the hidden state for segments of the time series, so that this remained fixed all through the learning process. In a typical application we would have labelled and unlabelled trials, the objective being to assign labels to the unlabelled ones. This can be considered a case of semisupervised learning and is of potential interest, for instance, in the field of brain–computer interfaces. 
 
@@ -79,7 +89,7 @@ In the figure, the coloured segment represents a periods of time where the state
 
 ***
 
-### Sign disambiguity
+### <a name="sign"></a>  Sign disambiguity
 
 Source-localised MEG recordings suffer from an undesirable property: the equivalent current dipole model used in many source reconstruction techniques (e.g., beamforming) is unable to distinguish the polarity of a dipolar source, given that a dipole with a particular orientation will generate the same magnetic field pattern at the sensor array as one with the same orientation but opposite polarity. As such, the signs of the estimated source–space time course are arbitrary across cortical locations and across different recording sessions or subjects. As a result, the covariance between a pair of time courses may be positive in certain sessions, and negative in other sessions. This means that data from different sessions / subjects cannot be straightforwardly compared or averaged at the group level. Whereas this does not present a problem when we use the amplitude envelope of the signals [(Baker et al., 2014)](http://elifesciences.org/content/3/e01867v1/abstract), it is however a potential issue for MAR models, where we want to work with raw time courses.
 
