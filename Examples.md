@@ -90,22 +90,22 @@ Training a HMM model with Gaussian states:
 
     [hmm, Gamma, Xi, vpath] = hmmmar(X,T,options);
 
-Plot true state path
+Plot (a segment of the) true state path
 
     figure; subplot(3,1,1)
-    plot(Gammatrue), set(gca,'Title',text('String','True state path'))
+    plot(Gammatrue(1:1000,:)), set(gca,'Title',text('String','True state path'))
     set(gca,'ylim',[-0.2 1.2]); ylabel('state #')
 
 Plot estimated probabilistic state time courses
 
     subplot(3,1,2)
-    plot(Gamma), set(gca,'Title',text('String','True state path'))
+    plot(Gamma(1:1000,:)), set(gca,'Title',text('String','True state path'))
     set(gca,'ylim',[-0.2 1.2]); ylabel('state #')
 
 Plot Viterbi path
 
     subplot(3,1,3)
-    plot(vpath), set(gca,'Title',text('String','True state path'))
+    plot(vpath(1:1000)), set(gca,'Title',text('String','True state path'))
     set(gca,'ylim',[0 hmm.K+1]); ylabel('state #')
 
 
@@ -125,7 +125,7 @@ Plot inferred covariance matrices
     subplot(2,4,8), imagesc(getCovMat(hmm,4)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
 
 
-Training an HMM-MAR model:
+Training an HMM-MAR model (even when the data was generated with a HMM-Gaussian)
 
     options = struct();
     options.K = K; 
