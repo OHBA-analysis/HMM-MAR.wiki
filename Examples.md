@@ -2,6 +2,8 @@ The next shows some basic examples of the basic HMM-MAR toolbox functionality.
 This is similar to what's in the file example.m.
 Additionally, the file run_HMMMAR.m contains some typical settings that can be used in real data. 
 
+***
+
 Initialising the parameters:
 
     addpath(genpath('.')) % assuming we are in the HMM-MAR directory
@@ -9,7 +11,7 @@ Initialising the parameters:
     ndim = 3; % number of channels
     N = 10; % number of trials
     Fs = 200;
-    T = 2000 * ones(N,1); % number of data points
+    T = 10000 * ones(N,1); % number of data points
 
 Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
 
@@ -28,13 +30,12 @@ Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
 
     for k = 1:K
         hmmtrue.state(k).W.Mu_W = rand(1,ndim);
-        hmmtrue.state(k).Omega.Gam_rate = randn(ndim) + eye(ndim);
-        hmmtrue.state(k).Omega.Gam_rate = 0.1 * 1000 * ...
-        hmmtrue.state(k).Omega.Gam_rate' * hmmtrue.state(k).Omega.Gam_rate;
+        r = randn(ndim);
+        hmmtrue.state(k).Omega.Gam_rate = 0.1 * 1000 * r' * r + eye(ndim);
         hmmtrue.state(k).Omega.Gam_shape = 1000;
     end
 
-    hmmtrue.P = ones(K,K) + 100 * eye(K); %rand(K,K);
+    hmmtrue.P = rand(K) + 100 * eye(K);  
     for j=1:K,
         hmmtrue.P(j,:) = hmmtrue.P(j,:) ./ sum(hmmtrue.P(j,:));
     end;
@@ -44,9 +45,6 @@ Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
 Generating some data:
 
     [X,T,Gammatrue] = simhmmmar(T,hmmtrue,[]);
-    for d=1:ndim, 
-        X(:,d) = smooth(X(:,d)); 
-    end % doing some smoothing
 
 Flipping some channels:
 
@@ -79,15 +77,63 @@ Compare the estimated flipping and the flipping that we generated earlier
     flips
     Flips
 
+Training a HMM model with Gaussian states:
+
+    options = struct();
+    options.K = K; 
+    options.Fs = Fs; 
+    options.covtype = 'full';
+    options.order = 0;
+    options.DirichletDiag = 2; 
+    options.zeromean = 0;
+    options.verbose = 1;
+
+    [hmm, Gamma, Xi, vpath] = hmmmar(X,T,options);
+
+Plot true state path
+
+    figure; subplot(3,1,1)
+    plot(Gammatrue), set(gca,'Title',text('String','True state path'))
+    set(gca,'ylim',[-0.2 1.2]); ylabel('state #')
+
+Plot estimated probabilistic state time courses
+
+    subplot(3,1,2)
+    plot(Gamma), set(gca,'Title',text('String','True state path'))
+    set(gca,'ylim',[-0.2 1.2]); ylabel('state #')
+
+Plot Viterbi path
+
+    subplot(3,1,3)
+    plot(vpath), set(gca,'Title',text('String','True state path'))
+    set(gca,'ylim',[0 hmm.K+1]); ylabel('state #')
+
+
+Plot simulated covariance matrices
+
+    figure
+    subplot(2,4,1), imagesc(getCovMat(hmmtrue,1)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,2), imagesc(getCovMat(hmmtrue,2)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,3), imagesc(getCovMat(hmmtrue,3)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,4), imagesc(getCovMat(hmmtrue,4)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    
+Plot inferred covariance matrices
+
+    subplot(2,4,5), imagesc(getCovMat(hmm,1)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,6), imagesc(getCovMat(hmm,2)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,7), imagesc(getCovMat(hmm,3)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,8), imagesc(getCovMat(hmm,4)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+
+
 Training an HMM-MAR model:
 
     options = struct();
     options.K = K; 
     options.Fs = Fs; 
     options.covtype = 'full';
-    options.order = 6;
+    options.order = 2;
     options.DirichletDiag = 2; 
-    options.zeromean = 0;
+    options.zeromean = 1;
     options.verbose = 1;
 
     [hmm, Gamma,Xi] = hmmmar(X,T,options);
