@@ -193,13 +193,13 @@ Another relevant aspect is the initialisation. The initialisation for the stocha
 Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most relevant parameters, there are other parameters which have a modest impact in the inference. 
 
 * **_BIGcyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _BIGtol_ is reached. (Default to 1000).
-* **_BIGtol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for convergence to be considered (default to 1E-5). See also *_BIGundertol_tostop_. 
+* **_BIGtol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for convergence to be considered (default to 1E-5). See also _BIGundertol_tostop_. 
 * **_BIGmincyc_**: minimum number of inference cycles to run, considering that the estimations in the first iterations can be quite noisy (default 10).  
 * **_BIGundertol_tostop_**:  number of inference steps with free energy decrements under _options.BIGtol_ for the algorithm to stop (default 5). 
 * **_BIGcycnobetter_tostop_**: number of iterations without improvement before stopping, given that stochastic inference can have occasional no improvements in the free energy (default 20).
 * **_BIGinitrep_**: number of stochastic initialisations, of which the best will be chosen (default 1). 
 * **_BIGforgetrate_** and **_BIGdelay_** define the learning rate function (see paper for details). Defaults are to 0.9 and 1.0. 
-* **_BIGbase_weights_**: The use of this parameter is designed to promote a democratic sampling of the subjects (see paper). The smaller, the more frequently-sampled subjects are discouraged to be sampled again (default 0.9). 
+* **_BIGbase_weights_**: The use of this parameter is designed to promote a democratic sampling of the subjects (see paper). The smaller, the more frequently-sampled subjects are discouraged to be sampled again; a value of 1 indicates standard (unbiased) sampling (default 0.9). 
 * **_BIGcomputeGamma_**: If 1, a non-stochastic estimation of _Gamma_ will be provided at the last iteration (default to 1).
 * **_BIGdecodeGamma_**: If 1, a non-stochastic estimation of the Viterbi path will be provided at the last iteration (default to 1).
 * **_BIGverbose_**: whether to show progress in the stochastic inference (default to 1). 
