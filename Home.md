@@ -5,6 +5,7 @@ HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segm
 The toolbox comprises a number of additional features:
 
 * Estimation of the spectral properties for each state, using either a parametric (MAR) or a non-parametric approach (statewise multitaper).
+* Some preprocessing utilities. 
 * Semi-supervised prediction of events.
 * Extension to the classical inference to work with very big data sets. 
 * Routines for cross-validation and model selection.
