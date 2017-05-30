@@ -12,6 +12,8 @@ Contents of this page:
 
 - [Preprocessing](#preproc)
 
+- [Stochastic inference](#stochastic)
+
 - [Semisupervised estimation](#semi)
 
 - [Estimation of the state time courses and Viterbi path](#stc)
@@ -179,6 +181,31 @@ The toolbox offers a few basic preprocessing options:
 Importantly, the preprocessing is done in this order. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, must be done manually. 
 
 There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set _options.order=0_  and _options.onpower=1_. If we use the HMM-MAR with _options.onpower=0_, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
+
+*** 
+
+### <a name="stochastic"></a> Stochastic inference
+
+The HMM variational inference iteratively estimates the state distributions and the state time courses from data. When the data set is very large, estimating the state time courses (which can be parallelizable across trials but requires sequential computations within each trial) can take a significant amount of time. Likewise, the estimation of the state distributions needs to have the entire data set in memory, which in turn can take a significant amount of space in memory and can potentially lead to time-consuming memory swapping. For this case, an alternative stochastic inference scheme is included in the toolbox. Details apart, this is based on taking subsets or batches of subjects at each iteration instead of the entire data set.  Stochastic inference will be run when the parameter _options.BIGNbatch_ is specified. This parameter indicates the amount of subject in each batch. A very small number (e.g. 1) will lead to very noise but quick estimations at each iteration. A higher number (approaching the total number of subjects) will resemble the non-stochastic inference. In practice, a small but not too small number will provide good solutions at a cheap cost. For example, for the HCP resting-state fMRI data set, which has up to 1000 subjects, we found 50 to be a good trade-off. For the MEG data set, with ~50 subjects, we used _options.BIGNbatch=5_. (More details about the algorithm and the experiments are provided in the NeuroImage paper). 
+
+Another relevant aspect is the initialisation. The initialisation for the stochastic inference method is implemented by running the standard inference on subsets of subjects, and combine all runs (see the paper for more details). Importantly, when stochastic inference is used, the parameters _cyc_, _tol_, _inittype_, _initrep_ and _initcyc_ refer only to this initialisation step. The size of these subsets of subjects on which we build the initial model is specified by the parameter _BIGNinitbatch_. 
+
+Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most relevant parameters, there are other parameters which have a modest impact in the inference. 
+
+
+* **_BIGcyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _BIGtol_ is reached. (Default to 1000).
+* **_BIGtol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for the algorithm to stop (default to 1E-5).
+* **__**: 
+* **__**: 
+* **__**: 
+* **__**: 
+* **__**: 
+
+
+
+
+
+
 
 ***
 
