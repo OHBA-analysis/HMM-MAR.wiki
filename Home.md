@@ -28,4 +28,6 @@ If this toolbox turns out to be useful, we'd grateful if you cite the main refer
 
 > _Diego Vidaurre, Andrew J. Quinn, Adam P. Baker, David Dupret, Alvaro Tejero-Cantero and Mark W. Woolrich [Spectrally resolved fast transient brain states in electrophysiological data](http://www.sciencedirect.com/science/article/pii/S1053811915010691). **NeuroImage**. Volume 126, 1 February 2016, Pages 81–95._
 
-The paper describing an efficient inference method for big amounts of data is currently work in progress, but will be referenced here hopefully soon. 
+The paper describing an efficient inference (stochastic) method for big amounts of data is currently in submission:
+
+> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich Discovering dynamic brain networks from Big Data in rest and task. **In Submission**._
