@@ -204,11 +204,7 @@ Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most rele
 * **_BIGdecodeGamma_**: If 1, a non-stochastic estimation of the Viterbi path will be provided at the last iteration (default to 1).
 * **_BIGverbose_**: whether to show progress in the stochastic inference (default to 1). 
 
-
-
-
-
-
+Importantly, if stochastic inference is to be used, the inputs (both _data_ and _T_; see above) must be specified as a cell, with one element per subject. That is, data{1} will be a matrix with the data for subject 1, and T{1} will contain a vector with the trial lengths for subject 1 (or just _length(data{1})_ if this is continuous data with no breaks). 
 
 ***
 
