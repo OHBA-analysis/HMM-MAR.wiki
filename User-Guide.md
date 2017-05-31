@@ -38,7 +38,7 @@ Contents of this page:
 
 ### <a name="installation"></a> Installation
 
-The toolbox does not have any external dependency. You just need to unzip the directory somewhere and add the paths: 
+The toolbox does not have any external dependency, except for SPM if one intends to use SPM files as inputs. So, unless this is the case, one just needs to unzip the directory somewhere and add the paths: 
 
     addpath(genpath('my_HMM-MAR_directory'))
 
