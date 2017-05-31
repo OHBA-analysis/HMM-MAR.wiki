@@ -168,7 +168,9 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 The toolbox offers a few basic preprocessing options:
 
-- Detrending the data: In M/EEG it is often the case that there are strong trends in the data (e.g. the magnitude of the signal going up continuously for an entire trial). By using _options.detrend=1_, we would remove the linear trends in the data for each channel and trial separately. 
+- Filtering: the toolbox offers to possibility of filtering the data using a (Butterworth) lowpass, highpass or bandpass filter.  
+
+- Detrending: In M/EEG it is often the case that there are strong trends in the data (e.g. the magnitude of the signal going up continuously for an entire trial). By using _options.detrend=1_, we would remove the linear trends in the data for each channel and trial separately. 
 
 - Standardisation: In order to avoid the segmentation to be dominated by differences between trials in terms of signal scaling or shifting (which would hamper the model to focus on the dynamics), we can standardise (center and make the standard deviation equal to one) the signal for each trial, such that all trials and channels have the same mean and standard deviation. This is done by using _options.standardise=1_ (which is the option by default). 
 
