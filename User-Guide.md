@@ -1,8 +1,8 @@
 Contents of this page: 
 
-- [Installation](#installation)
-
 - [General guidelines](#guide)
+
+- [Installation](#installation)
 
 - [HMM-MAR model estimation](#estimation)
 
@@ -36,11 +36,6 @@ Contents of this page:
 
 - [Sign flipping](#sign)
 
-### <a name="installation"></a> Installation
-
-The toolbox does not have any external dependency, except for SPM if one intends to use SPM files as inputs. So, unless this is the case, one just needs to unzip the directory somewhere and add the paths: 
-
-    addpath(genpath('my_HMM-MAR_directory'))
 
 ***
 
@@ -56,6 +51,15 @@ In EEG/MEG/intracraneal data, it again depends on the question. If one is aiming
 Another consideration somewhat related to the choice of model and the data modality is the use of bandpass filtering. When using the MAR as an observation model (i.e. MAR order higher than zero), one must bear in mind that too aggressive bandpass filtering can quite strongly interact with the estimation of the MAR parameters. That can not only heavily interfere the estimation of the spectra (when computed using the MAR parameters - see below), but can also affect with the HMM inference. As a general rule of thumb, whenever bandpass filtering is a necessity, we might consider to downsample the data such that the sampling frequency is not much more than double the frequency cutoff. For example, if we bandpass filter our data to be between 0.1 and 50Hz, it is advised not to have a sampling frequency higher than 100Hz. Some basic preprocessing tools are provided as part of the toolbox (see below). 
 
 Please note that this is not intended to be a rigorous prescription. These guidelines are empirical, are based on our own research experience, and, in any case, are aimed to get you started rather than to provide optimal results. Whether certain configurations work better than others will also depend on the specifics of the data (amount of data, signal to noise ratio, number of channels, etc), and, crucially, on the question being addressed. 
+
+***
+
+
+### <a name="installation"></a> Installation
+
+The toolbox does not have any external dependency, except for SPM if one intends to use SPM files as inputs. So, unless this is the case, one just needs to unzip the directory somewhere and add the paths: 
+
+    addpath(genpath('my_HMM-MAR_directory'))
 
 ***
 
