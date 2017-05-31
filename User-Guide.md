@@ -168,7 +168,7 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 The toolbox offers a few basic preprocessing options:
 
-- Filtering: the toolbox offers to possibility of filtering the data using a (Butterworth) lowpass, highpass or bandpass filter.  
+- Filtering: the toolbox offers to possibility of filtering the data using a (Butterworth) lowpass, highpass or bandpass filter, by specifying _options.filter_. 
 
 - Detrending: In M/EEG it is often the case that there are strong trends in the data (e.g. the magnitude of the signal going up continuously for an entire trial). By using _options.detrend=1_, we would remove the linear trends in the data for each channel and trial separately. 
 
@@ -180,9 +180,7 @@ The toolbox offers a few basic preprocessing options:
 
 - Downsampling: The data can be downsampled to a new frequency, indicated (in Hz) in the field _options.downsample_. This is particularly convenient when working on the power time series, given that changes in power are known to be relatively slow.  
 
-Importantly, the preprocessing is done in this order. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, must be done manually. 
-
-There is the possibility of running the HMM just on power and ignore phase altogether, as in Baker et al. (2014). To do this, we would set _options.order=0_  and _options.onpower=1_. If we use the HMM-MAR with _options.onpower=0_, options.order>0 then the segmentation will also be sensitive to changes in phase coupling. 
+Importantly, the preprocessing is done in this order. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, the preprocessing must be done manually. 
 
 *** 
 
