@@ -1,6 +1,6 @@
 ## Introduction
 
-HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segment multivariate time series into states that are characterised by their unique quasi-stationary spectral properties. In the context of neuroscience applications, it can be used on both resting and task data. As a special case of the autoregressive model, a Gaussian distribution (using mean and/or covariance) is also implemented. 
+HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segment multivariate time series into states that are characterised by their unique quasi-stationary spectral properties. In the context of neuroscience applications, it can be used on both resting and task data, and on different data modalities (EEG, MEG, LFP, fMRI, etc). As a special case of the autoregressive model, a Gaussian distribution (using mean and/or covariance) is also implemented. 
  
 The toolbox comprises a number of additional features:
 
