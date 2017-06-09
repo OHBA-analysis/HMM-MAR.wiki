@@ -258,15 +258,16 @@ Note that the _hmmmar()_ function by default normalises the data for each subjec
 which is not done in the function _evalfreeenergy()_. For that reason, the output of _evalfreeenergy()_
 can be different than the free energy reported during training.  
 
-    FrEn = evalfreeenergy(X,T,Gamma,Xi,hmm)
+    FrEn = hmmfe(data,T,hmm);
+    FrEn = hmmfe(data,T,hmm,Gamma,Xi);
 
 Input arguments
 
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of _T_ must be equal to the number of rows of _X_).
-* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
-* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data.
 * **_hmm_**: a structure with the estimated HMM-MAR model.
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses (optional).
+* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data (optional).
 
 Output arguments
 
