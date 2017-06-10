@@ -268,7 +268,7 @@ Input arguments
 
 Output arguments
 
-* **_FrEn_**: the variational free energy, separated in different terms: element 1: Gamma Entropy; element 2: data negative loglikelihood; element 3: Gamma negative loglikelihood; element 4: KL for initial and transition probabilities; elements 5 to end: KL for the state parameters. The total value for the free energy is obtained as _sum(FrEn)_.
+* **_FrEn_**: the variational free energy.
 
 ***
 
