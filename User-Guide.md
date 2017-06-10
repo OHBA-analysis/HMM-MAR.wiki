@@ -255,8 +255,8 @@ where _window_ indicates the length of the window around the event, and _T_ and 
 
 The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can recompute the free energy using _hmmfe()_. The value obtained may be slightly lower than the final free energy calculation during training. This is because (unless supplied) the state time courses are recomputed once more within _hmmfe()_, as they are necessary for the free energy calculation. Therefore, that could be considered as an additional iteration of the inference process, and, thus, will reduce the free energy a little extra amount.   
 
-    FrEn = hmmfe(data,T,hmm);
-    FrEn = hmmfe(data,T,hmm,Gamma,Xi);
+    fe = hmmfe(data,T,hmm);
+    fe = hmmfe(data,T,hmm,Gamma,Xi);
 
 Input arguments
 
@@ -268,7 +268,7 @@ Input arguments
 
 Output arguments
 
-* **_FrEn_**: the variational free energy.
+* **_fe_**: the variational free energy.
 
 ***
 
