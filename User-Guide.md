@@ -144,7 +144,7 @@ Note that _data_ and _T_ must be either both on cell format or both in matrix/ve
 
 ### <a name="struct"></a> Structure of the HMM-MAR object
 
-The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value is provided in _hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value is given by _hmm.state(k).Omega.Gam\_rate /  hmm.state(k). Omega.Gam\_shape_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters of the state are only the covariance matrices _hmm.state(k).Omega.Gam\_rate /   hmm.state(k).Omega.Gam\_shape_.
+The states are described by the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value for state _k_ is provided in _hmm.state(k).W.Mu\_W_, and the covariance matrix of the error, which expected value can be obtained by using _getCovMat(hmm,k)_. If the states are modelled as a Gaussian distribution (by setting _order=0_), then the parameters defining the state are only the covariance matrices _hmm.state(k).Omega_.
 
 The HMM-MAR structure _hmm_ has the following fields: 
 
