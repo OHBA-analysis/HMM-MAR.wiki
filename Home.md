@@ -25,10 +25,10 @@ HMM-MAR is experimental software. The toolbox has no dependencies and only requi
 ***
 ### References
 
-If this toolbox turns out to be useful, we'd grateful if you cite the main reference for the HMM-MAR: 
+If this toolbox turns out to be useful, we'd grateful if you cite the main references for the HMM-MAR: 
 
 > _Diego Vidaurre, Andrew J. Quinn, Adam P. Baker, David Dupret, Alvaro Tejero-Cantero and Mark W. Woolrich (2016) [Spectrally resolved fast transient brain states in electrophysiological data](http://www.sciencedirect.com/science/article/pii/S1053811915010691). **NeuroImage**. Volume 126, Pages 81–95._
 
-The paper describing an efficient inference (stochastic) method for big amounts of data is currently in submission:
+and, describing an efficient inference (stochastic) method for big amounts of data, 
 
-> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich (2017) Discovering dynamic brain networks from Big Data in rest and task. **In Submission**._
+> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich (2017) Discovering dynamic brain networks from Big Data in rest and task. **NeuroImage**. In press_
