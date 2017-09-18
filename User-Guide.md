@@ -304,9 +304,8 @@ Input arguments
 * **_T_**: a vector containing the length of each trial/segment/subject.
 * **_hmm_**: an hmm structure, with options specified in hmm.train.
 * **_Gamma_**: the state courses (they will be simulated if empty).
-* **_nrep_**: if the state time courses are to be simulated, _nrep_ parametrises the multinomial sampling distribution. A value of 1 (by default), is recommended.
+* **_nrep_**: if the state time courses are to be simulated, _nrep_ parametrises the multinomial sampling distribution. A value of 1 (by default) is recommended.
 * **_trim_**: how many time points to remove from the beginning of each trial (default to 0).
-* **_X0_**: an ( no. time points X ndim X length(T) ) array that will be used as a starting point for the time series; if not provided, Gaussian noise will be generated.
 * **_sim_state_tcs_only_**: when specified to 1, only the state time courses will be simulated (default to 0).
 
 Output arguments
