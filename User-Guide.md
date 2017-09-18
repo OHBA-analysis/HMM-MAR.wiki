@@ -297,7 +297,7 @@ Output arguments
 
 Simulating both the hidden state time courses and the data is possible with the function:
  
-    [X,T,Gamma,statepath] = simhmmmar(T,hmm,Gamma,nrep,trim,X0,sim_state_tcs_only)
+    [X,T,Gamma,statepath] = simhmmmar(T,hmm,Gamma,nrep,sim_state_tcs_only)
 
 Input arguments
 
@@ -305,7 +305,6 @@ Input arguments
 * **_hmm_**: an hmm structure, with options specified in hmm.train.
 * **_Gamma_**: the state courses (they will be simulated if empty).
 * **_nrep_**: if the state time courses are to be simulated, _nrep_ parametrises the multinomial sampling distribution. A value of 1 (by default) is recommended.
-* **_trim_**: how many time points to remove from the beginning of each trial (default to 0).
 * **_sim_state_tcs_only_**: when specified to 1, only the state time courses will be simulated (default to 0).
 
 Output arguments
