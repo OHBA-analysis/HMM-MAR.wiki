@@ -245,9 +245,9 @@ Output arguments
 
 If we are dealing with task data, we can obtain the evoked state probabilities given certain task. For example, in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) we applied the HMM-MAR on self-paced fingertapping data, where the subjects pressed a button every now and then. Given some vector _stimulus_ (time points by one) containing when the subject pressed the button (1 indicating the data points when that happened and 0 otherwise), we can obtain task-locked state time courses by
 
-    evokedGamma = evokedStateProbability(stimulus,T,Gamma,window); 
+    evokedGamma = evokedStateProbability(stimulus,T,Gamma,window,Fs,downsample); 
 
-where _window_ indicates the length of the window around the event, and _T_ and _Gamma_ are specified as before. 
+where _window_ indicates the length of the window around the event (in seconds), _T_ and _Gamma_ are specified as before, _Fs_ is the sampling frequency of the data on which the HMM was run (which also corresponds to _window_), and _downsample_ is an optional argument that must be specified only if the HMM was run with the _downsample_ parameter (in which case, it must match). 
 
 ***
 
