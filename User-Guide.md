@@ -354,7 +354,6 @@ Input arguments
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of _T_ must be equal to the number of rows of _X_.
 * **_hmm_**: a structure with the estimated HMM-MAR model.
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
-* **_options.Fs_**: sampling frequency of the data.
 * **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to _[0 options.Fs/2]_).
 * **_options.Nf_**: no. of frequencies to be computed in the range minHz-maxHz.
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
