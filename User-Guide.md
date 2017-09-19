@@ -173,7 +173,7 @@ For more information about the Bayesian hierarchy, please refer to [(Vidaurre et
 
 The toolbox offers a few basic preprocessing options:
 
-- Filtering: the toolbox offers to possibility of filtering the data using a (Butterworth) lowpass, highpass or bandpass filter, by specifying _options.filter_. 
+- Filtering: the toolbox offers to possibility of filtering the data using a (Butterworth) lowpass, highpass or bandpass filter, by specifying _options.filter_. The default is _options.filter=0_, which does not do any filtering. Otherwise, it must be specified as a vector with two elements, which are the limits of the band of frequency of interest (the first can be 0, and the second can be _Inf_). 
 
 - Detrending: In M/EEG it is often the case that there are strong trends in the data (e.g. the magnitude of the signal going up continuously for an entire trial). By using _options.detrend=1_, we would remove the linear trends in the data for each channel and trial separately. 
 
