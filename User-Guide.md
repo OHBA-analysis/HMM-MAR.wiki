@@ -179,13 +179,15 @@ The toolbox offers a few basic preprocessing options:
 
 - Standardisation: In order to avoid the segmentation to be dominated by differences between trials in terms of signal scaling or shifting (which would hamper the model to focus on the dynamics), we can standardise (center and make the standard deviation equal to one) the signal for each trial, such that all trials and channels have the same mean and standard deviation. This is done by using _options.standardise=1_ (which is the option by default). 
 
+- Correction for volume conduction (i.e. reduction of signal leakage): When source space M/EEG data is analysed, there is a strong artifactual correlation between proximal sources due to the uncertainty in source reconstruction. This is sometimes problematic because it can dominate the estimation in connectivity. Here, two solutions are implemented: the symmetric orthogonalisation proposed by Colclough et al. (2015) and the innovations orthogonalisation proposed by Pascual-Marqui el al. (2017). The former is done with _options.leakagecorr=-1_. The second is done with _options.leakagecorr=p_, where _p>0_ is the autoregressive order used in the correction (see Pascual-Marqui et al. (2017) for details). Default is _options.leakagecorr=0_, which does not perform any leakage correction.
+
 - Computing the Hilbert envelope of the signal, in order to focus on changes in power and ignore phase. In this case, dealing with sign ambiguity is no longer necessary. This is done with _options.onpower=1_. Typically, we would set _options.order=0_, as in Baker et al (2014). Setting _options.order_ to something higher than 0 will model the autocorrelation (and lagged correlation between channels) of the power fluctuations. 
 
 - PCA: The data can be projected in a low-dimensional PCA space in order to alleviate computations. See [Working in a (PCA) reduced space](#pca) later. 
 
 - Downsampling: The data can be downsampled to a new frequency, indicated (in Hz) in the field _options.downsample_. This is particularly convenient when working on the power time series, given that changes in power are known to be relatively slow.  
 
-Importantly, the preprocessing is done in this order. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, the preprocessing must be done manually. 
+Importantly, the preprocessing is done *in this order*. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, the preprocessing must be done manually. 
 
 *** 
 
