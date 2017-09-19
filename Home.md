@@ -12,7 +12,12 @@ The toolbox comprises a number of additional features:
 * Simulation of data from an HMM-MAR model. 
 * Sign disambiguation for source reconstructed M/EEG data.
 
-HMM-MAR is experimental software. The toolbox has no dependencies and only requires Matlab, unless the inputs are specified as SPM files, in which case it will require SPM. Please cite the reference below if this toolbox turns out to be useful. If there is something in this documentation that is not clear enough or does not make sense, please get in touch! 
+HMM-MAR is experimental software. The toolbox has no dependencies and only requires Matlab, unless:
+
+* The inputs are specified as SPM files, in which case it will require SPM. 
+* The preprocessing includes correction for volume conduction (aka signal leakage), in which case it requires the package MEG-ROI-nets. 
+
+Please cite the references below if this toolbox turns out to be useful. If there is something in this documentation that is not clear enough or does not make sense, please get in touch! 
 
 ***
 ### Documentation index
