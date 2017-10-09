@@ -16,6 +16,8 @@ Contents of this page:
 
 - [Semisupervised estimation](#semi)
 
+- [Targeting specific connections](#restrict)
+
 - [Estimation of the state time courses and Viterbi path](#stc)
 
 - [Evoked State Probabilities](#evoked)
@@ -105,7 +107,7 @@ The structure _options_ has, or can have, the following fields:
 * **_filter_**: if specified, a (Butterworth) bandpass filter will be applied to the data; it should contain a vector with two numbers, _[hpc lpc]_ indicating respectively the high and low cutoff frequencies. If _hpc_ is 0, it will only apply a lowpass filter; if _lpc_ is _Inf_, it will only apply a highpass filter. Examples: _options.filter = [1 45]_, _options.filter = [0 8]_, _options.filter = [30 Inf]_ . The default is _[]_. 
 * **_detrend_**: if 1, linear detrending is applied to the data (default 0).
 * **_downsample_**: if >0, it indicates the new sampling rate of the data, to which we want to downsample (default 0).
-* **_S_**: a (no. of channels X no. of channels matrix), defining which autoregression coefficients are to be modelled and how. If the position _(i,j)_ is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of _S_ are -1, then the model would be an ensemble of unrelated AR models). If the position _(i,j)_ is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position _(i,j)_ is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1). In the current version, this is implemented only for _diag_ or _uniquediag_ error covariance matrices (parameter _covtype_).  
+* **_S_**: a (no. of channels X no. of channels matrix), defining which autoregression coefficients are to be modelled and how. See section **_Targeting specific connections below_**.  
 * **_symmetricprior_**: if 1, the prior for the autoregressive coefficients relative to the relation from channel _j_ to channel _i_ is the same than the prior for the autoregressive coefficients modelling the relation from channel _i_ to channel _j_  (default to 1).
 * **_AR_**: if 1 and order>0, then the state model will be an ensemble of unrelated AR models instead of a complete MAR. This is equivalent to set _S_ to have the diagonal elements equal to 1 and the off-diagonal elements equal to -1.
 * **_dropstates_**: if 1, states whose fractional occupancy falls below a given threshold are eliminated from the model; if 0, they are kept but they are not updated anymore (default to 1).
@@ -218,6 +220,12 @@ Importantly, if stochastic inference is to be used, the inputs (both _data_ and 
 ### <a name="semi"></a> Semisupervised estimation
 
 Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields _X_ (time series; with dimension no. of time points X no. of channels) and _C_ (states, no. of time points X no. of states). Some rows of _C_ will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of _C_ must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of _C_ will be ignored. 
+
+***
+
+### <a name="restrict"></a> Targeting specific connections
+
+This is implemented using the option _options.S_. If the position _(i,j)_ is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of _S_ are -1, then the model would be an ensemble of unrelated AR models). If the position _(i,j)_ is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position _(i,j)_ is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1). In the current version, this is implemented only for _diag_ or _uniquediag_ error covariance matrices (parameter _covtype_). 
 
 ***
 
