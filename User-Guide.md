@@ -440,7 +440,7 @@ With this structure, we can estimate subject-specific spectral information exact
 
 ### <a name="sign"></a> Sign flipping
 
-The sign ambiguity issue is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. This step is however not necessary if working with the power time series (by setting _options.onpower=1_).
+The sign ambiguity issue (present when dealing with source-reconstructed M/EEG data) is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. This step is however not necessary if working with the power time series (by setting _options.onpower=1_).
 
     [flips,scorepath] = findflip(X,T,options)
 
