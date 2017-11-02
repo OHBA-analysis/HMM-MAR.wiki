@@ -109,7 +109,6 @@ The structure _options_ has, or can have, the following fields:
 * **_downsample_**: if >0, it indicates the new sampling rate of the data, to which we want to downsample (default 0).
 * **_S_**: a (no. of channels X no. of channels matrix), defining which autoregression coefficients are to be modelled and how. See section [Targeting specific connections](#restrict) below.  
 * **_symmetricprior_**: if 1, the prior for the autoregressive coefficients relative to the relation from channel _j_ to channel _i_ is the same than the prior for the autoregressive coefficients modelling the relation from channel _i_ to channel _j_  (default to 1).
-* **_AR_**: if 1 and order>0, then the state model will be an ensemble of unrelated AR models instead of a complete MAR. This is equivalent to set _S_ to have the diagonal elements equal to 1 and the off-diagonal elements equal to -1.
 * **_dropstates_**: if 1, states whose fractional occupancy falls below a given threshold are eliminated from the model; if 0, they are kept but they are not updated anymore (default to 1).
 * **_tol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for the algorithm to stop (default to 1E-5).
 * **_cyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _tol_ is reached. (Default to 1000).
