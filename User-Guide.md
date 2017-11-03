@@ -242,8 +242,19 @@ The HMM inference provides the state time courses (_Gamma_) indicating the proba
 
 - The maximum fractional occupancy, used to measure whether the HMM is effectively capturing the dynamics on the data. The function _getMaxFractionalOccupancy_ finds the maximum fractional occupancy for each subject/trial. This is a useful statistic to diagnose whether the HMM solution is "mixing well" or states are assigned to describe entire subjects (in which case the HMM is doing a poor job in finding the data dynamics).
 
+- The onset time of the states for each session. The function _getStateOnsets_ provides a vector per session and state of when specifically the state becomes active. That can be used to relate to task information. 
 
+- The evoked state probability relative to a stimulus. The function _evokedStateProbability()_ can be used to examine how the stimulus modulates the state probabilities. 
 
+- The similarity between two HMM runs. There are multiple ways to measure the similarity between HMM runs (on the same or comparable data). One of them is to measure the statistical dependence between the state time courses between the two runs. This is done with the function _getGammaSimilarity(gamma1,gamma2)_, which measures the overlapping between the state probabilities after optimally reordering the states. 
+
+Apart from inspecting the HMM results, the toolbox provides a few other functions to inspect the data in order to understand the behaviour of the HMM. 
+
+- Sometimes we might find that the states "do not mix well", that is, the state assignment is dominated by between-subject differences and fails to capture the within-session dynamics. For example, when looking at fMRI data, this might happen when the static functional connectivity is too distinct between subjects. In order to measure this, the function _corrStaticFC_ computes the (subjects by subjects) matrix of static FC similarities (measured in terms of correlation) between each pair of subjects. If the obtained values are too low, then _covtype='uniquefull'_ has a higher chance to do a good job.
+
+- A problem that can occur when using the MAR model on M/EEG data (specially for a large number or regions) is that the MAR model, when parametrised with a high order, can overfit the data with the result that one state ends up explaining the entire data set (i.e. the other states are dropped from the model). In order to assess this possibility, the function _explainedvar_singleMAR.m_ computes the explained variance for one single MAR model on the data. If this value is too high (too close to 1.0), then the HMM segmentation will probably fail. 
+
+- An important option when dealing with large data sets is _pca_, which can be used to reduce dimensionality. In order to assist in the choice of how many PCA components or how much variance we would like to explain by the PCA decomposition, the function _explainedvar_PCA_ performs preprocessing on the data, performs PCA, and returns the explained variance for each PCA component, which we can then use to inspect the rank of the data and decide the number of PC components to use in an informed way.
 
 ***
 
