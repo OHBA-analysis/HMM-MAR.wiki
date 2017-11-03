@@ -10,6 +10,10 @@ Contents of this page:
 
 - [Structure of the HMM-MAR object](#struct)
 
+- [Time-delay embedded HMM](#embedded)
+
+- [Leading Eigenvector Dynamics Analysis](#leida)
+
 - [Preprocessing](#preproc)
 
 - [Stochastic inference](#stochastic)
@@ -167,6 +171,25 @@ Each element of the _state_ field contains the information of one state in a str
 * **_sigma_**: the parameters of the Gamma prior distribution on the channels (space domain), with fields _Gam\_rate_, which is a (no. of channels by no. of channels) vector, and _Gam\_shape_, which is a scalar.
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+
+***
+### <a name="embedded"> Time-delay embedded HMM </a>
+
+When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM, as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
+
+* **_embeddedlags_**, defining the lags that form the time window. For example, if we set **_embeddedlags_=-7:7** we would be covering a window of 15 time points around the time point of interest. This is the configuration that we used in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) to model MEG data source reconstructed to 42 regions, at a sampling frequency of 250Hz; that is, the window contains 15/250=60ms in this case. Making this window shorter will allow the model to pay attention to higher frequencies. Alternatively, we could also model interspersed lags, e.g. **_embeddedlags_=-15:2:15**, although this possibility has not been yet explored.
+* **_pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details).
+
+Also, we need to specify
+* **_order=0_**
+* **_covtype='full'_**
+* **_zeromean=1_**
+
+The states are thus defined in time and space and contain spectral information. To retrieve this spectral information, we can use _hmmspectramt_, described in section [Computing the state spectra](#spectra).
+
+***
+### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
+
 
 ***
 
