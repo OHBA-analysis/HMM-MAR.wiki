@@ -234,11 +234,15 @@ The HMM inference provides the state time courses (_Gamma_) indicating the proba
 
 - The state time fractional occupancies, using _getFractionalOccupancy(Gamma,T,dim)_. This can refer to either (i) how much time the HMM spends on each state at each time point on average (across trials), or (ii) how much time each subject/trial/session spends in each state (i.e. the average state probability across time, per session or subject). The former, useful for task, is computed when _dim=1_; the latter, useful to investigate differences in occupancies between subjects, is computed when _dim=2_.
 
+- The state switching rates. The function _getSwitchingRate_ provides a measure of the state switching rate for each session/subject, and can be understood as a measure of stability per subject.
+
 - The state life times. The function _ getStateLifeTimes_ returns, per subject/session/trial, a vector of life times per state, containing the number of time points per visit. This reflects the temporal stability of the states. 
 
-- The state interval times. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times and the fractional occupancies are sometimes referred to collectively as the "chronnectome". 
+- The state interval times. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times, the fractional occupancies and the switching rates are sometimes referred to collectively as the "chronnectome". 
 
- 
+- The maximum fractional occupancy, used to measure whether the HMM is effectively capturing the dynamics on the data. The function _getMaxFractionalOccupancy_ finds the maximum fractional occupancy for each subject/trial. This is a useful statistic to diagnose whether the HMM solution is "mixing well" or states are assigned to describe entire subjects (in which case the HMM is doing a poor job in finding the data dynamics).
+
+
 
 
 ***
