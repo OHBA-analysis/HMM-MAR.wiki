@@ -222,6 +222,20 @@ Importantly, the preprocessing is done *in this order*. Change of the order of t
 
 *** 
 
+### <a name="analysis"></a> Analysis of the results
+
+The HMM inference provides the state time courses (_Gamma_) indicating the probability of each state to be active at each time point, and the description of the probability distribution of each state. Both things are described elsewhere in this Wiki; here we introduce a few functions that are useful to interrogate the results. More details about arguments are contained in the headers of the corresponding .m files, under the path _utils/analysis_.
+
+- Getting the functional connectivity of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
+
+- Getting the transition probabilities. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
+
+- Getting the transition probabilities for a subset of the subjects. The function _getMaskedTransProbMats()_ returns the transition probabilities (including persistencies) 
+
+
+
+***
+
 ### <a name="stochastic"></a> Stochastic inference
 
 The HMM variational inference iteratively estimates the state distributions and the state time courses from data. When the data set is very large, estimating the state time courses (which can be parallelizable across trials but requires sequential computations within each trial) can take a significant amount of time. Likewise, the estimation of the state distributions needs to have the entire data set in memory, which in turn can take a significant amount of space in memory and can potentially lead to time-consuming memory swapping. For this case, an alternative stochastic inference scheme is included in the toolbox. Details apart, this is based on taking subsets or batches of subjects at each iteration instead of the entire data set.  Stochastic inference will be run when the parameter _options.BIGNbatch_ is specified. This parameter indicates the amount of subject in each batch. A very small number (e.g. 1) will lead to very noise but quick estimations at each iteration. A higher number (approaching the total number of subjects) will resemble the non-stochastic inference. In practice, a small but not too small number will provide good solutions at a cheap cost. For example, for the HCP resting-state fMRI data set, which has up to 1000 subjects, we found 50 to be a good trade-off. For the MEG data set, with ~50 subjects, we used _options.BIGNbatch=5_. (More details about the algorithm and the experiments are provided in the NeuroImage paper). 
