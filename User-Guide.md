@@ -194,7 +194,7 @@ In modelling fMRI, we might be mainly interested in functional connectivity. Alt
 
 * **_options.leida=1_**
 
-In [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), the k-means algorithm was used instead of the HMM. Here, we can use LEiDA in a full probabilistic setting based on the HMM. That opens the possibility of using either _options.covtype='uniquediag'_ or _options.covtype='uniquefull'_; whereas the former would be closer to the original paper, the second can leverage the geometric properties of the Leading Eigenvector space and is thus recommended. The use of LEiDA is not compatible with _options.order>0_, _options.pca_, or state-specific covariance matrices. 
+In [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), the k-means algorithm was used instead of the HMM. Here, we can use LEiDA in a full probabilistic setting based on the HMM. That opens the possibility of using either _options.covtype='uniquediag'_ or _options.covtype='uniquefull'_; the second can leverage the geometric properties of the Leading Eigenvector space and is thus recommended. The use of LEiDA is not compatible with _options.order>0_, _options.pca_, or state-specific covariance matrices. 
 
 ***
 
