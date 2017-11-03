@@ -226,27 +226,27 @@ Importantly, the preprocessing is done *in this order*. Change of the order of t
 
 The HMM inference provides the state time courses (_Gamma_) indicating the probability of each state to be active at each time point, and the description of the probability distribution of each state. Both things are described elsewhere in this Wiki; here we introduce a few functions that are useful to interrogate the results. More details about arguments are contained in the headers of the corresponding .m files, under the path _utils/analysis_. 
 
-- The functional connectivity of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
+- The *functional connectivity* of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
 
-- The transition probabilities. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
+- The *transition probabilities*. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
 
-- The transition probabilities for a subset of the subjects. The function _getMaskedTransProbMats_ returns the transition probabilities (including persistencies) for subsets of the data as specified in the parameter _Masks_. This is useful for example if we wish to find differences in the state transitions between groups. 
+- The *transition probabilities for a subset of the subjects*. The function _getMaskedTransProbMats_ returns the transition probabilities (including persistencies) for subsets of the data as specified in the parameter _Masks_. This is useful for example if we wish to find differences in the state transitions between groups. 
 
-- The state time fractional occupancies, using _getFractionalOccupancy(Gamma,T,dim)_. This can refer to either (i) how much time the HMM spends on each state at each time point on average (across trials), or (ii) how much time each subject/trial/session spends in each state (i.e. the average state probability across time, per session or subject). The former, useful for task, is computed when _dim=1_; the latter, useful to investigate differences in occupancies between subjects, is computed when _dim=2_.
+- The state time *fractional occupancies*, using _getFractionalOccupancy(Gamma,T,dim)_. This can refer to either (i) how much time the HMM spends on each state at each time point on average (across trials), or (ii) how much time each subject/trial/session spends in each state (i.e. the average state probability across time, per session or subject). The former, useful for task, is computed when _dim=1_; the latter, useful to investigate differences in occupancies between subjects, is computed when _dim=2_.
 
-- The state switching rates. The function _getSwitchingRate_ provides a measure of the state switching rate for each session/subject, and can be understood as a measure of stability per subject.
+- The state *switching rates*. The function _getSwitchingRate_ provides a measure of the state switching rate for each session/subject, and can be understood as a measure of stability per subject.
 
-- The state life times. The function _ getStateLifeTimes_ returns, per subject/session/trial, a vector of life times per state, containing the number of time points per visit. This reflects the temporal stability of the states. 
+- The state *life times*. The function _ getStateLifeTimes_ returns, per subject/session/trial, a vector of life times per state, containing the number of time points per visit. This reflects the temporal stability of the states. 
 
-- The state interval times. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times, the fractional occupancies and the switching rates are sometimes referred to collectively as the "chronnectome". 
+- The state *interval times*. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times, the fractional occupancies and the switching rates are sometimes referred to collectively as the "chronnectome". 
 
-- The maximum fractional occupancy, used to measure whether the HMM is effectively capturing the dynamics on the data. The function _getMaxFractionalOccupancy_ finds the maximum fractional occupancy for each subject/trial. This is a useful statistic to diagnose whether the HMM solution is "mixing well" or states are assigned to describe entire subjects (in which case the HMM is doing a poor job in finding the data dynamics).
+- The *maximum fractional occupancy*, used to measure whether the HMM is effectively capturing the dynamics on the data. The function _getMaxFractionalOccupancy_ finds the maximum fractional occupancy for each subject/trial. This is a useful statistic to diagnose whether the HMM solution is "mixing well" or states are assigned to describe entire subjects (in which case the HMM is doing a poor job in finding the data dynamics).
 
-- The onset time of the states for each session. The function _getStateOnsets_ provides a vector per session and state of when specifically the state becomes active. That can be used to relate to task information. 
+- The *onset time* of the states for each session. The function _getStateOnsets_ provides a vector per session and state of when specifically the state becomes active. That can be used to relate to task information. 
 
-- The evoked state probability relative to a stimulus. The function _evokedStateProbability()_ can be used to examine how the stimulus modulates the state probabilities. 
+- The *evoked state probability* relative to a stimulus. The function _evokedStateProbability()_ can be used to examine how the stimulus modulates the state probabilities. 
 
-- The similarity between two HMM runs. There are multiple ways to measure the similarity between HMM runs (on the same or comparable data). One of them is to measure the statistical dependence between the state time courses between the two runs. This is done with the function _getGammaSimilarity(gamma1,gamma2)_, which measures the overlapping between the state probabilities after optimally reordering the states. 
+- The *similarity between two HMM runs*. There are multiple ways to measure the similarity between HMM runs (on the same or comparable data). One of them is to measure the statistical dependence between the state time courses between the two runs. This is done with the function _getGammaSimilarity(gamma1,gamma2)_, which measures the overlapping between the state probabilities after optimally reordering the states. 
 
 Apart from inspecting the HMM results, the toolbox provides a few other functions to inspect the data in order to understand the behaviour of the HMM. 
 
