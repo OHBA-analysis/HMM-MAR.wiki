@@ -224,14 +224,21 @@ Importantly, the preprocessing is done *in this order*. Change of the order of t
 
 ### <a name="analysis"></a> Analysis of the results
 
-The HMM inference provides the state time courses (_Gamma_) indicating the probability of each state to be active at each time point, and the description of the probability distribution of each state. Both things are described elsewhere in this Wiki; here we introduce a few functions that are useful to interrogate the results. More details about arguments are contained in the headers of the corresponding .m files, under the path _utils/analysis_.
+The HMM inference provides the state time courses (_Gamma_) indicating the probability of each state to be active at each time point, and the description of the probability distribution of each state. Both things are described elsewhere in this Wiki; here we introduce a few functions that are useful to interrogate the results. More details about arguments are contained in the headers of the corresponding .m files, under the path _utils/analysis_. 
 
-- Getting the functional connectivity of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
+- The functional connectivity of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
 
-- Getting the transition probabilities. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
+- The transition probabilities. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
 
-- Getting the transition probabilities for a subset of the subjects. The function _getMaskedTransProbMats()_ returns the transition probabilities (including persistencies) 
+- The transition probabilities for a subset of the subjects. The function _getMaskedTransProbMats_ returns the transition probabilities (including persistencies) for subsets of the data as specified in the parameter _Masks_. This is useful for example if we wish to find differences in the state transitions between groups. 
 
+- The state time fractional occupancies, using _getFractionalOccupancy(Gamma,T,dim)_. This can refer to either (i) how much time the HMM spends on each state at each time point on average (across trials), or (ii) how much time each subject/trial/session spends in each state (i.e. the average state probability across time, per session or subject). The former, useful for task, is computed when _dim=1_; the latter, useful to investigate differences in occupancies between subjects, is computed when _dim=2_.
+
+- The state life times. The function _ getStateLifeTimes_ returns, per subject/session/trial, a vector of life times per state, containing the number of time points per visit. This reflects the temporal stability of the states. 
+
+- The state interval times. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times and the fractional occupancies are sometimes referred to collectively as the "chronnectome". 
+
+ 
 
 
 ***
