@@ -5,7 +5,7 @@ HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segm
 The toolbox comprises a number of additional features:
 
 * Estimation of the spectral properties for each state, using either a parametric (MAR) or a non-parametric approach (statewise multitaper).
-* Some preprocessing utilities. 
+* Some preprocessing utilities, including correction for volume conduction. 
 * Semi-supervised prediction of events.
 * Extension to the classical inference to work with very big data sets. 
 * Routines for cross-validation and model selection.
@@ -15,7 +15,7 @@ The toolbox comprises a number of additional features:
 HMM-MAR is experimental software. The toolbox has no dependencies and only requires Matlab, unless:
 
 * The inputs are specified as SPM files, in which case it will require SPM. 
-* The preprocessing includes correction for volume conduction (aka signal leakage), in which case it requires the package MEG-ROI-nets. 
+* Correction for volume conduction (aka signal leakage) is performed, in which case it requires the package MEG-ROI-nets. 
 
 Please cite the references below if this toolbox turns out to be useful. If there is something in this documentation that is not clear enough or does not make sense, please get in touch! 
 
@@ -36,4 +36,8 @@ If this toolbox turns out to be useful, we'd grateful if you cite the main refer
 
 and, describing an efficient inference (stochastic) method for big amounts of data, 
 
-> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich (2017) Discovering dynamic brain networks from Big Data in rest and task. **NeuroImage**. In press_
+> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich (2017) [Discovering dynamic brain networks from Big Data in rest and task](http://www.sciencedirect.com/science/article/pii/S1053811917305487). **NeuroImage**. In press_
+
+An example of application on fMRI is shown in 
+
+> _Diego Vidaurre, S.M. Smith and Mark W. Woolrich (2017). [Brain network dynamics are hierarchically organized in time](http://www.pnas.org/content/early/2017/10/26/1705120114). **Proceedings of the National Academy of Sciences of the USA**. In press_
