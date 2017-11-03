@@ -236,7 +236,7 @@ The HMM inference provides the state time courses (_Gamma_) indicating the proba
 
 - The state *switching rates*. The function _getSwitchingRate_ provides a measure of the state switching rate for each session/subject, and can be understood as a measure of stability per subject.
 
-- The state *life times*. The function _ getStateLifeTimes_ returns, per subject/session/trial, a vector of life times per state, containing the number of time points per visit. This reflects the temporal stability of the states. 
+- The state **life times**. The function _ getStateLifeTimes_ returns, per subject/session/trial, a vector of life times per state, containing the number of time points per visit. This reflects the temporal stability of the states. 
 
 - The state *interval times*. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times, the fractional occupancies and the switching rates are sometimes referred to collectively as the "chronnectome". 
 
