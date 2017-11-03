@@ -36,11 +36,11 @@ If this toolbox turns out to be useful, we'd grateful if you cite the main refer
 
 and, describing an efficient inference (stochastic) method for big amounts of data, 
 
-> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich (2017) [Discovering dynamic brain networks from Big Data in rest and task](http://www.sciencedirect.com/science/article/pii/S1053811917305487). **NeuroImage**. In press_
+> _Diego Vidaurre, R. Abeysuriya, R. Becker, Andrew J. Quinn, F. Alfaro-Almagro, S.M. Smith and Mark W. Woolrich (2017) [Discovering dynamic brain networks from Big Data in rest and task](http://www.sciencedirect.com/science/article/pii/S1053811917305487). **NeuroImage**._
 
 An example of application on fMRI is shown in 
 
-> _Diego Vidaurre, S.M. Smith and Mark W. Woolrich (2017). [Brain network dynamics are hierarchically organized in time](http://www.pnas.org/content/early/2017/10/26/1705120114). **Proceedings of the National Academy of Sciences of the USA**. In press_
+> _Diego Vidaurre, S.M. Smith and Mark W. Woolrich (2017). [Brain network dynamics are hierarchically organized in time](http://www.pnas.org/content/early/2017/10/26/1705120114). **Proceedings of the National Academy of Sciences of the USA**_
 
 A version adequate for modelling whole-brain M/EEG data (not MAR-based) is proposed in 
 
