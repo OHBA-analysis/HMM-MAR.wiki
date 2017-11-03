@@ -41,3 +41,11 @@ and, describing an efficient inference (stochastic) method for big amounts of da
 An example of application on fMRI is shown in 
 
 > _Diego Vidaurre, S.M. Smith and Mark W. Woolrich (2017). [Brain network dynamics are hierarchically organized in time](http://www.pnas.org/content/early/2017/10/26/1705120114). **Proceedings of the National Academy of Sciences of the USA**. In press_
+
+A version adequate for modelling whole-brain M/EEG data (not MAR-based) is proposed in 
+
+> _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.biorxiv.org/content/early/2017/10/20/150607). **BiorXiv**._
+
+A version designed to model coherence in fMRI is presented in 
+
+> _Joana Cabral, Diego Vidaurre, Paulo Marques, Ricardo Magalhaes, Pedro Silva Moreira, Jose Miguel Soares, Gustavo Deco, Nino Sousa and Morten L. Kringelbach (2017). [Cognitive performance in healthy older adults relates to spontaneous switching between states of functional connectivity during rest](https://www.nature.com/articles/s41598-017-05425-7). **Scientific Reports**._
