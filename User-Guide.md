@@ -1,4 +1,4 @@
-Contents of this page: 
+This page contains the manual of how to use the toolbox, divided in sections: 
 
 - [General guidelines](#guide)
 
