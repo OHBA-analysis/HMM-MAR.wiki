@@ -110,17 +110,17 @@ Plot Viterbi path
 Plot simulated covariance matrices
 
     figure
-    subplot(2,4,1), imagesc(getCovMat(hmmtrue,1)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
-    subplot(2,4,2), imagesc(getCovMat(hmmtrue,2)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
-    subplot(2,4,3), imagesc(getCovMat(hmmtrue,3)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
-    subplot(2,4,4), imagesc(getCovMat(hmmtrue,4)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,1), imagesc(getFuncConn(hmmtrue,1)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,2), imagesc(getFuncConn(hmmtrue,2)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,3), imagesc(getFuncConn(hmmtrue,3)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
+    subplot(2,4,4), imagesc(getFuncConn(hmmtrue,4)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
     
 Plot inferred covariance matrices
 
-    subplot(2,4,5), imagesc(getCovMat(hmm,1)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
-    subplot(2,4,6), imagesc(getCovMat(hmm,2)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
-    subplot(2,4,7), imagesc(getCovMat(hmm,3)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
-    subplot(2,4,8), imagesc(getCovMat(hmm,4)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,5), imagesc(getFuncConn(hmm,1)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,6), imagesc(getFuncConn(hmm,2)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,7), imagesc(getFuncConn(hmm,3)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
+    subplot(2,4,8), imagesc(getFuncConn(hmm,4)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
 
 
 Training an HMM-MAR model (even when the data was generated with a HMM-Gaussian)
