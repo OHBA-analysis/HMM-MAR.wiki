@@ -156,6 +156,7 @@ Getting the parametric MAR spectra:
 
 Plotting the MAR spectra:
 
+    figure
     for k=1:2
         subplot(1,2,k)
         plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k', 'LineWidth',3)
@@ -173,6 +174,7 @@ Getting the non-parametric spectra:
 
 Plotting the non-parametric spectra:
 
+    figure
     for k=1:2
         subplot(1,2,k)
         plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k')
