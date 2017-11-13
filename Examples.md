@@ -140,7 +140,7 @@ Using cross-validation to assess this configuration of parameters:
 
     [mcv,cv] = cvhmmmar(X,T,options);
 
-Getting the different components of the free energy:
+Re-compute the free energy:
 
     fe = hmmfe(X,T,hmm,Gamma,Xi);
     sum(fe)
