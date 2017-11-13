@@ -1,5 +1,4 @@
-The next shows some basic examples of the basic HMM-MAR toolbox functionality. 
-This is similar to what's in the file example.m. These examples are not intended to be particularly interesting, but rather to provide a basic illustration of the toolbox's functionality. Additionally, the file run_HMMMAR.m contains some typical settings that can be used in real data. 
+The next shows some basic examples of the basic HMM-MAR toolbox functionality. Other more up-to-date examples can be found under the directory 'examples/'. These examples are not intended to be particularly interesting, but rather to provide a basic illustration of the toolbox's functionality, and a starting point to analyse real data. 
 
 ***
 
