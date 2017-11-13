@@ -284,7 +284,7 @@ The structure options has, or can have, the following fields:
 The output argument, _tests_, is a struct with fields
 
 * **_subjectlevel_**: subject-level tests, with fields containing p-values for the different measures: _p_fractional_occupancy_ (no. states by no. subjects) and _p_switching_rate_  (1 by no. subjects).
-**_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1) and _p_switching_rate_ (one p-value).
+* **_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1) and _p_switching_rate_ (one p-value).
 
 Either _.subjectlevel_ or _.grouplevel_ will be structs with empty fields if the corresponding level of testing is not run. 
 
