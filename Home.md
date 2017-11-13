@@ -6,6 +6,8 @@ The toolbox comprises a number of additional features:
 
 * Estimation of the spectral properties for each state, using either a parametric (MAR) or a non-parametric approach (statewise multitaper).
 * Some preprocessing utilities, including correction for volume conduction. 
+* Utilities to interrogate the results 
+* Built-in permutation testing analysis to check the relation of the HMM results with different data conditions
 * Semi-supervised prediction of events.
 * Extension to the classical inference to work with very big data sets. 
 * Routines for cross-validation and model selection.
@@ -16,6 +18,8 @@ HMM-MAR is experimental software. The toolbox has no dependencies and only requi
 
 * The inputs are specified as SPM files, in which case it will require SPM. 
 * Correction for volume conduction (aka signal leakage) is performed, in which case it requires the package MEG-ROI-nets. 
+
+Apart from this Wiki, a quick way to understand the usage of the toolbox is to look at the example scripts (under directory 'examples'), which contain some typical instances of usage of the HMM.
 
 Please cite the references below if this toolbox turns out to be useful. If there is something in this documentation that is not clear enough or does not make sense, please get in touch! 
 
