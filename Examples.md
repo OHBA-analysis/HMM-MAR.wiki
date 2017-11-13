@@ -107,7 +107,7 @@ Plot Viterbi path
     set(gca,'ylim',[0 hmm.K+1]); ylabel('state #')
 
 
-Plot simulated covariance matrices
+Plot ground truth covariance matrices
 
     figure
     subplot(2,4,1), imagesc(getFuncConn(hmmtrue,1)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
@@ -115,7 +115,7 @@ Plot simulated covariance matrices
     subplot(2,4,3), imagesc(getFuncConn(hmmtrue,3)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
     subplot(2,4,4), imagesc(getFuncConn(hmmtrue,4)), colormap('gray'), set(gca,'Title',text('String','Simulated covariance'))
     
-Plot inferred covariance matrices
+Plot inferred covariance matrices (not that the order of the states is arbitrary)
 
     subplot(2,4,5), imagesc(getFuncConn(hmm,1)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
     subplot(2,4,6), imagesc(getFuncConn(hmm,2)), colormap('gray'), set(gca,'Title',text('String','Inferred covariance'))
