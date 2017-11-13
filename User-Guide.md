@@ -18,6 +18,8 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
 - [Analysis of the results](#analysis)
 
+- [Statistical testing vs. different conditions](#testing)
+
 - [Stochastic inference](#stochastic)
 
 - [Semisupervised estimation](#semi)
@@ -255,6 +257,13 @@ Apart from inspecting the HMM results, the toolbox provides a few other function
 - A problem that can occur when using the MAR model on M/EEG data (specially for a large number or regions) is that the MAR model, when parametrised with a high order, can overfit the data with the result that one state ends up explaining the entire data set (i.e. the other states are dropped from the model). In order to assess this possibility, the function _explainedvar_singleMAR.m_ computes the explained variance for one single MAR model on the data. If this value is too high (too close to 1.0), then the HMM segmentation will probably fail. 
 
 - An important option when dealing with large data sets is _pca_, which can be used to reduce dimensionality. In order to assist in the choice of how many PCA components or how much variance we would like to explain by the PCA decomposition, the function _explainedvar_PCA_ performs preprocessing on the data, performs PCA, and returns the explained variance for each PCA component, which we can then use to inspect the rank of the data and decide the number of PC components to use in an informed way.
+
+***
+
+### <a name="testing"></a> Statistical testing vs. different conditions
+
+Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. 
+
 
 ***
 
