@@ -182,3 +182,12 @@ Plotting the non-parametric spectra:
         subplot(1,2,k)
         plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k')
     end
+
+Getting different measures about the state dynamics:
+
+    FO = getFractionalOccupancy (Gamma,T); % state fractional occupancies per session
+    LifeTimes = getStateLifeTimes (Gamma,T); % state life times
+    Intervals = getStateIntervalTimes (Gamma,T); % interval times between state visits
+    SwitchingRate =  getSwitchingRate(Gamma,T); % rate of switching between stats
+
+
