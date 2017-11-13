@@ -228,6 +228,8 @@ Importantly, the preprocessing is done *in this order*. Change of the order of t
 
 The HMM inference provides the state time courses (_Gamma_) indicating the probability of each state to be active at each time point, and the description of the probability distribution of each state. Both things are described elsewhere in this Wiki; here we introduce a few functions that are useful to interrogate the results. More details about arguments are contained in the headers of the corresponding .m files, under the path _utils/analysis_. 
 
+- The **mean pattern of activity** of each state. The function _getMean(hmm,k)_ outputs the mean of the Gaussian distribution, assuming that the option _zeromean_ was set to 0 (see above). Note that this is mostly useful for the Gaussian distribution, but not that much for the MAR model. 
+
 - The **functional connectivity** of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
 
 - The **transition probabilities**. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
