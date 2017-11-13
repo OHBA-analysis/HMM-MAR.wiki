@@ -262,8 +262,26 @@ Apart from inspecting the HMM results, the toolbox provides a few other function
 
 ### <a name="testing"></a> Statistical testing vs. different conditions
 
-Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. 
+Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
 
+    tests = hmmtest (Gamma,T,Tsubject,Y,options)
+
+Input arguments
+
+* **_Gamma_**: Inferred state time courses (from the _hmmmar()_ function).
+* **_T_**: Length of time series (no. trials by 1) in number of time points.
+* **_Tsubject_**: Length of time series per subject (no. subjects by 1); if empty it will be interpreted that there is only one subject.
+* **_Y_**: Design matrix.
+* **_options_**: Permutation testing options.
+
+The structure options has, or can have, the following fields:
+
+* **_Nperm_**: Number of permutations (default 1000)
+* **_subjectlevel_**: run subject-level tests? 
+* **_grouplevel_**: run group-level tests? 
+* **_confounds_**: (no. trials by no. confounds) matrix of confounds, which will be regressed out before permuting.
+
+The output argument, _tests_ 
 
 ***
 
