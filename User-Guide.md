@@ -226,7 +226,7 @@ Sometimes we might want to estimate the HMM states on some portion of the data, 
 
     [data, T, options] = hmmpreprocess (data,T,options)
 
-Which applies all the preprocessing steps to the data, returning also the struct _options_ with the corresponding preprocessing options being removed so that this is not done again. Here, _data_ and _T_ will correspond to all data concatenated. Therefore, when calling _hmmmar_ later on, it is important to use _options_, as returned from this function specially if PCA is being carried out. 
+Which applies all the preprocessing steps to the data, returning also the struct _options_ with the corresponding preprocessing options being removed so that this is not done again. Here, _data_ and _T_ will correspond to all data concatenated. Therefore, when calling _hmmmar_ later on, it is important to use _options_ as returned from this function specially if PCA is being carried out. 
 
 *** 
 
