@@ -222,6 +222,12 @@ The toolbox offers a few basic preprocessing options:
 
 Importantly, the preprocessing is done *in this order*. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, the preprocessing must be done manually. 
 
+Sometimes we might want to estimate the HMM states on some portion of the data, and apply these states (i.e. find when they activate) in a separate portion of the data. We might want to do this, for example, in order to relate different data sets, i.e. rest vs. task, movie watching vs. recollection, etc. In these cases, we need to have the same preprocessing being done on all data. In particular, if we are doing PCA, it is crucial to have the same PCA projection for everything. In order to make easier this kind of approach, it is possible to use the function
+
+    [data, T, options] = hmmpreprocess (data,T,options)
+
+Which applies all the preprocessing steps to the data, returning also the struct _options_ with the corresponding preprocessing options being removed so that this is not done again. Here, _data_ and _T_ will correspond to all data concatenated. Therefore, when calling _hmmmar_ later on, it is important to use _options_, as returned from this function specially if PCA is being carried out. 
+
 *** 
 
 ### <a name="analysis"></a> Analysis of the results
