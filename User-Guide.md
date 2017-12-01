@@ -473,10 +473,11 @@ Input arguments
 * **_options.Nf_**: no. of frequencies to be computed in the range minHz-maxHz.
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.order_**: if we want a higher MAR order than that used for training, specify it here (a new set of MAR models will be estimated).
-* **_options.MLestimation_**: if 0, it will use the MAR models as they were returned by the HMM-MAR inference (i.e. a posterior distribution instead of maximum likelihood); if 1, it will use a maximum likelihood estimation (default to 1).
-* **_options.standardise_**: whether or not to standardise each subject/trial such that each channel has mean equal to zero and standard deviation equal to one (default 1).  
+* **_options.MLestimation_**: if 0, it will use the MAR models as they were returned by the HMM-MAR inference (i.e. a posterior distribution instead of maximum likelihood); if 1, it will use a maximum likelihood estimation (default to 1). 
 * **_options.completelags_**: if _MLestimation_ is true and _completelags_ is true, the MAR spectra will be calculated using maximum likelihood with the complete set of lags up to the specified order, i.e. _lags=1,2,...,order_ (default to 1). 
 * **_options.level_**: "group" for group level estimations, or 'subject' for subject level estimation, in which case no jackknife is allowed (default to "group").
+
+The rest of the arguments of options (e.g. for preprocessing) are the same than for _hmmmar()_.
 
 Output arguments
 
