@@ -457,7 +457,7 @@ The parameter _options.pca_ is used to select the dimensionality of the decompos
 
 ### <a name="spectra"></a> Computing the state spectra
 
-The state spectra can be computed using either a parametric (MAR) or a non-parametric approach. For more information about these, check the [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory) Section, or, for even more detail, refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+The state spectra can be computed using either a parametric (MAR) or a non-parametric approach. For more information about these, check the [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory) Section, or, for even more detail, refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691). Note that for the parametric approach PDC is estimated by default, whereas for the non-parametric approach PDC is not estimated by default for computational reasons (see below).
 
 The parametric spectra is computed by the function
 
@@ -509,11 +509,12 @@ Input arguments
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.win_**: number of time points per non-overlapping window; this parameter relates to the frequency resolution (default to min(T)).
 * **_options.tapers_**: a numeric vector [TW K] where TW is the time-bandwidth product and K is the number of tapers to be used in the multitaper calculation, which must be less than or equal to 2TW-1 (default to [4 7]).
-* **_options.standardise_**: whether or not to standardise each subject/trial such that each channel has mean equal to zero and standard deviation equal to one (default 1).  
 * **_options.pad_**: the amount of padding used by the fast Fourier transform (FFT), used to improve the efficiency of the  FFT and increase the number of frequency bins (higher than -1, default to 0).
 * **_options.tol_**: tolerance limit for the Wilson algorithm used to get PDC (default to 1e-18).
 * **_options.numIterations_**: no. iterations for the Wilson algorithm used to get PDC (default to 100).
 * **_options.to_do_**: a (2 by 1) vector, with component indicating, respectively, whether a estimation of coherence and/or PDC is going to be produced (default is [1 1]).
+
+The rest of the arguments of options (e.g. for preprocessing) are the same than for _hmmmar()_.
 
 Output arguments
 
