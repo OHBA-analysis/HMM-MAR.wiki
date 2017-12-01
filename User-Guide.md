@@ -473,7 +473,7 @@ Input arguments
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to _[0 options.Fs/2]_).
 * **_options.Nf_**: no. of frequencies to be computed in the range minHz-maxHz.
-* **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
+* **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed). Using this option is only possible when the MAR models are to be recomputed, i.e. if _hmm_ is left empty.
 * **_options.order_**: if we want a higher MAR order than that used for training, specify it here (a new set of MAR models will be estimated).
 * **_options.completelags_**: if _MLestimation_ is true and _completelags_ is true, the MAR spectra will be calculated using maximum likelihood with the complete set of lags up to the specified order, i.e. _lags=1,2,...,order_ (default to 1). 
 
