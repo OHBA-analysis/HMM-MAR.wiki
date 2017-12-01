@@ -463,7 +463,7 @@ The parametric spectra is computed by the function
 
     fit = hmmspectramar(X,T,hmm,Gamma,options)
 
-If the struct _hmm_ is specified with the output of _hmmmar_, then the MAR spectra will be computed from the parameters within _hmm_; in this case, _X_, _T_ and _Gamma_ can be left empty. If _hmm_ is left empty or unspecified, the MAR parameters will be recomputed using maximum likelihood, in which case _X_, _T_ and _Gamma_ are mandatory. 
+If the struct _hmm_ is specified (using the output of _hmmmar_), then the MAR spectra will be computed from the parameters within _hmm_; in this case, _X_, _T_ and _Gamma_ can be left empty. If _hmm_ is left empty or unspecified, the MAR parameters will be recomputed using maximum likelihood, in which case _X_, _T_ and _Gamma_ are mandatory. 
 
 Input arguments
 
