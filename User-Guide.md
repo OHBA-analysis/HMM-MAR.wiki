@@ -512,7 +512,7 @@ Input arguments
 * **_options.pad_**: the amount of padding used by the fast Fourier transform (FFT), used to improve the efficiency of the  FFT and increase the number of frequency bins (higher than -1, default to 0).
 * **_options.tol_**: tolerance limit for the Wilson algorithm used to get PDC (default to 1e-18).
 * **_options.numIterations_**: no. iterations for the Wilson algorithm used to get PDC (default to 100).
-* **_options.to_do_**: a (2 by 1) vector, with component indicating, respectively, whether a estimation of coherence and/or PDC is going to be produced (default is [1 1]).
+* **_options.to_do_**: a (2 by 1) vector, with component indicating, respectively, whether a estimation of coherence and/or PDC is going to be produced (default is [1 0]).
 
 The rest of the arguments of options (e.g. for preprocessing) are the same than for _hmmmar()_.
 
