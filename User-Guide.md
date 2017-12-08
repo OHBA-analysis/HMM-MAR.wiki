@@ -505,6 +505,8 @@ Input arguments
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_.
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses.
 * **_options.Fs_**: sampling frequency of the data.
+* **_options.order_**: the order with which the HMM was estimated with _hmmmar()_.
+* **_options.embeddedlags_**: the embedded lags with which the HMM was estimated with _hmmmar()_. Both _order_ and _embeddedlags_ should be the same as used in _options_ when calling _hmmmar()_.
 * **_options.fpass_**: frequency band to be used \[fmin fmax\] (default to [0 options.Fs/2]).
 * **_options.p_**: p-value for computing jackknife confidence intervals (default 0, in which case no confidence interval will be computed).
 * **_options.win_**: number of time points per non-overlapping window; this parameter relates to the frequency resolution (default to min(T)).
