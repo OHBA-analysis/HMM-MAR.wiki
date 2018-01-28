@@ -46,7 +46,7 @@ An example of application on fMRI is shown in
 
 > _Diego Vidaurre, S.M. Smith and Mark W. Woolrich (2017). [Brain network dynamics are hierarchically organized in time](http://www.pnas.org/content/early/2017/10/26/1705120114). **Proceedings of the National Academy of Sciences of the USA**_
 
-A version adequate for modelling whole-brain M/EEG data (not MAR-based) is proposed in 
+A version adequate for modelling whole-brain M/EEG data (not MAR-based, but using lagged cross-correlations) is proposed in 
 
 > _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.biorxiv.org/content/early/2017/10/20/150607). **BiorXiv**._
 
