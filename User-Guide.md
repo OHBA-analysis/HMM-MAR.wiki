@@ -338,7 +338,7 @@ This is implemented using the option _options.S_. If the position _(i,j)_ is -1 
 
 ### <a name="stc"></a> Estimation of the state time courses and Viterbi path
 
-Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ . Further details about the format of the inputs were provided in the **Format of the inputs** section
+Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ . Importantly, you can use this function to track the estimated states in a different data set (that is, _data_ and _T_ do not need to be the same than in training). Further details about the format of the inputs were provided in the **Format of the inputs** section
 
 
     [Gamma,Xi] = hmmdecode(data,T,hmm,0) 
