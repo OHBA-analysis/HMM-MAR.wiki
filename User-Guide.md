@@ -2,7 +2,7 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
 - [General guidelines](#guide)
 
-- [Installation](#installation)
+  - [Installation](#installation)
 
 - [HMM-MAR model estimation](#estimation)
 
