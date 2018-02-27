@@ -249,122 +249,10 @@ Apart from inspecting the HMM results, the toolbox provides a few other function
 
 - An important option when dealing with large data sets is _pca_, which can be used to reduce dimensionality. In order to assist in the choice of how many PCA components or how much variance we would like to explain by the PCA decomposition, the function _explainedvar_PCA_ performs preprocessing on the data, performs PCA, and returns the explained variance for each PCA component, which we can then use to inspect the rank of the data and decide the number of PC components to use in an informed way.
 
-
-
-
 ***
-***
-
-## <a name="varieties"></a> Other model varieties
-
-The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Leading Eigenvector Analysis (LEidA), and Temporally Unconstrained Decoding Analysis (TUDA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
-
-***
-### <a name="embedded"> Time-delay embedded HMM </a>
-
-When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM, as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
-
-* **_options.embeddedlags_**, defining the lags that form the time window. For example, if we set **_options.embeddedlags_=-7:7** we would be covering a window of 15 time points around the time point of interest. This is the configuration that we used in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) to model MEG data source reconstructed to 42 regions, at a sampling frequency of 250Hz; that is, the window contains 15/250=60ms in this case. Making this window shorter will allow the model to pay attention to higher frequencies. Alternatively, we could also model interspersed lags, e.g. **_options.embeddedlags_=-15:2:15**, although this possibility has not yet been explored.
-* **_options.pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details); in the example, that would correspond to **_options.pca=84_**. 
-
-Also, we need to specify
-* **_options.order=0_**
-* **_options.covtype='full'_**
-* **_options.zeromean=1_**
-
-The states are thus defined in time and space and contain spectral information. To retrieve this spectral information, we can use _hmmspectramt()_, described in section [Computing the state spectra](#spectra).
-
-***
-### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
-
-In modelling fMRI, we might be mainly interested in functional connectivity. Although the assessment of functional connectivity is never free from amplitude modulations, we can place more emphasis on the former by using an appropriate observation model. In particular, the Leading Eigenvector Dynamics Analysis (LEiDa) approach, proposed by [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), is based on computing the phasic relations between the signals at each time point (measured in terms of coherence), and estimate the segmentation on those. More specifically, the time series to be HMM-segmented correspond to the first eigenvector (main trend) of these functional connectivity matrices, which are estimated using the Hilbert transformation time point by time point. In order to use LEiDA, we need to specify:
-
-* **_options.leida=1_**
-
-In [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), the k-means algorithm was used instead of the HMM. Here, we can use LEiDA in a full probabilistic setting based on the HMM. That opens the possibility of using either _options.covtype='uniquediag'_ or _options.covtype='uniquefull'_; the second can leverage the geometric properties of the Leading Eigenvector space and is thus recommended. The use of LEiDA is not compatible with _options.order>0_, _options.pca_ and _options.S_, and state-specific covariance matrices are not recommended. 
-
-
-
-
-***
-***
-
-## <a name="advanced"></a> Advanced topics
-
-We next introduce some advanced topics. These basically are some specific options and features that you might not need in all cases. Most importantly, the options to use stochastic inference are described for those cases when training the HMM is too computationally costly (either memory or computation time). Also, the sign flipping correction is important when working on source-reconstructed M/EEG data. 
-
-***
-
-### <a name="testing"></a> Statistical testing vs. different conditions
-
-Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
-
-    tests = hmmtest (Gamma,T,Tsubject,Y,options)
-
-Input arguments
-
-* **_Gamma_**: Inferred state time courses (from the _hmmmar()_ function).
-* **_T_**: Length of time series (no. trials by 1) in number of time points.
-* **_Tsubject_**: Length of time series per subject (no. subjects by 1); if empty it will be interpreted that there is only one subject.
-* **_Y_**: Design matrix.
-* **_options_**: Permutation testing options.
-
-The structure options has, or can have, the following fields:
-
-* **_Nperm_**: Number of permutations (default 1000)
-* **_subjectlevel_**: run subject-level tests? 
-* **_grouplevel_**: run group-level tests? 
-* **_confounds_**: (no. trials by no. confounds) matrix of confounds, which will be regressed out before permuting.
-
-The output argument, _tests_, is a struct with fields
-
-* **_subjectlevel_**: subject-level tests, with fields containing p-values for the different measures: _p_fractional_occupancy_ (no. states by no. subjects) and _p_switching_rate_  (1 by no. subjects).
-* **_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1) and _p_switching_rate_ (one p-value).
-
-Either _.subjectlevel_ or _.grouplevel_ will be structs with empty fields if the corresponding level of testing is not run. 
-
-***
-
-### <a name="stochastic"></a> Stochastic inference
-
-The HMM variational inference iteratively estimates the state distributions and the state time courses from data. When the data set is very large, estimating the state time courses (which can be parallelizable across trials but requires sequential computations within each trial) can take a significant amount of time. Likewise, the estimation of the state distributions needs to have the entire data set in memory, which in turn can take a significant amount of space in memory and can potentially lead to time-consuming memory swapping. For this case, an alternative stochastic inference scheme is included in the toolbox. Details apart, this is based on taking subsets or batches of subjects at each iteration instead of the entire data set.  Stochastic inference will be run when the parameter _options.BIGNbatch_ is specified. This parameter indicates the amount of subject in each batch. A very small number (e.g. 1) will lead to very noise but quick estimations at each iteration. A higher number (approaching the total number of subjects) will resemble the non-stochastic inference. In practice, a small but not too small number will provide good solutions at a cheap cost. For example, for the HCP resting-state fMRI data set, which has up to 1000 subjects, we found 50 to be a good trade-off. For the MEG data set, with ~50 subjects, we used _options.BIGNbatch=5_. (More details about the algorithm and the experiments are provided in the NeuroImage paper). 
-
-Another relevant aspect is the initialisation. The initialisation for the stochastic inference method is implemented by running the standard inference on subsets of subjects, and combine all runs (see the paper for more details). Importantly, when stochastic inference is used, the parameters _cyc_, _tol_, _inittype_, _initrep_ and _initcyc_ refer only to this initialisation step. The size of these subsets of subjects on which we build the initial model is specified by the parameter _BIGNinitbatch_. 
-
-Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most relevant parameters, there are other parameters which have a modest impact in the inference. 
-
-* **_BIGcyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _BIGtol_ is reached. (Default to 1000).
-* **_BIGtol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for convergence to be considered (default to 1E-5). See also _BIGundertol_tostop_. 
-* **_BIGmincyc_**: minimum number of inference cycles to run, considering that the estimations in the first iterations can be quite noisy (default 10).  
-* **_BIGundertol_tostop_**:  number of inference steps with free energy decrements under _options.BIGtol_ for the algorithm to stop (default 5). 
-* **_BIGcycnobetter_tostop_**: number of iterations without improvement before stopping, given that stochastic inference can have occasional no improvements in the free energy (default 20).
-* **_BIGinitrep_**: number of stochastic initialisations, of which the best will be chosen (default 1). 
-* **_BIGforgetrate_** and **_BIGdelay_** define the learning rate function (see paper for details). Defaults are to 0.9 and 1.0. 
-* **_BIGbase_weights_**: The use of this parameter is designed to promote a democratic sampling of the subjects (see paper). The smaller, the more frequently-sampled subjects are discouraged to be sampled again; a value of 1 indicates standard (unbiased) sampling (default 0.9). 
-* **_BIGcomputeGamma_**: If 1, a non-stochastic estimation of _Gamma_ will be provided at the last iteration (default to 1).
-* **_BIGdecodeGamma_**: If 1, a non-stochastic estimation of the Viterbi path will be provided at the last iteration (default to 1).
-* **_BIGverbose_**: whether to show progress in the stochastic inference (default to 1). 
-
-Importantly, if stochastic inference is to be used, the inputs (both _data_ and _T_; see above) must be specified as a cell, with one element per subject. That is, data{1} will be a matrix with the data for subject 1, and T{1} will contain a vector with the trial lengths for subject 1 (or just _length(data{1})_ if this is continuous data with no breaks). 
-
-***
-
-### <a name="semi"></a> Semisupervised estimation
-
-Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields _X_ (time series; with dimension no. of time points X no. of channels) and _C_ (states, no. of time points X no. of states). Some rows of _C_ will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of _C_ must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of _C_ will be ignored. 
-
-***
-
-### <a name="restrict"></a> Targeting specific connections
-
-This is implemented using the option _options.S_. If the position _(i,j)_ is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of _S_ are -1, then the model would be an ensemble of unrelated AR models). If the position _(i,j)_ is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position _(i,j)_ is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1). In the current version, this is implemented only for _diag_ or _uniquediag_ error covariance matrices (parameter _covtype_). 
-
-***
-
 ### <a name="stc"></a> Estimation of the state time courses and Viterbi path
 
 Although these are outputs of the _hmmmar()_ function, they can also be estimated separately, once we have the HMM-MAR structure, using the function _hmmdecode()_ . Importantly, you can use this function to track the estimated states in a different data set (that is, _data_ and _T_ do not need to be the same than in training). Further details about the format of the inputs were provided in the **Format of the inputs** section
-
 
     [Gamma,Xi] = hmmdecode(data,T,hmm,0) 
     [viterbipath] = hmmdecode(data,T,hmm,1)
@@ -382,7 +270,6 @@ Output arguments
 * **_viterbipath_**: a (no. of time points X 1) vector with the Viterbi path. 
 
 ***
-
 ### <a name="evoked"></a> Evoked State Probabilities 
 
 If we are dealing with task data, we can obtain the evoked state probabilities given certain task. For example, in [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691) we applied the HMM-MAR on self-paced fingertapping data, where the subjects pressed a button every now and then. Given some vector _stimulus_ (time points by one) containing when the subject pressed the button (1 indicating the data points when that happened and 0 otherwise), we can obtain task-locked state time courses by
@@ -392,86 +279,6 @@ If we are dealing with task data, we can obtain the evoked state probabilities g
 where _window_ indicates the length of the window around the event (in seconds), _T_ and _Gamma_ are specified as before, _Fs_ is the sampling frequency of the data on which the HMM was run (which also corresponds to _window_), and _downsample_ is an optional argument that must be specified only if the HMM was run with the _downsample_ parameter (in which case, it must match). 
 
 ***
-
-### <a name="fe"></a> Computation of the free energy
-
-The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can recompute the free energy using _hmmfe()_. The value obtained may be slightly lower than the final free energy calculation during training. This is because (unless supplied) the state time courses are recomputed once more within _hmmfe()_, as they are necessary for the free energy calculation. Therefore, that could be considered as an additional iteration of the inference process, and, thus, will reduce the free energy a little extra amount.   
-
-    fe = hmmfe(data,T,hmm);
-    fe = hmmfe(data,T,hmm,Gamma,Xi);
-
-Input arguments
-
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of _T_ must be equal to the number of rows of _X_).
-* **_hmm_**: a structure with the estimated HMM-MAR model.
-* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses (optional).
-* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data (optional).
-
-Output arguments
-
-* **_fe_**: the variational free energy.
-
-***
-
-### <a name="cv"></a> Cross-validated log-likelihood 
-
-Cross-validation is an alternative to the free energy for model selection of the MAR parameters (yet not of _K_), more principled but computationally more demanding
-
-    [mcv,cv] = cvhmmmar (X,T,options) 
-
-Input arguments
-
-* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
-* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_.
-* **_options_**: a structure with the HMM-MAR training options, which are the same than for the HMM-MAR model plus the following options:
-* **_options.cvrep_**: the number of HMM-MAR per CV iteration, out of which the best according to the free energy will be selected (default to 1).
-* **_options.cvmode_**: the routine returns the log-likelihood if 1, the fractional error if 2, and both if 3 (default to 1). 
-* **_options.cvverbose_**: whether to show algorithm progress (default to 0). 
-
-Output arguments
-* **_mcv_**: the averaged cross-validated likelihood and/or fractional mean squared error (one column each if cvmode==3).
-* **_cv_**: the averaged cross-validated likelihood and/or fractional mean squared error per fold (one column each if cvmode==3).
-
-***
-
-### <a name="sim"></a> Simulating data from a HMM-MAR model 
-
-Simulating both the hidden state time courses and the data is possible with the function:
- 
-    [X,T,Gamma,statepath] = simhmmmar(T,hmm,Gamma,nrep,sim_state_tcs_only)
-
-Input arguments
-
-* **_T_**: a vector containing the length of each trial/segment/subject.
-* **_hmm_**: an hmm structure, with options specified in hmm.train.
-* **_Gamma_**: the state courses (they will be simulated if empty).
-* **_nrep_**: if the state time courses are to be simulated, _nrep_ parametrises the multinomial sampling distribution. A value of 1 (by default) is recommended.
-* **_sim_state_tcs_only_**: when specified to 1, only the state time courses will be simulated (default to 0).
-
-Output arguments
-
-* **_X_**: simulated observations.
-* **_T_**: a vector containing the length of each generated trial/segment/subject.
-* **_Gamma_**: simulated state time courses. 
-
-***
-
-### <a name="lags"></a> Handling the lags
-
-In order to manipulate the configuration of the MAR lags, there are two functions that can be useful 
-
-    [orders,order] = formorders(order,orderoffset,timelag,exptimelag)
-    [order,exptimelag] = higherorder(minHz,Fs,L,orderoffset)
-
-The first provides the set of lags and the maximum lag for the configuration specified by the input parameters (see the _hmmmar()_ function for more information about those). 
-
-The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_, check the HMM-MAR parameters above for more details), returns the corresponding _order_ and _exptimelag_ parameters that we need to specify using an exponential lapse.
-
-In general, based on our latest experience it is preferable to work with a low order and avoid using exptimelag or orderoffset if possible. 
-
-***
-
 ### <a name="pca"></a> Working in a (PCA) reduced space
 
 When the number of channels is high, the MAR can overparametrise and/or be computationally expensive. To get around this issue, one possibility is to work in a low-dimensional space that represents the data as faithfully as possible. In the toolbox, the possibility of working in PCA space is implemented. Other options would be possible (ICA, nonlinear PCA, etc) but they are not currently implemented. The PCA decomposition also works for the Gaussian model (order=0).
@@ -479,7 +286,6 @@ When the number of channels is high, the MAR can overparametrise and/or be compu
 The parameter _options.pca_ is used to select the dimensionality of the decomposition. There are various options to specify it. If _options.pca < 1_, then it represents the amount of variance, and the data will be decomposed in a number of components such that this amount of variance is explained. If _options.pca >= 1_, then it represents the number of PCA components to keep. It can also accept the option of specifying both, in a two elements vector where the first element is the amount of variance and the second is the number of components. In this case, it will use the minimum of the two. Finally, if _options.pca_ has three elements, and the third element is equal to 2, then it will take the maximum instead of the minimum.
 
 ***
-
 ### <a name="spectra"></a> Computing the state spectra
 
 The state spectra can be computed using either a parametric (MAR) or a non-parametric approach. For more information about these, check the [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory) Section, or, for even more detail, refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691). Note that for the parametric approach PDC is estimated by default, whereas for the non-parametric approach PDC is not estimated by default for computational reasons (see below).
@@ -567,7 +373,6 @@ Once all the spectra is computed either way, we use the evoked state probabiliti
 where the frequency information will be centered for each frequency bin if _centered_ is 1.
 
 ***
-
 ### <a name="dual"></a> Finding subject-specific states
 
 Once we have run the inference process on the entire data, we have state time courses for each subject and group-level states (i.e. the same states for all subjects). In some cases, we may be also interested on the specific manifestation of the states for each subject, in terms of their MAR representation or in terms of their spectral properties. To obtain subject-specific states we just need to use the state time courses for a particular subject and re-infer the states given such state time courses. From there we can estimate subject-specific spectral information.
@@ -580,9 +385,190 @@ The argument _Xi_subj_ is optional; if provided, the transition probability matr
 
 With this structure, we can estimate subject-specific spectral information exactly as detailed above.
 
+
+***
 ***
 
-### <a name="sign"></a> Sign flipping
+## <a name="varieties"></a> Other model varieties
+
+The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Leading Eigenvector Analysis (LEidA), and Temporally Unconstrained Decoding Analysis (TUDA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
+
+***
+### <a name="embedded"> Time-delay embedded HMM </a>
+
+When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM, as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
+
+* **_options.embeddedlags_**, defining the lags that form the time window. For example, if we set **_options.embeddedlags_=-7:7** we would be covering a window of 15 time points around the time point of interest. This is the configuration that we used in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) to model MEG data source reconstructed to 42 regions, at a sampling frequency of 250Hz; that is, the window contains 15/250=60ms in this case. Making this window shorter will allow the model to pay attention to higher frequencies. Alternatively, we could also model interspersed lags, e.g. **_options.embeddedlags_=-15:2:15**, although this possibility has not yet been explored.
+* **_options.pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details); in the example, that would correspond to **_options.pca=84_**. 
+
+Also, we need to specify
+* **_options.order=0_**
+* **_options.covtype='full'_**
+* **_options.zeromean=1_**
+
+The states are thus defined in time and space and contain spectral information. To retrieve this spectral information, we can use _hmmspectramt()_, described in section [Computing the state spectra](#spectra).
+
+***
+### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
+
+In modelling fMRI, we might be mainly interested in functional connectivity. Although the assessment of functional connectivity is never free from amplitude modulations, we can place more emphasis on the former by using an appropriate observation model. In particular, the Leading Eigenvector Dynamics Analysis (LEiDa) approach, proposed by [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), is based on computing the phasic relations between the signals at each time point (measured in terms of coherence), and estimate the segmentation on those. More specifically, the time series to be HMM-segmented correspond to the first eigenvector (main trend) of these functional connectivity matrices, which are estimated using the Hilbert transformation time point by time point. In order to use LEiDA, we need to specify:
+
+* **_options.leida=1_**
+
+In [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), the k-means algorithm was used instead of the HMM. Here, we can use LEiDA in a full probabilistic setting based on the HMM. That opens the possibility of using either _options.covtype='uniquediag'_ or _options.covtype='uniquefull'_; the second can leverage the geometric properties of the Leading Eigenvector space and is thus recommended. The use of LEiDA is not compatible with _options.order>0_, _options.pca_ and _options.S_, and state-specific covariance matrices are not recommended. 
+
+
+
+
+***
+***
+
+## <a name="advanced"></a> Advanced topics
+
+We next introduce some advanced topics. These basically are some specific options and features that you might not need in all cases. Most importantly, the options to use stochastic inference are described for those cases when training the HMM is too computationally costly (either memory or computation time). Also, the sign flipping correction is important when working on source-reconstructed M/EEG data. 
+
+***
+
+### <a name="testing"></a> Statistical testing vs. different conditions
+
+Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
+
+    tests = hmmtest (Gamma,T,Tsubject,Y,options)
+
+Input arguments
+
+* **_Gamma_**: Inferred state time courses (from the _hmmmar()_ function).
+* **_T_**: Length of time series (no. trials by 1) in number of time points.
+* **_Tsubject_**: Length of time series per subject (no. subjects by 1); if empty it will be interpreted that there is only one subject.
+* **_Y_**: Design matrix.
+* **_options_**: Permutation testing options.
+
+The structure options has, or can have, the following fields:
+
+* **_Nperm_**: Number of permutations (default 1000)
+* **_subjectlevel_**: run subject-level tests? 
+* **_grouplevel_**: run group-level tests? 
+* **_confounds_**: (no. trials by no. confounds) matrix of confounds, which will be regressed out before permuting.
+
+The output argument, _tests_, is a struct with fields
+
+* **_subjectlevel_**: subject-level tests, with fields containing p-values for the different measures: _p_fractional_occupancy_ (no. states by no. subjects) and _p_switching_rate_  (1 by no. subjects).
+* **_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1) and _p_switching_rate_ (one p-value).
+
+Either _.subjectlevel_ or _.grouplevel_ will be structs with empty fields if the corresponding level of testing is not run. 
+
+***
+### <a name="stochastic"></a> Stochastic inference
+
+The HMM variational inference iteratively estimates the state distributions and the state time courses from data. When the data set is very large, estimating the state time courses (which can be parallelizable across trials but requires sequential computations within each trial) can take a significant amount of time. Likewise, the estimation of the state distributions needs to have the entire data set in memory, which in turn can take a significant amount of space in memory and can potentially lead to time-consuming memory swapping. For this case, an alternative stochastic inference scheme is included in the toolbox. Details apart, this is based on taking subsets or batches of subjects at each iteration instead of the entire data set.  Stochastic inference will be run when the parameter _options.BIGNbatch_ is specified. This parameter indicates the amount of subject in each batch. A very small number (e.g. 1) will lead to very noise but quick estimations at each iteration. A higher number (approaching the total number of subjects) will resemble the non-stochastic inference. In practice, a small but not too small number will provide good solutions at a cheap cost. For example, for the HCP resting-state fMRI data set, which has up to 1000 subjects, we found 50 to be a good trade-off. For the MEG data set, with ~50 subjects, we used _options.BIGNbatch=5_. (More details about the algorithm and the experiments are provided in the NeuroImage paper). 
+
+Another relevant aspect is the initialisation. The initialisation for the stochastic inference method is implemented by running the standard inference on subsets of subjects, and combine all runs (see the paper for more details). Importantly, when stochastic inference is used, the parameters _cyc_, _tol_, _inittype_, _initrep_ and _initcyc_ refer only to this initialisation step. The size of these subsets of subjects on which we build the initial model is specified by the parameter _BIGNinitbatch_. 
+
+Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most relevant parameters, there are other parameters which have a modest impact in the inference. 
+
+* **_BIGcyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _BIGtol_ is reached. (Default to 1000).
+* **_BIGtol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for convergence to be considered (default to 1E-5). See also _BIGundertol_tostop_. 
+* **_BIGmincyc_**: minimum number of inference cycles to run, considering that the estimations in the first iterations can be quite noisy (default 10).  
+* **_BIGundertol_tostop_**:  number of inference steps with free energy decrements under _options.BIGtol_ for the algorithm to stop (default 5). 
+* **_BIGcycnobetter_tostop_**: number of iterations without improvement before stopping, given that stochastic inference can have occasional no improvements in the free energy (default 20).
+* **_BIGinitrep_**: number of stochastic initialisations, of which the best will be chosen (default 1). 
+* **_BIGforgetrate_** and **_BIGdelay_** define the learning rate function (see paper for details). Defaults are to 0.9 and 1.0. 
+* **_BIGbase_weights_**: The use of this parameter is designed to promote a democratic sampling of the subjects (see paper). The smaller, the more frequently-sampled subjects are discouraged to be sampled again; a value of 1 indicates standard (unbiased) sampling (default 0.9). 
+* **_BIGcomputeGamma_**: If 1, a non-stochastic estimation of _Gamma_ will be provided at the last iteration (default to 1).
+* **_BIGdecodeGamma_**: If 1, a non-stochastic estimation of the Viterbi path will be provided at the last iteration (default to 1).
+* **_BIGverbose_**: whether to show progress in the stochastic inference (default to 1). 
+
+Importantly, if stochastic inference is to be used, the inputs (both _data_ and _T_; see above) must be specified as a cell, with one element per subject. That is, data{1} will be a matrix with the data for subject 1, and T{1} will contain a vector with the trial lengths for subject 1 (or just _length(data{1})_ if this is continuous data with no breaks). 
+
+***
+### <a name="semi"></a> Semisupervised estimation
+
+Semisupervised prediction is also done using the _hmmmar()_ function, but the first argument _data_ is instead specified as a struct, with fields _X_ (time series; with dimension no. of time points X no. of channels) and _C_ (states, no. of time points X no. of states). Some rows of _C_ will be vectors with values between 0 and 1, and summing up to 1. These will be interpreted as fixed values of the state time courses and will remain unmodified. The rest of the elements of _C_ must be specified as NaN, indicating that the state time courses must be estimated at these time points. Note that if the MAR order is higher than 0, the first _order_ rows of each trial of _C_ will be ignored. 
+
+***
+### <a name="restrict"></a> Targeting specific connections
+
+This is implemented using the option _options.S_. If the position _(i,j)_ is -1 then the autoregression coefficients that predict channel _j_ from channel _i_ are not modelled (for example, if all off-diagonal elements of _S_ are -1, then the model would be an ensemble of unrelated AR models). If the position _(i,j)_ is 1, the corresponding coefficients are modelled normally, i.e. they participate in driving the state transitions. If the position _(i,j)_ is 0, the corresponding coefficients are modelled globally, i.e. they do not drive the state and have a stationary value all over the training (default, all values equal to 1). In the current version, this is implemented only for _diag_ or _uniquediag_ error covariance matrices (parameter _covtype_). 
+
+***
+### <a name="fe"></a> Computation of the free energy
+
+The main _hmmmar()_ function provides the history of the free energy throughout the variational inference process. We can recompute the free energy using _hmmfe()_. The value obtained may be slightly lower than the final free energy calculation during training. This is because (unless supplied) the state time courses are recomputed once more within _hmmfe()_, as they are necessary for the free energy calculation. Therefore, that could be considered as an additional iteration of the inference process, and, thus, will reduce the free energy a little extra amount.   
+
+    fe = hmmfe(data,T,hmm);
+    fe = hmmfe(data,T,hmm,Gamma,Xi);
+
+Input arguments
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of _T_ must be equal to the number of rows of _X_).
+* **_hmm_**: a structure with the estimated HMM-MAR model.
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses (optional).
+* **_Xi_**: a (no. of time points X no. of states X no. of states) matrix joint probability of past and future states conditioned on data (optional).
+
+Output arguments
+
+* **_fe_**: the variational free energy.
+
+***
+### <a name="cv"></a> Cross-validated log-likelihood 
+
+Cross-validation is an alternative to the free energy for model selection of the MAR parameters (yet not of _K_), more principled but computationally more demanding
+
+    [mcv,cv] = cvhmmmar (X,T,options) 
+
+Input arguments
+
+* **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
+* **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_.
+* **_options_**: a structure with the HMM-MAR training options, which are the same than for the HMM-MAR model plus the following options:
+* **_options.cvrep_**: the number of HMM-MAR per CV iteration, out of which the best according to the free energy will be selected (default to 1).
+* **_options.cvmode_**: the routine returns the log-likelihood if 1, the fractional error if 2, and both if 3 (default to 1). 
+* **_options.cvverbose_**: whether to show algorithm progress (default to 0). 
+
+Output arguments
+* **_mcv_**: the averaged cross-validated likelihood and/or fractional mean squared error (one column each if cvmode==3).
+* **_cv_**: the averaged cross-validated likelihood and/or fractional mean squared error per fold (one column each if cvmode==3).
+
+***
+### <a name="sim"></a> Simulating data from a HMM-MAR model 
+
+Simulating both the hidden state time courses and the data is possible with the function:
+ 
+    [X,T,Gamma,statepath] = simhmmmar(T,hmm,Gamma,nrep,sim_state_tcs_only)
+
+Input arguments
+
+* **_T_**: a vector containing the length of each trial/segment/subject.
+* **_hmm_**: an hmm structure, with options specified in hmm.train.
+* **_Gamma_**: the state courses (they will be simulated if empty).
+* **_nrep_**: if the state time courses are to be simulated, _nrep_ parametrises the multinomial sampling distribution. A value of 1 (by default) is recommended.
+* **_sim_state_tcs_only_**: when specified to 1, only the state time courses will be simulated (default to 0).
+
+Output arguments
+
+* **_X_**: simulated observations.
+* **_T_**: a vector containing the length of each generated trial/segment/subject.
+* **_Gamma_**: simulated state time courses. 
+
+***
+### <a name="lags"></a> Handling the lags
+
+In order to manipulate the configuration of the MAR lags, there are two functions that can be useful 
+
+    [orders,order] = formorders(order,orderoffset,timelag,exptimelag)
+    [order,exptimelag] = higherorder(minHz,Fs,L,orderoffset)
+
+The first provides the set of lags and the maximum lag for the configuration specified by the input parameters (see the _hmmmar()_ function for more information about those). 
+
+The second, provided with the slowest frequency we want to cover (_minHz_), the sampling rate of the data (_Fs_), the number of desired lags (_L_) and the offset (_orderoffset_, check the HMM-MAR parameters above for more details), returns the corresponding _order_ and _exptimelag_ parameters that we need to specify using an exponential lapse.
+
+In general, based on our latest experience it is preferable to work with a low order and avoid using exptimelag or orderoffset if possible. 
+
+
+
+***
+### <a name="sign"></a> Sign flipping to correct for dipole ambiguity
 
 The sign ambiguity issue (present when dealing with source-reconstructed M/EEG data) is taken care of by the following function, which is **not** called by the _hmmmar()_ function or any of the other functions, and, then, needs to be invoked explicitly. This step is however not necessary if working with the power time series (by setting _options.onpower=1_).
 
