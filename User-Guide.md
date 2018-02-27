@@ -4,47 +4,53 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Installation](#installation)
 
-- [HMM-MAR model estimation](#estimation)
+  - [HMM-MAR model estimation](#estimation)
 
-- [Format of the inputs](#inputs)
+  - [Format of the inputs](#inputs)
 
-- [Structure of the HMM-MAR object](#struct)
+  - [Structure of the HMM-MAR object](#struct)
 
-- [Time-delay embedded HMM](#embedded)
+  - [Preprocessing](#preproc)
 
-- [Leading Eigenvector Dynamics Analysis](#leida)
+  - [Analysis of the results](#analysis)
 
-- [Preprocessing](#preproc)
+  - [Estimation of the state time courses and Viterbi path](#stc)
 
-- [Analysis of the results](#analysis)
+  - [Evoked State Probabilities](#evoked)
 
-- [Statistical testing vs. different conditions](#testing)
+  - [Working in a (PCA) reduced space](#pca)
 
-- [Stochastic inference](#stochastic)
+  - [Computing the state spectra](#spectra)
 
-- [Semisupervised estimation](#semi)
+  - [Finding subject-specific states](#dual)
 
-- [Targeting specific connections](#restrict)
+- [Model varieties](#varieties)
 
-- [Estimation of the state time courses and Viterbi path](#stc)
+  - [Time-delay embedded HMM](#embedded)
 
-- [Evoked State Probabilities](#evoked)
+  - [Temporal unconstrained decoding analysis](#tuda)
 
-- [Computation of the free energy](#fe)
+  - [Leading Eigenvector Dynamics Analysis](#leida)
 
-- [Cross-validated log-likelihood](#cv)
+- [Advanced topics](#guide)
 
-- [Simulating data from a HMM-MAR model](#sim)
+   - [Statistical testing vs. different conditions](#testing)
 
-- [Handling the lags](#lags)
+   - [Stochastic inference](#stochastic)
 
-- [Working in a (PCA) reduced space](#pca)
+   - [Semisupervised estimation](#semi)
 
-- [Computing the state spectra](#spectra)
+   - [Targeting specific connections](#restrict)
 
-- [Finding subject-specific states](#dual)
+   - [Computation of the free energy](#fe)
 
-- [Sign flipping](#sign)
+   - [Cross-validated log-likelihood](#cv)
+
+   - [Simulating data from a HMM-MAR model](#sim)
+
+   - [Handling the lags](#lags)
+
+   - [Sign flipping](#sign)
 
 
 ***
