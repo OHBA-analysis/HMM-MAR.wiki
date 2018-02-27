@@ -414,7 +414,7 @@ Intuitively, using a larger window (_options.embeddedlags_) will make the model 
 ***
 ### <a name="tuda"> Temporal unconstrained decoding analysis </a>
 
-Temporal unconstrained decoding analysis, or TUDA, can be used to track trial-specific neural dynamics of stimulus processing and decision making with high temporal precision, addressing a major limitation of the traditional decoding approach: that it relies on consistent timing of these processes over trials. The main function to perform this analysis is invoked as 
+Temporal unconstrained decoding analysis, or TUDA, can be used to track trial-specific neural dynamics of stimulus processing and decision making with high temporal precision, addressing a major limitation of the traditional decoding approach: that it relies on consistent timing of these processes over trials. Here, unlike the standard HMM, each state is a decoding model, which predicts the stimulus as a function of brain activity. The main function to perform this analysis is invoked as 
 
     [tuda,Gamma] = tudatrain (X,Y,T,options)
 
@@ -430,10 +430,19 @@ The output arguments are:
 * **_tuda_**: The TUDA model, which fields are analogous to those of an HMM model (for details about how to extract the state decoding parameters see below). 
 * **_Gamma_**: A (no. of time points X no. of states) matrix containing the state time courses. 
 
-Many of the options that can be specified in the _options_ struct match those of the HMM explained above, although stochastic inference is not yet implemented for TUDA. Apart from the preprocessing options (go [here](#preproc) for details) 
+Many of the options that can be specified in the _options_ struct match those of the HMM explained above, although stochastic inference is not yet implemented for TUDA. Apart from the preprocessing options (go [here](#preproc) for details), the main options for TUDA (specified as fields in _options_) are: 
 
+* **_K_**: maximum number of TUDA states (mandatory, with no default).
+* **_parallel_trials_**: set to _true_ if the data is a collection of stimulus repetitions or trials; and _false_ for continuous data, or data where the trials are not consistent in terms of stimulus presentation of behavioural action. 
+* **_Nfeatures_**: it is possible to perform some preselection of the channels that will be fed into TUDA, based on their predictive power. This is useful when the number of channels is too large. This option indicates how many channels are going to be preselected (not to confuse with the features to be predicted). The default is not to do channel screening and include all in the model. 
 
+Once the TUDA model is trained, we can extract the decoding coefficients for each state using
 
+    beta = tudabeta(tuda)
+
+Here, _beta_ is a (no. states by no. channels by no. predicted features) array of decoding coefficients.
+
+Also, it is possible to recompute the state time courses (or apply the TUDA decoding models to different data set)
 
 
 ***
