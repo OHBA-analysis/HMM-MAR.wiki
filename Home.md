@@ -53,3 +53,7 @@ A version adequate for modelling whole-brain M/EEG data (not MAR-based, but usin
 A version designed to model coherence in fMRI is presented in 
 
 > _Joana Cabral, Diego Vidaurre, Paulo Marques, Ricardo Magalhaes, Pedro Silva Moreira, Jose Miguel Soares, Gustavo Deco, Nino Sousa and Morten L. Kringelbach (2017). [Cognitive performance in healthy older adults relates to spontaneous switching between states of functional connectivity during rest](https://www.nature.com/articles/s41598-017-05425-7). **Scientific Reports**._
+
+An HMM-based model to find dynamic decoding models, where the states define how, when and where the stimulus is encoded in the brain
+
+> Diego Vidaurre, Nicholas Myers, Mark Stokes, Anna C Nobre and Mark W. Woolrich (2018). [Temporally unconstrained decoding reveals consistent but time-varying stages of stimulus processing](https://www.biorxiv.org/content/early/2018/02/06/260943). **BiorXiv**._
