@@ -396,10 +396,10 @@ The basic state distribution is the Gaussian model, of which the MAR model can b
 ***
 ### <a name="embedded"> Time-delay embedded HMM </a>
 
-When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM, as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
+When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM (TDE-HMM), as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
 
 * **_options.embeddedlags_**, defining the lags that form the time window. For example, if we set **_options.embeddedlags_=-7:7** we would be covering a window of 15 time points around the time point of interest. This is the configuration that we used in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) to model MEG data source reconstructed to 42 regions, at a sampling frequency of 250Hz; that is, the window contains 15/250=60ms in this case. Making this window shorter will allow the model to pay attention to higher frequencies. Alternatively, we could also model interspersed lags, e.g. **_options.embeddedlags_=-15:2:15**, although this possibility has not yet been explored.
-* **_options.pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details); in the example, that would correspond to **_options.pca=84_**. 
+* **_options.pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, when working with source-reconstructed M/EEG data with correction for volume conduction (aka leakage correction), it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details); in the example, that would correspond to **_options.pca=84_**. 
 
 Also, we need to specify
 * **_options.order=0_**
@@ -407,6 +407,15 @@ Also, we need to specify
 * **_options.zeromean=1_**
 
 The states are thus defined in time and space and contain spectral information. To retrieve this spectral information, we can use _hmmspectramt()_, described in section [Computing the state spectra](#spectra).
+
+Intuitively, using a larger window (_options.embeddedlags_) will make the model focus more in slower frequencies and neglect high frequencies more. On the contrary, reducing this window will help to identify high frequencies. Likewise, having mode PCA components will include more information about the high frequencies. 
+
+
+***
+### <a name="tuda"> Temporal unconstrained decoding analysis </a>
+
+
+
 
 ***
 ### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
