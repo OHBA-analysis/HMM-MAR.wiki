@@ -453,7 +453,7 @@ The output arguments are:
 
 Importantly, each state corresponds to a standard Bayesian regression model. That is, the response is treated as a continuous variable (i.e. the noise is assumed to be Gaussian-distributed). In practice, this means that the model is not optimally suited to decode a categorical variable. Exceptionally, given the correspondence between linear regression and linear discriminant analyses, a binary variable (e.g. a stimulus with two possible values) can be codified using -1 and +1 and used normally. If the stimulus is categorical and has more than two values, then the best option (currently) is to codify it using dummy variables; that is, using a (time by no. of categories) or (no. of trials by categories) matrix where we set to 1 to indicate if a time point or trial belongs to a category and 0 otherwise. The implementation of a logistic regression observational model in order to deal more naturally with categorical data is work in progress at the moment. 
 
-Another question is what to fed to the model as data. The most straightforward approach is to use the plain data, but we can also provide more elaborated features, in which case the decoding models will be a linear function of such features. Examples include Gabor filters, network activations or nonlinear transformations of the data. 
+Another question is what to fed to the model as data. The most straightforward approach is to use the plain data, but we can also provide more elaborated features, in which case the decoding models will be a linear function of such features. Examples include Gabor filters or some nonlinear transformation of the data. 
 
 ***
 ### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
