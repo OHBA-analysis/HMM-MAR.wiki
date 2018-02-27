@@ -183,41 +183,7 @@ Each element of the _state_ field contains the information of one state in a str
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
-
-
 ***
-***
-
-## <a name="varieties"></a> Other model varieties
-
-The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Leading Eigenvector Analysis (LEidA), and Temporally Unconstrained Decoding Analysis (TUDA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
-
-***
-### <a name="embedded"> Time-delay embedded HMM </a>
-
-When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM, as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
-
-* **_options.embeddedlags_**, defining the lags that form the time window. For example, if we set **_options.embeddedlags_=-7:7** we would be covering a window of 15 time points around the time point of interest. This is the configuration that we used in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) to model MEG data source reconstructed to 42 regions, at a sampling frequency of 250Hz; that is, the window contains 15/250=60ms in this case. Making this window shorter will allow the model to pay attention to higher frequencies. Alternatively, we could also model interspersed lags, e.g. **_options.embeddedlags_=-15:2:15**, although this possibility has not yet been explored.
-* **_options.pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details); in the example, that would correspond to **_options.pca=84_**. 
-
-Also, we need to specify
-* **_options.order=0_**
-* **_options.covtype='full'_**
-* **_options.zeromean=1_**
-
-The states are thus defined in time and space and contain spectral information. To retrieve this spectral information, we can use _hmmspectramt()_, described in section [Computing the state spectra](#spectra).
-
-***
-### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
-
-In modelling fMRI, we might be mainly interested in functional connectivity. Although the assessment of functional connectivity is never free from amplitude modulations, we can place more emphasis on the former by using an appropriate observation model. In particular, the Leading Eigenvector Dynamics Analysis (LEiDa) approach, proposed by [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), is based on computing the phasic relations between the signals at each time point (measured in terms of coherence), and estimate the segmentation on those. More specifically, the time series to be HMM-segmented correspond to the first eigenvector (main trend) of these functional connectivity matrices, which are estimated using the Hilbert transformation time point by time point. In order to use LEiDA, we need to specify:
-
-* **_options.leida=1_**
-
-In [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), the k-means algorithm was used instead of the HMM. Here, we can use LEiDA in a full probabilistic setting based on the HMM. That opens the possibility of using either _options.covtype='uniquediag'_ or _options.covtype='uniquefull'_; the second can leverage the geometric properties of the Leading Eigenvector space and is thus recommended. The use of LEiDA is not compatible with _options.order>0_, _options.pca_ and _options.S_, and state-specific covariance matrices are not recommended. 
-
-***
-
 ### <a name="preproc"></a> Preprocessing 
 
 The toolbox offers a few basic preprocessing options:
@@ -245,7 +211,6 @@ Sometimes we might want to estimate the HMM states on some portion of the data, 
 Which applies all the preprocessing steps to the data, returning also the struct _options_ with the corresponding preprocessing options being removed so that this is not done again. Here, _data_ and _T_ will correspond to all data concatenated. Therefore, when calling _hmmmar_ later on, it is important to use _options_ as returned from this function specially if PCA is being carried out. 
 
 *** 
-
 ### <a name="analysis"></a> Analysis of the results
 
 The HMM inference provides the state time courses (_Gamma_) indicating the probability of each state to be active at each time point, and the description of the probability distribution of each state. Both things are described elsewhere in this Wiki; here we introduce a few functions that are useful to interrogate the results. More details about arguments are contained in the headers of the corresponding .m files, under the path _utils/analysis_. 
@@ -283,6 +248,50 @@ Apart from inspecting the HMM results, the toolbox provides a few other function
 - A problem that can occur when using the MAR model on M/EEG data (specially for a large number or regions) is that the MAR model, when parametrised with a high order, can overfit the data with the result that one state ends up explaining the entire data set (i.e. the other states are dropped from the model). In order to assess this possibility, the function _explainedvar_singleMAR.m_ computes the explained variance for one single MAR model on the data. If this value is too high (too close to 1.0), then the HMM segmentation will probably fail. 
 
 - An important option when dealing with large data sets is _pca_, which can be used to reduce dimensionality. In order to assist in the choice of how many PCA components or how much variance we would like to explain by the PCA decomposition, the function _explainedvar_PCA_ performs preprocessing on the data, performs PCA, and returns the explained variance for each PCA component, which we can then use to inspect the rank of the data and decide the number of PC components to use in an informed way.
+
+
+
+
+***
+***
+
+## <a name="varieties"></a> Other model varieties
+
+The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Leading Eigenvector Analysis (LEidA), and Temporally Unconstrained Decoding Analysis (TUDA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
+
+***
+### <a name="embedded"> Time-delay embedded HMM </a>
+
+When modelling M/EEG data over a sufficient number of regions (e.g. whole brain), using the MAR is not only computationally costly but also has problems of overfitting. One possibility to alleviate these issues is to model only the within-channel AR coefficients, such that we do not model the cross-channel interactions and focus on the spectral properties of the individual channels (see section [Targeting specific connections](#restrict)). A whole new possibility is to use the Time-delay embedded HMM, as described in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607). The idea is that we model the main principal components (eigenvectors) of a Gaussian distribution defined not only over space but also over a window of time around the point of interest. This approach, inspired by and related to the theory of Gaussian processes, can capture both spatial and spectral properties without overfitting. The limitation is that the use of dimensionality reduction over this (space x time) by (space x time) matrices that represent the states makes the approach to be relatively blind to the high frequencies. In order to use this approach, we would need to specify:
+
+* **_options.embeddedlags_**, defining the lags that form the time window. For example, if we set **_options.embeddedlags_=-7:7** we would be covering a window of 15 time points around the time point of interest. This is the configuration that we used in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) to model MEG data source reconstructed to 42 regions, at a sampling frequency of 250Hz; that is, the window contains 15/250=60ms in this case. Making this window shorter will allow the model to pay attention to higher frequencies. Alternatively, we could also model interspersed lags, e.g. **_options.embeddedlags_=-15:2:15**, although this possibility has not yet been explored.
+* **_options.pca_**, defining the number of eigenvectors to model. For theoretical and practical reasons, it is recommended to use double the number of regions (see [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607) for details); in the example, that would correspond to **_options.pca=84_**. 
+
+Also, we need to specify
+* **_options.order=0_**
+* **_options.covtype='full'_**
+* **_options.zeromean=1_**
+
+The states are thus defined in time and space and contain spectral information. To retrieve this spectral information, we can use _hmmspectramt()_, described in section [Computing the state spectra](#spectra).
+
+***
+### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
+
+In modelling fMRI, we might be mainly interested in functional connectivity. Although the assessment of functional connectivity is never free from amplitude modulations, we can place more emphasis on the former by using an appropriate observation model. In particular, the Leading Eigenvector Dynamics Analysis (LEiDa) approach, proposed by [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), is based on computing the phasic relations between the signals at each time point (measured in terms of coherence), and estimate the segmentation on those. More specifically, the time series to be HMM-segmented correspond to the first eigenvector (main trend) of these functional connectivity matrices, which are estimated using the Hilbert transformation time point by time point. In order to use LEiDA, we need to specify:
+
+* **_options.leida=1_**
+
+In [Cabral et al. (2017)](https://www.nature.com/articles/s41598-017-05425-7), the k-means algorithm was used instead of the HMM. Here, we can use LEiDA in a full probabilistic setting based on the HMM. That opens the possibility of using either _options.covtype='uniquediag'_ or _options.covtype='uniquefull'_; the second can leverage the geometric properties of the Leading Eigenvector space and is thus recommended. The use of LEiDA is not compatible with _options.order>0_, _options.pca_ and _options.S_, and state-specific covariance matrices are not recommended. 
+
+
+
+
+***
+***
+
+## <a name="advanced"></a> Advanced topics
+
+We next introduce some advanced topics. These basically are some specific options and features that you might not need in all cases. Most importantly, the options to use stochastic inference are described for those cases when training the HMM is too computationally costly (either memory or computation time). Also, the sign flipping correction is important when working on source-reconstructed M/EEG data. 
 
 ***
 
