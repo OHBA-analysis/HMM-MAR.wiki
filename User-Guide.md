@@ -414,6 +414,25 @@ Intuitively, using a larger window (_options.embeddedlags_) will make the model 
 ***
 ### <a name="tuda"> Temporal unconstrained decoding analysis </a>
 
+Temporal unconstrained decoding analysis, or TUDA, can be used to track trial-specific neural dynamics of stimulus processing and decision making with high temporal precision, addressing a major limitation of the traditional decoding approach: that it relies on consistent timing of these processes over trials. The main function to perform this analysis is invoked as 
+
+    [tuda,Gamma] = tudatrain (X,Y,T,options)
+
+The input arguments are:
+
+* **_X_**: The neural data, specified as a (time by regions) matrix. The other input formats are not yet implemented for TUDA. 
+* **_Y_**: The value of the stimulus or behavioural action to relate the brain activity to. It can either be a (time by features) matrix with the same number of time points as _X_, or a (trials by features) matrix with the same number of rows as trials are specified in _T_. 
+* **_T_**: The length of each trial or segment.
+* **_options_**: a structure with the TUDA training options (see below for further specification).
+
+The output arguments are:
+
+* **_tuda_**: The TUDA model, which fields are analogous to those of an HMM model (for details about how to extract the state decoding parameters see below). 
+* **_Gamma_**: A (no. of time points X no. of states) matrix containing the state time courses. 
+
+Many of the options that can be specified in the _options_ struct match those of the HMM explained above, although stochastic inference is not yet implemented for TUDA. Apart from the preprocessing options (go [here](#preproc) for details) 
+
+
 
 
 
