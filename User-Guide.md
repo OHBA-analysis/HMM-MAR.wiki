@@ -32,7 +32,7 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Leading Eigenvector Dynamics Analysis](#leida)
 
-- [Advanced topics](#guide)
+- [Advanced topics](#advanced)
 
    - [Statistical testing vs. different conditions](#testing)
 
@@ -56,7 +56,6 @@ This page contains the manual of how to use the toolbox, divided in sections:
 ***
 ***
 
-
 ## <a name="guide"></a> General guidelines
 
 The toolbox can be applied to any data modality (EEG,MEG,fMRI,ECoG,etc). However, although the HMM is a general framework, different configurations can adapt better to the different modalities. 
@@ -72,7 +71,6 @@ Another consideration somewhat related to the choice of model and the data modal
 Please note that this is not intended to be a rigorous prescription. These guidelines are empirical, are based on our own research experience, and, in any case, are aimed to get you started rather than to provide optimal results. Whether certain configurations work better than others will also depend on the specifics of the data (amount of data, signal to noise ratio, number of channels, etc), and, crucially, on the question being addressed. 
 
 ***
-
 
 ### <a name="installation"></a> Installation
 
@@ -184,6 +182,15 @@ Each element of the _state_ field contains the information of one state in a str
 * **_sigma_**: the parameters of the Gamma prior distribution on the channels (space domain), with fields _Gam\_rate_, which is a (no. of channels by no. of channels) vector, and _Gam\_shape_, which is a scalar.
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
+
+
+
+***
+***
+
+## <a name="varieties"></a> Other model varieties
+
+The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Leading Eigenvector Analysis (LEidA), and Temporally Unconstrained Decoding Analysis (TUDA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
 
 ***
 ### <a name="embedded"> Time-delay embedded HMM </a>
