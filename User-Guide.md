@@ -442,7 +442,14 @@ Once the TUDA model is trained, we can extract the decoding coefficients for eac
 
 Here, _beta_ is a (no. states by no. channels by no. predicted features) array of decoding coefficients.
 
-Also, it is possible to recompute the state time courses (or apply the TUDA decoding models to different data set)
+Also, it is possible to recompute the state time courses (or apply the TUDA decoding models to a different data set), using a precomputed tuda model (obtained with _tudatrain_):
+
+    [Gamma,vpath] = tudadecode(X,Y,T,tuda,options)   
+
+The output arguments are: 
+
+* **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, _Gamma_ has less rows than _data_ because the first _order_ time points of each trial do not have an associated state time course estimation. 
+* **_vpath_**: a (no. of time points X 1) vector with the most likely sequence of states (referred to as Viterbi path). 
 
 
 ***
