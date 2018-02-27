@@ -50,7 +50,7 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
    - [Handling the lags](#lags)
 
-   - [Sign flipping](#sign)
+   - [Sign flipping to correct for dipole ambiguity](#sign)
 
 
 ***
