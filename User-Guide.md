@@ -56,7 +56,7 @@ This page contains the manual of how to use the toolbox, divided in sections:
 ***
 
 
-### <a name="guide"></a> General guidelines
+## <a name="guide"></a> General guidelines
 
 The toolbox can be applied to any data modality (EEG,MEG,fMRI,ECoG,etc). However, although the HMM is a general framework, different configurations can adapt better to the different modalities. 
 
