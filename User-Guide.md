@@ -421,7 +421,7 @@ Temporal unconstrained decoding analysis, or TUDA, can be used to track trial-sp
 The input arguments are:
 
 * **_X_**: The neural data, specified as a (time by regions) matrix. The other input formats are not yet implemented for TUDA. 
-* **_Y_**: The value of the stimulus or behavioural action to relate the brain activity to. It can either be a (time by features) matrix with the same number of time points as _X_, or a (trials by features) matrix with the same number of rows as trials are specified in _T_. 
+* **_Y_**: The value of the stimulus or behavioural action to relate the brain activity to. It can either be a (time by features) matrix with the same number of time points as _X_, or a (trials by features) matrix with the same number of rows as trials are specified in _T_. See below about important considerations about the nature and format of the stimulus.
 * **_T_**: The length of each trial or segment.
 * **_options_**: a structure with the TUDA training options (see below for further specification).
 
@@ -451,6 +451,7 @@ The output arguments are:
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, _Gamma_ has less rows than _data_ because the first _order_ time points of each trial do not have an associated state time course estimation. 
 * **_vpath_**: a (no. of time points X 1) vector with the most likely sequence of states (referred to as Viterbi path). 
 
+Importantly, each state corresponds to a standard Bayesian regression model. That is, the response is treated as a continuous variable (i.e. the noise is Gaussian-distributed). In practice, this means that the model is not optimally suited to decode a categorical variable. Exceptionally, given the correspondence between linear regression and linear discriminant analyses, a binary variable (e.g. a stimulus with two possible values) can be codified using -1 and +1 and used normally. If the stimulus is categorical and has more than two values, then the best option (currently) is to codify it using dummy variables; that is, using a (time by no. of categories) or (no. of trials by categories) matrix where we set to 1 to indicate if a time point or trial belongs to a category and 0 otherwise. The implementation of a logistic regression observational model in order to deal more naturally with categorical data is work in progress at the moment. 
 
 ***
 ### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
