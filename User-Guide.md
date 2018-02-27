@@ -20,11 +20,11 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Working in a (PCA) reduced space](#pca)
 
-  - [Computing the state spectra](#spectra)
+  - [Computing the states spectra](#spectra)
 
   - [Finding subject-specific states](#dual)
 
-- [Model varieties](#varieties)
+- [Other model varieties](#varieties)
 
   - [Time-delay embedded HMM](#embedded)
 
