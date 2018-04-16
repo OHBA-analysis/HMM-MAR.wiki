@@ -152,7 +152,7 @@ SPM is necessary only if the data is specified as a SPM file, and will only be u
 
 Regarding _T_, it can be either a (N X 1) vector (where N is the total number of trials or segments for all subjects) containing the length of each trial/segment/subject, or a (no. of subjects X 1) cell with each element containing a vector (no. of trials X 1) reflecting the length of the trials for that particular subject. 
 
-For example, if there are 2 subjects, the first having 3 trials and the second having 4 trials, and all trials are 20000 time points, then T should be either _T={[20000 20000], [20000 20000 20000]}_ or _T=[20000 20000,20000 20000 20000]_.
+For example, if there are 2 subjects, the first having 3 trials and the second having 4 trials, and all trials are 20000 time points, then T should be either _T={[20000 20000 20000], [20000 20000 20000 20000]}_ or _T=[20000 20000,20000 20000 20000 20000 20000]_. This two formats are equivalent when using standard inference (the option by default), and only becomes relevant when performing stochastic inference (see below). 
 
 Note that _data_ and _T_ must be either both on cell format or both in matrix/vector format. 
 
