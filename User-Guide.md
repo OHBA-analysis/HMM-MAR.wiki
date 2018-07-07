@@ -375,13 +375,17 @@ where the frequency information will be centered for each frequency bin if _cent
 ***
 ### <a name="dual"></a> Finding subject-specific states
 
-Once we have run the inference process on the entire data, we have state time courses for each subject and group-level states (i.e. the same states for all subjects). In some cases, we may be also interested on the specific manifestation of the states for each subject, in terms of their MAR representation or in terms of their spectral properties. To obtain subject-specific states we just need to use the state time courses for a particular subject and re-infer the states given such state time courses. From there we can estimate subject-specific spectral information.
+Once we have run the inference process on the entire data, we have state time courses for each subject and group-level states (i.e. the same states for all subjects). In some cases, we may be also interested on the specific manifestation of the states for each subject, in terms of their state distribution representation (e.g. MAR) or in terms of their spectral properties. To obtain subject-specific states we just need to use the state time courses for a particular subject and re-infer the states given such state time courses. From there we can estimate subject-specific spectral information.
 
 Assuming that the data for a given subject is stored in _{X_subj,T_subj}_ and that we have the state time courses for this subject in Gamma_subj, we would do
 
     hmm_subj = subject_hmm(data_subj,T_subj,hmm,Gamma_subj,Xi_subj);
 
-The argument _Xi_subj_ is optional; if provided, the transition probability matrix will also be updated (_hmm_subj.P_ and _hmm_subj.Pi_). Note that, if the order is higher than 0 (i.e. if the states are MAR models) then the number of time points in _Gamma_subj_ should be _length(T_subj)*order_ shorter than the number of time points in _hmm_subj_. That's because, per segment, the state time courses have _order_ less time points than the data, considering that the first _order_ time points of the segment are not assigned a state. 
+The argument _Xi_subj_ is optional; if provided, the transition probability matrix will also be updated (_hmm_subj.P_ and _hmm_subj.Pi_). 
+
+IMPORTANT: if the order is higher than 0 (i.e. if the states are MAR models) then the number of time points in _Gamma_subj_ should be _length(T_subj)*order_ shorter than the number of time points in _hmm_subj_. That's because, per segment, the state time courses have _order_ less time points than the data, considering that the first _order_ time points of the segment are not assigned a state. Likewise, if _embeddedlags_ was used (for example, _options.embeddedlags = -p:p_; see above), then we should take into account that Gamma has _p_ fewer time points at the beginning of each data segment (e.g. subject), and _p_ fewer time points at the end of each data segment.
+
+For example, if _options.order_ = 10, then the state time courses for the first subject (assuming that subject has continuous data) are _Gamma(11:T(1),:)_; if _options.embeddedlags_ = -10:10, then, the  state time courses for the first subject are _Gamma(11:T(1)-10,:)_.
 
 With this structure, we can estimate subject-specific spectral information exactly as detailed above.
 
