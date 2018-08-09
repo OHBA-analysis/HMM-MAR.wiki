@@ -48,7 +48,7 @@ An example of application on fMRI is shown in
 
 A version adequate for modelling whole-brain M/EEG data (not MAR-based, but using lagged cross-correlations) is proposed in 
 
-> _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.biorxiv.org/content/early/2017/10/20/150607). **BiorXiv**._
+> _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.biorxiv.org/content/early/2017/10/20/150607). **Nature Communications**._
 
 A version designed to model coherence in fMRI is presented in 
 
