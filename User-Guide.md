@@ -482,7 +482,7 @@ We next introduce some advanced topics. These basically are some specific option
 
 Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
 
-    tests = hmmtest (Gamma,T,Tsubject,Y,options)
+    tests = hmmtest (Gamma,T,Tsubject,Y,options,hmm)
 
 Input arguments
 
@@ -491,6 +491,7 @@ Input arguments
 * **_Tsubject_**: Length of time series per subject (no. subjects by 1); if empty it will be interpreted that there is only one subject.
 * **_Y_**: Design matrix.
 * **_options_**: Permutation testing options.
+* **_hmm_**: the HMM structure obtained from _hmmmar()_.
 
 The structure options has, or can have, the following fields:
 
