@@ -50,6 +50,10 @@ A version adequate for modelling whole-brain M/EEG data (not MAR-based, but usin
 
 > _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.biorxiv.org/content/early/2017/10/20/150607). **Nature Communications**._
 
+A step-by-step paper detailing the use of the HMM for MEG alongside comprehensive details of MEG preprocessing in 
+
+> _Andrew J. Quinn, Diego Vidaurre, Romesh Abeysuriya, Robert Becker, Anna C Nobre, Mark W Woolrich (2018). [Task-Evoked Dynamic Network Analysis Through Hidden Markov Modeling](https://www.frontiersin.org/articles/10.3389/fnins.2018.00603/full). **Frontiers in Neuroscience**._
+
 A version designed to model coherence in fMRI is presented in 
 
 > _Joana Cabral, Diego Vidaurre, Paulo Marques, Ricardo Magalhaes, Pedro Silva Moreira, Jose Miguel Soares, Gustavo Deco, Nino Sousa and Morten L. Kringelbach (2017). [Cognitive performance in healthy older adults relates to spontaneous switching between states of functional connectivity during rest](https://www.nature.com/articles/s41598-017-05425-7). **Scientific Reports**._
