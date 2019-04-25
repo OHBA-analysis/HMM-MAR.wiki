@@ -48,7 +48,7 @@ An example of application on fMRI is shown in
 
 A version adequate for modelling whole-brain M/EEG data (not MAR-based, but using lagged cross-correlations) is proposed in 
 
-> _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.biorxiv.org/content/early/2017/10/20/150607). **Nature Communications**._
+> _Diego Vidaurre, Lawrence T. Hunt, Andrew J. Quinn, Benjamin A.E. Hunt, Matthew J. Brookes, Anna C. Nobre and Mark W. Woolrich (2017). [Spontaneous cortical activity transiently organises into frequency specific phase-coupling networks](https://www.nature.com/articles/s41467-018-05316-z). **Nature Communications**._
 
 A step-by-step paper detailing the use of the HMM for MEG alongside comprehensive details of MEG preprocessing in 
 
@@ -60,4 +60,4 @@ A version designed to model coherence in fMRI is presented in
 
 An HMM-based model to find dynamic decoding models, where the states define how, when and where the stimulus is encoded in the brain
 
-> Diego Vidaurre, Nicholas Myers, Mark Stokes, Anna C Nobre and Mark W. Woolrich (2018). [Temporally unconstrained decoding reveals consistent but time-varying stages of stimulus processing](https://www.biorxiv.org/content/early/2018/02/06/260943). **BiorXiv**.
+> Diego Vidaurre, Nicholas Myers, Mark Stokes, Anna C Nobre and Mark W. Woolrich (2018). [Temporally unconstrained decoding reveals consistent but time-varying stages of stimulus processing](https://academic.oup.com/cercor/article/29/2/863/5232535). **Cerebral Cortex**.
