@@ -1,4 +1,4 @@
-The next shows some basic examples of the basic HMM-MAR toolbox functionality. Other more up-to-date examples can be found under the directory 'examples/'. These examples are not intended to be particularly interesting, but rather to provide a basic illustration of the toolbox's functionality, and a starting point to analyse real data. 
+The next shows some basic examples of the basic HMM-MAR toolbox functionality. Other more up-to-date examples can be found within the [code repository](https://github.com/OHBA-analysis/HMM-MAR/tree/master/examples). These examples are not intended to be particularly interesting, but rather to provide a basic illustration of the toolbox's functionality, and a starting point to analyse real data. 
 
 ***
 
