@@ -29,7 +29,9 @@ Please cite the references below if this toolbox turns out to be useful. If ther
 1. [Introduction](https://github.com/OHBA-analysis/HMM-MAR/wiki/Home)
 2. [Theory](https://github.com/OHBA-analysis/HMM-MAR/wiki/Theory)
 3. [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide)
-4. [Examples](https://github.com/OHBA-analysis/HMM-MAR/wiki/Examples)
+4. [FAQ](https://github.com/OHBA-analysis/HMM-MAR/wiki/FAQ)
+5. [Examples](https://github.com/OHBA-analysis/HMM-MAR/wiki/Examples)
+
 
 ***
 ### References
