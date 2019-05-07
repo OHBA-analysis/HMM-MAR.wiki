@@ -48,7 +48,7 @@ Using stochastic inference will make things much faster; see [Vidaurre et al. 20
 
 ## <a name="Q7"></a> And if it uses too much memory?
 
-Same answer than Q6. 
+Same answer. 
 
 ## <a name="Q8"></a> How many states should I choose?
 
@@ -56,7 +56,7 @@ There is not really an exact answer to this one. More states will give a more fi
 
 ## <a name="Q9"></a> Do you really think the brain has a discrete number of states? 
 
-I don’t know. This is just an analysis technique, giving you a certain perspective of the data. Whether the HMM is useful or not, depends on the aspect in the data that is being interrogated. 
+I don’t know. This is just an analysis technique, giving you a certain perspective of the data. Whether the HMM is useful or not, depends on the aspect in the data that we aim to interrogate. 
 
 ## <a name="Q10"></a> I am getting precision problems, what can I do? 
 
@@ -72,15 +72,18 @@ The chosen model is too complex, and one single state explain a very large amoun
 
 ## <a name="Q12"></a> Single states explain entire subjects or sessions, so that there is little or none state switching.
 
-This typically happens because the registration of the subjects is not very good. Specially, when using full covariance matrices (_covtype=’full’_), it might be that the (regions by regions) average functional connectivity matrices are so dissimilar between subjects that the best solution the HMM can come up with is to assign one state to each subject; that is, between-subject differences massively dominate within-subject changes. The best solution is to improve the registration, or, if not possible, to use _covtype=’uniquediag’_; see [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#estimation). When using models that contain spectral information (MAR or Time-delay embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
+This typically happens because the registration of the subjects is not very good. Specially, when using full covariance matrices (_covtype=’full’_), it might be that the (regions by regions) average functional connectivity matrices are so dissimilar between subjects that the best solution the HMM can come up with is to assign one state to each subject; that is, between-subject differences massively dominate within-subject changes. The best solution is to improve the registration, or, if not possible, to use _covtype=’uniquediag’_; see [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#estimation). When using models that contain spectral information (MAR or Time-Delay Embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
 
 ## <a name="Q13"></a> In fMRI, how can I focus my decomposition on functional connectivity?
 
 Changes in the variance of the signal are always going to affect the estimation, but the best we can do (for now) is to use _options.zeromean=1_ and _options.covtype=’full’_.
 
+## <a name="Q14"></a> Can I control the switching rate of the states?
 
+Yes, with _options.DirichletDiag_, which tweaks the prior probability of remaining on the same state. Unfortunately, this depends on how much data we have (how many time points), so it is difficult to provide a solid recipe. You might want to increase one order of magnitude at a time, starting from _options.DirichletDiag=10_.
 
-
+## <a name="Q15"></a> The length of the state time courses does not coincide with the data, what can I do?
+This happens when using the MAR model or the Time-Delay Embedded HMM. The function [padGamma](https://github.com/OHBA-analysis/HMM-MAR/blob/master/utils/general/padGamma.m) can fill the state time courses to have the same length of the data, for convenience. 
 
 
 
