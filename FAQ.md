@@ -30,13 +30,13 @@ Yes, please. But maybe after having a look to this FAQ and the rest of the Wiki.
 
 ## <a name="Q3"></a> How do I choose the type of model?
 
-That depends on the type of data and what aspects of the data one wants to focus on. If analysing MEG or EEG data with many sensors or sources, then the [TDE-HMM](https://www.nature.com/articles/s41467-018-05316-z) is a sensible choice. If using intracranial data or just a few sensors or channels, and especially if you care about directionality, then the [HMM-MAR](https://www.sciencedirect.com/science/article/pii/S1053811915010691) is adequate; note that this is a more complex model, so, if that causes problems, the TDE-HMM is a safe bet. When analysing fMRI data, we have always used an [HMM with Gaussian-distributed states](https://www.pnas.org/content/114/48/12827.short). If one just cares about connectivity, then the mean of the Gaussian distribution can be fixed to zero (**_options.zeromean=1_**); if the registration is not very good, then maybe the covariance matrix can be set to be equal for all states (**_options.covtype=’uniquefull’_**).
+That depends on the type of data and what aspects of the data one wants to focus on. If analysing MEG or EEG data with many sensors or sources, then the [Time-Delay Embedded HMM](https://www.nature.com/articles/s41467-018-05316-z) is a sensible choice (_options.embeddedlags_) If using intracranial data or just a few sensors or channels, and especially if you care about directionality, then the [HMM-MAR](https://www.sciencedirect.com/science/article/pii/S1053811915010691) is adequate; note that this is a more complex model, so, if that causes problems, the Time-Delay Embedded HMM is a safe bet. When analysing fMRI data, we have always used an [HMM with Gaussian-distributed states](https://www.pnas.org/content/114/48/12827.short). If one just cares about connectivity, then the mean of the Gaussian distribution can be fixed to zero (_options.zeromean=1_). If the registration is not very good, then maybe the covariance matrix can be set to be equal for all states (_options.covtype=’uniquefull’_); see also [QX](#QX).  
 
 ## <a name="Q4"></a> If the code is able to use different state distributions, then why is it called HMM-MAR? 
 
 The MAR (Multivariate AutoRegressive model) was the model used in our first publication with this toolbox, so in part this is for historic reasons. Also, the rest of the distributions can be considered a generalisation of the MAR. 
 
-## <a name="Q5"></a> Why every time I run it I don’t get exactly the same solution? 
+## <a name="Q5"></a> Why, every time I run it, I don’t get exactly the same solution? 
 
 Same than with ICA and many other computational methods, the inference process that is used to estimate the parameters of the model can be a bit complex. The optimisation problem that this process is trying to solve often has different local minima, and, since there is some randomness in the initial conditions of the inference, this can converge differently in each run. This depends on the data and the specification of the model, but, in our experience, the optimisation problem often has one single solution, sometimes two, and only occasionally more than that. In any case, these solutions are always valid, the information is there, but is represented slightly differently. 
 
@@ -44,7 +44,44 @@ For this reason, we would recommend run the model various times and inspect ever
 
 ## <a name="Q6"></a> It takes too long to run, what can I do? 
 
-Using stochastic inference will make things much faster; see [Vidaurre et al. 2018] (https://www.sciencedirect.com/science/article/pii/S1053811917305487) and check the corresponding [section of the User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#stochastic)
+Using stochastic inference will make things much faster; see [Vidaurre et al. 2018] (https://www.sciencedirect.com/science/article/pii/S1053811917305487) and check the corresponding [section of the User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#stochastic).
+
+## <a name="Q7"></a> And if it uses too much memory?
+
+Same answer than Q6. 
+
+## <a name="Q8"></a> How many states should I choose?
+
+There is not really an exact answer to this one. More states will give a more fine-grained solution; fewer states will be coarser. It depends on the question and data, but, in general, running the model in half-splits of the data and comparing the robustness of the estimations is a good way to decide an upper bound in the number of states. 
+
+## <a name="Q9"></a> Do you really think the brain has a discrete number of states? 
+
+I don’t know. This is just an analysis technique, giving you a certain perspective of the data. Whether the HMM is useful or not, depends on the aspect in the data that is being interrogated. 
+
+## <a name="Q10"></a> I am getting precision problems, what can I do? 
+
+Sometimes warnings saying things like “Matrix is close to singular or badly scaled”, or an error informing of “Issues of precision”, can occur. There are two reasons because this might happen. 
+
+First, it is possible that your data has some huge artefact, like for example a large peak. If that is the case, then the _likelihood_ for the states to explain this part of the data is so small that falls under the threshold of what Matlab can represent. When this happens, one normally sees the “singular matrix” warning. The only solution in this case is to clean these artefacts. 
+
+Second, it is possible that you are using a too complex model (e.g. a MAR model with too large order), which explains the data so well that the error falls under the precision threshold. This happens also when we are using a MAR model on too many channels. The solution is either to reduce the order of the MAR, or to use PCA (_options.pca_) on the channels, or to use the [Time-Delay Embedded HMM](https://www.nature.com/articles/s41467-018-05316-z).
+
+## <a name="Q11"></a> One state is dominating the entire data set.
+
+The chosen model is too complex, and one single state explain a very large amount of variance so that the others become unnecessary. Most likely you are using the MAR model. Again: reduce the order of the MAR, or to use PCA (_options.pca_) on the channels, or to use the [Time-Delay Embedded HMM](https://www.nature.com/articles/s41467-018-05316-z).
+
+## <a name="Q12"></a> Single states explain entire subjects or sessions, so that there is little or none state switching.
+
+This typically happens because the registration of the subjects is not very good. Specially, when using full covariance matrices (_covtype=’full’_), it might be that the (regions by regions) average functional connectivity matrices are so dissimilar between subjects that the best solution the HMM can come up with is to assign one state to each subject; that is, between-subject differences massively dominate within-subject changes. The best solution is to improve the registration, or, if not possible, to use _covtype=’uniquediag’_; see [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#estimation). When using models that contain spectral information (MAR or Time-delay embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
+
+## <a name="Q13"></a> In fMRI, how can I focus my decomposition on functional connectivity?
+
+Changes in the variance of the signal are always going to affect the estimation, but the best we can do (for now) is to use _options.zeromean=1_ and _options.covtype=’full’_.
+
+
+
+
+
 
 
 
