@@ -13,11 +13,24 @@ Slowly growing FAQ – will keep adding question as they come up.
 - [Why every time I run it I don’t get exactly the same solution?](#Q5)
 
 - [It takes too long to run, what can I do?](#Q6)
-- [](#Q7)
-- [](#Q8)
-- [](#Q9)
-- [](#Q10)
 
+- [And if it uses too much memory?](#Q7)
+
+- [How many states should I choose?](#Q8)
+
+- [Do you really think the brain has a discrete number of states?](#Q9)
+
+- [I am getting precision problems, what can I do?](#Q10)
+
+- [One state is dominating the entire data set.](#Q11)
+
+- [Single states explain entire subjects or sessions, so that there is little or none state switching.](#Q12)
+
+- [In fMRI, how can I focus my decomposition on functional connectivity?](#Q13)
+
+- [Can I control the switching rate of the states?](#Q14)
+
+- [The length of the state time courses does not coincide with the data, what can I do?](#Q15)
 
 
 ## <a name="Q1"></a> How do I get started? 
