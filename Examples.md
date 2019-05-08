@@ -19,12 +19,6 @@ Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
     hmmtrue.train.covtype = 'full';
     hmmtrue.train.zeromean = 0;
     hmmtrue.train.order = 0;
-    hmmtrue.train.orderoffset = 0;
-    hmmtrue.train.timelag = 1;
-    hmmtrue.train.exptimelag = 0;
-    hmmtrue.train.S = ones(ndim);
-    hmmtrue.train.Sind = ones(1,ndim);
-    hmmtrue.train.multipleConf = 0;
 
     for k = 1:K
         hmmtrue.state(k).W.Mu_W = rand(1,ndim);
