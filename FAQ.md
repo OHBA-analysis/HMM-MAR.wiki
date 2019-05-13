@@ -26,11 +26,13 @@ Slowly growing FAQ – will keep adding question as they come up.
 
 - [Single states explain entire subjects or sessions, so that there is little or none state switching.](#Q12)
 
-- [In fMRI, how can I focus my decomposition on functional connectivity?](#Q13)
+- [I am getting errors on the parfor loops (parallel computing).](#Q13)
 
-- [Can I control the switching rate of the states?](#Q14)
+- [In fMRI, how can I focus my decomposition on functional connectivity?](#Q14)
 
-- [The length of the state time courses does not coincide with the data, what can I do?](#Q15)
+- [Can I control the switching rate of the states?](#Q15)
+
+- [The length of the state time courses does not coincide with the data, what can I do?](#Q16)
 
 
 ## <a name="Q1"></a> How do I get started? 
@@ -87,15 +89,19 @@ The chosen model is too complex, and one single state explain a very large amoun
 
 This typically happens because the registration of the subjects is not very good. Specially, when using full covariance matrices (_covtype=’full’_), it might be that the (regions by regions) average functional connectivity matrices are so dissimilar between subjects that the best solution the HMM can come up with is to assign one state to each subject; that is, between-subject differences massively dominate within-subject changes. The best solution is to improve the registration, or, if not possible, to use _covtype=’uniquediag’_; see [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#estimation). When using models that contain spectral information (MAR or Time-Delay Embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
 
-## <a name="Q13"></a> In fMRI, how can I focus my decomposition on functional connectivity?
+## <a name="Q13"></a> I am getting errors on the parfor loops (parallel computing).
+
+Matlab's parallel computing can be a temperamental creature, and also the error messages are not great to diagnose what happens. We have found errors for certain combinations of Matlab distributions and operating systems, which do not seem to be related to the HMM code. If the problem persists, disabling the parallel computing feature by setting _options.useParallel=0_ should solve the issue. 
+
+## <a name="Q14"></a> In fMRI, how can I focus my decomposition on functional connectivity?
 
 Changes in the variance of the signal are always going to affect the estimation, but the best we can do (for now) is to use _options.zeromean=1_ and _options.covtype=’full’_.
 
-## <a name="Q14"></a> Can I control the switching rate of the states?
+## <a name="Q15"></a> Can I control the switching rate of the states?
 
 Yes, with _options.DirichletDiag_, which tweaks the prior probability of remaining on the same state. Unfortunately, this depends on how much data we have (how many time points), so it is difficult to provide a solid recipe. You might want to increase one order of magnitude at a time, starting from _options.DirichletDiag=10_.
 
-## <a name="Q15"></a> The length of the state time courses does not coincide with the data, what can I do?
+## <a name="Q16"></a> The length of the state time courses does not coincide with the data, what can I do?
 This happens when using the MAR model or the Time-Delay Embedded HMM. The function [padGamma](https://github.com/OHBA-analysis/HMM-MAR/blob/master/utils/general/padGamma.m) can fill the state time courses to have the same length of the data, for convenience. 
 
 
