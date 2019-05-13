@@ -10,6 +10,7 @@ Slowly growing FAQ – will keep adding question as they come up.
 
 - [If the code is able to use different state distributions, then why is it called HMM-MAR?](#Q4)
 
+
 - [Why every time I run it I don’t get exactly the same solution?](#Q5)
 
 - [It takes too long to run, what can I do?](#Q6)
