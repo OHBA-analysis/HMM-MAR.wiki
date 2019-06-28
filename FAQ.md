@@ -10,7 +10,6 @@ Slowly growing FAQ – will keep adding question as they come up.
 
 - [If the code is able to use different state distributions, then why is it called HMM-MAR?](#Q4)
 
-
 - [Why every time I run it I don’t get exactly the same solution?](#Q5)
 
 - [It takes too long to run, what can I do?](#Q6)
@@ -18,6 +17,8 @@ Slowly growing FAQ – will keep adding question as they come up.
 - [And if it uses too much memory?](#Q7)
 
 - [How many states should I choose?](#Q8)
+
+- [How can I interrogate the properties of the states?](#Q81)
 
 - [Do you really think the brain has a discrete number of states?](#Q9)
 
@@ -69,6 +70,10 @@ Same answer.
 ## <a name="Q8"></a> How many states should I choose?
 
 There is not really an exact answer to this one. More states will give a more fine-grained solution; fewer states will be coarser. It depends on the question and data, but, in general, running the model in half-splits of the data and comparing the robustness of the estimations is a good way to decide an upper bound in the number of states. 
+
+## <a name="Q81"></a> How can I interrogate the properties of the states?
+
+Depending on the type of model used, there are various functions that can be readily invoked. If the model is a Gaussian distribution endowed with a mean parameter (the model was trained with _options.zeromean=0_), then the function _getMean_ will extract the mean activation for any given state.  If the model is a Gaussian distribution endowed a state-specific covariance matrix (the model was trained with _options.covtype=full_, or  _options.covtype=diag_), then the function _getFuncConn_ will do the job. If the model is a MAR model (i.e. _options.order_ was higher than 0), then the function _getMARmodel_ can be used. If the model is a time-delay embedded HMM (TDE-HMM; the model was trained specifying _options.embeddedlags_), then _getAutoCovMat_ will provide the autocovariance (or cross-correlation, depending on terminology) matrix of the state in question.  
 
 ## <a name="Q9"></a> Do you really think the brain has a discrete number of states? 
 
