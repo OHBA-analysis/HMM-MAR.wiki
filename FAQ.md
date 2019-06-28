@@ -73,7 +73,13 @@ There is not really an exact answer to this one. More states will give a more fi
 
 ## <a name="Q81"></a> How can I interrogate the properties of the states?
 
-Depending on the type of model used, there are various functions that can be readily invoked. If the model is a Gaussian distribution endowed with a mean parameter (the model was trained with _options.zeromean=0_), then the function _getMean_ will extract the mean activation for any given state.  If the model is a Gaussian distribution endowed a state-specific covariance matrix (the model was trained with _options.covtype=full_, or  _options.covtype=diag_), then the function _getFuncConn_ will do the job. If the model is a MAR model (i.e. _options.order_ was higher than 0), then the function _getMARmodel_ can be used. If the model is a time-delay embedded HMM (TDE-HMM; the model was trained specifying _options.embeddedlags_), then _getAutoCovMat_ will provide the autocovariance (or cross-correlation, depending on terminology) matrix of the state in question.  
+Depending on the type of model used, there are various functions that can be readily invoked. If the model is a Gaussian distribution endowed with a mean parameter (the model was trained with _options.zeromean=0_), then the function _getMean_ will extract the mean activation for any given state.  
+
+If the model is a Gaussian distribution endowed a state-specific covariance matrix (the model was trained with _options.covtype=full_, or  _options.covtype=diag_), then the function _getFuncConn_ will do the job. 
+
+If the model is a MAR model (i.e. _options.order_ was higher than 0), then the function _getMARmodel_ can be used. 
+
+If the model is a time-delay embedded HMM (TDE-HMM; the model was trained specifying _options.embeddedlags_), then _getAutoCovMat_ will provide the autocovariance (or cross-correlation, depending on terminology) matrix of the state in question.  
 
 ## <a name="Q9"></a> Do you really think the brain has a discrete number of states? 
 
