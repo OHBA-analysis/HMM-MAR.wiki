@@ -217,9 +217,9 @@ The HMM inference provides the state time courses (_Gamma_) indicating the proba
 
 - The **mean pattern of activity** of each state. The function _getMean(hmm,k)_ outputs the mean of the Gaussian distribution, assuming that the option _zeromean_ was set to 0 (see above). Note that this is mostly useful for the Gaussian distribution, but not that much for the MAR model. 
 
-- The MAR coefficients of the model. Assuming the observation model is set to be MAR (_order>0), function _getMARmodel(hmm,k)_ gets the MAR coefficients of state _k_. 
+- The **MAR coefficients** of the model. Assuming the observation model is set to be MAR (_order>0), function _getMARmodel(hmm,k)_ gets the MAR coefficients of state _k_. 
 
-- The autocovariance (or cross-correlation) matrix of the model. Assuming a TDE-HMM was deployed (by specifying _options.embeddedlags_), the function _getAutoCovMat(hmm,k)_ gets the corresponding autocovariance matrix of state _k_. 
+- The **autocovariance matrix** (or cross-correlation matrix) of the model. Assuming a TDE-HMM was deployed (by specifying _options.embeddedlags_), the function _getAutoCovMat(hmm,k)_ gets the corresponding autocovariance matrix of state _k_. 
 
 - The **functional connectivity** of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
 
