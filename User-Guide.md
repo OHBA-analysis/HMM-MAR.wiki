@@ -219,6 +219,8 @@ The HMM inference provides the state time courses (_Gamma_) indicating the proba
 
 - The MAR coefficients of the model. Assuming the observation model is set to be MAR (_order>0), function _getMARmodel(hmm,k)_ gets the MAR coefficients of state _k_. 
 
+- The autocovariance (or cross-correlation) matrix of the model. Assuming a TDE-HMM was deployed (by specifying _options.embeddedlags_), the function _getAutoCovMat(hmm,k)_ gets the corresponding autocovariance matrix of state _k_. 
+
 - The **functional connectivity** of each state. The function _getFuncConn(hmm,k)_ outputs the covariance and correlation matrices of state _k_, when the states are distributed Gaussian (_order=0_). In the case of a MAR state model, these refer to the covariance matrix of the residual. 
 
 - The **transition probabilities**. The function _getTransProbs(hmm)_ returns the transition probabilies from any state to any other state, without considering the persistence probabilities (i.e. the probability to remain in the same state). The transition probability matrix including the persistence probabilities is contained in _hmm.P_.
