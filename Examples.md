@@ -128,7 +128,7 @@ Training an HMM-MAR model (even when the data was generated with a HMM-Gaussian)
     options.zeromean = 1;
     options.verbose = 1;
 
-    [hmm, Gamma,Xi] = hmmmar(X,T,options);
+    [hmm,Gamma,Xi] = hmmmar(X,T,options);
 
 Using cross-validation to assess this configuration of parameters:
 
@@ -163,7 +163,7 @@ Getting the non-parametric spectra:
     options_mt.tapers = [4 7];
     options_mt.p = 0;
     options_mt.win = 500;
-    options_mt.Gamma = Gamma;
+    options_mt.order = 2;
     spectral_info = hmmspectramt(X,T,Gamma,options_mt);
 
 Plotting the non-parametric spectra:
