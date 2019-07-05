@@ -99,7 +99,11 @@ The chosen model is too complex, and one single state explain a very large amoun
 
 ## <a name="Q12"></a> Single states explain entire subjects or sessions, so that there is little or none state switching.
 
-This typically happens because the registration of the subjects is not very good. Specially, when using full covariance matrices (_covtype=’full’_), it might be that the (regions by regions) average functional connectivity matrices are so dissimilar between subjects that the best solution the HMM can come up with is to assign one state to each subject; that is, between-subject differences massively dominate within-subject changes. The best solution is to improve the registration, or, if not possible, to use _covtype=’uniquediag’_; see [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#estimation). When using models that contain spectral information (MAR or Time-Delay Embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
+This typically happens because the registration of the subjects is not very good. Specially, when using full covariance matrices (_covtype=’full’_), it might be that the (regions by regions) average functional connectivity matrices are so dissimilar between subjects that the best solution the HMM can come up with is to assign one state to each subject; that is, between-subject differences massively dominate within-subject changes. 
+
+The best solution is to improve the registration, or, if not possible, to use _covtype=’uniquefull’_, which will make all the states to have the same connectivity; see [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide#estimation). Another option to keep the functional connectivity information is to use PCA (_options.pca_), which we have found to help sometimes.  
+
+When using models that contain spectral information (MAR or Time-Delay Embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
 
 ## <a name="Q13"></a> I am getting errors on the parfor loops (parallel computing).
 
