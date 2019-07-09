@@ -28,7 +28,7 @@ Slowly growing FAQ – will keep adding question as they come up.
 
 - [Single states explain entire subjects or sessions, so that there is little or none state switching.](#Q12)
 
-- [I am getting errors on the parfor loops (parallel computing).](#Q13)
+- [I am getting errors on the parfor loops (parallel computing), what is going on?](#Q13)
 
 - [In fMRI, how can I focus my decomposition on functional connectivity?](#Q14)
 
@@ -107,7 +107,7 @@ When using models that contain spectral information (MAR or Time-Delay Embedded)
 
 The function _corrStaticFC_ can help to diagnose if this is the case (see User Guide).
 
-## <a name="Q13"></a> I am getting errors on the parfor loops (parallel computing).
+## <a name="Q13"></a> I am getting errors on the parfor loops (parallel computing), what is going on?
 
 Matlab's parallel computing can be a temperamental creature, and also the error messages are not great to diagnose what happens. We have found errors for certain combinations of Matlab distributions and operating systems, which do not seem to be related to the HMM code. If the problem persists, disabling the parallel computing feature by setting _options.useParallel=0_ should solve the issue. 
 
