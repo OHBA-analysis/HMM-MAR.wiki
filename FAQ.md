@@ -105,6 +105,8 @@ The best solution is to improve the registration, or, if not possible, to use _c
 
 When using models that contain spectral information (MAR or Time-Delay Embedded) this might also happen when the frequency profiles of the subjects are too distinct – but this is rare. 
 
+The function _corrStaticFC_ can help to diagnose if this is the case (see User Guide).
+
 ## <a name="Q13"></a> I am getting errors on the parfor loops (parallel computing).
 
 Matlab's parallel computing can be a temperamental creature, and also the error messages are not great to diagnose what happens. We have found errors for certain combinations of Matlab distributions and operating systems, which do not seem to be related to the HMM code. If the problem persists, disabling the parallel computing feature by setting _options.useParallel=0_ should solve the issue. 
