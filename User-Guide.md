@@ -381,16 +381,9 @@ Once we have run the inference process on the entire data, we have state time co
 
 Assuming that the data for a given subject is stored in _{X_subj,T_subj}_ and that we have the state time courses for this subject in Gamma_subj, we would do
 
-    hmm_subj = subject_hmm(data_subj,T_subj,hmm,Gamma_subj,Xi_subj);
+    [hmm_subj,Gamma_subj,vpath_subj]  = hmmdual(data_subj,T_subj,hmm);
 
-The argument _Xi_subj_ is optional; if provided, the transition probability matrix will also be updated (_hmm_subj.P_ and _hmm_subj.Pi_). 
-
-IMPORTANT: if the order is higher than 0 (i.e. if the states are MAR models) then the number of time points in _Gamma_subj_ should be _length(T_subj)*order_ shorter than the number of time points in _hmm_subj_. That's because, per segment, the state time courses have _order_ less time points than the data, considering that the first _order_ time points of the segment are not assigned a state. Likewise, if _embeddedlags_ was used (for example, _options.embeddedlags = -p:p_; see above), then we should take into account that Gamma has _p_ fewer time points at the beginning of each data segment (e.g. subject), and _p_ fewer time points at the end of each data segment.
-
-For example, if _options.order_ = 10, then the state time courses for the first subject (assuming that subject has continuous data, i.e. _length(T_subj)==1_) are _Gamma(11:T_subj,:)_; if _options.embeddedlags_ = -10:10, then, the  state time courses for the first subject are _Gamma(11:T_subj-10,:)_.
-
-With this structure, we can estimate subject-specific spectral information exactly as detailed above.
-
+With the structure _hmm_subj_, we can estimate subject-specific spectral information exactly as detailed above.
 
 ***
 ***
