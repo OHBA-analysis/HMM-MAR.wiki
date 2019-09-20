@@ -129,7 +129,7 @@ The structure _options_ has, or can have, the following fields:
 * **_cyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _tol_ is reached. (Default to 1000).
 * **_inittype_**: "hmmmar" for HMM-MAR initialisation or "random" for random initialisation. (default to "hmmmar").
 * **_initrep_**: number of repetitions of the initialisation algorithm, out of which the best will be used as a starting point for the variational inference (default to 5). 
-* **_initcyc_**: maximum number of optimisation cycles in the initialisation algorithm, per repetition (default is 100).
+* **_initcyc_**: maximum number of optimisation cycles in the initialisation algorithm, per repetition (default is 25).
 * **_repetitions_**: The variational inference algorithm is not guaranteed to find the global best solution; a potential solution to skip local minima is to run the algorithm more than once by specifying _repetitions_ higher than 1 and keep the one with the best free energy (default to 1). 
 * **_Gamma_**: initial estimate for the states probabilities; if provided the initialisation procedure will not be run (optional)
 * **_hmm_**: initial estimate for the HMM-MAR structure; this is typically used as a warm restart using the output of a previous run as a starting point. 
