@@ -475,7 +475,9 @@ We next introduce some advanced topics. These basically are some specific option
 
 ### <a name="testing"></a> Statistical testing vs. different conditions
 
-Assuming the data is divided into different conditions (e.g. a block-design task), we can use the function _hmmtest()_ to run GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
+There is two ways of using statistical testing implemented in the toolbox. In the first one, we have some trials or subjects that pertain to one condition, and some other trials or subjects that pertain to another conditions. We would here be interested on how these two groups differ. This is done with the _hmmtest()_ function. In the second one, we want to see how the state activations is modulated by some stimulus or decision. In this case, we perform statistical testing for each time point in the trial (across trials). This is done with the function _hmmtest__epoched()_.
+
+More specifically, assuming the data is divided into different conditions (e.g. a block-design task), the function _hmmtest()_ runs GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions across trials or subjects. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
 
     tests = hmmtest (Gamma,T,Tsubject,Y,options,hmm)
 
