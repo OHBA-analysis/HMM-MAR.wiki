@@ -34,7 +34,7 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
 - [Advanced topics](#advanced)
 
-   - [Statistical testing vs. different conditions](#testing)
+   - [Statistical testing](#testing)
 
    - [Stochastic inference](#stochastic)
 
@@ -473,7 +473,7 @@ We next introduce some advanced topics. These basically are some specific option
 
 ***
 
-### <a name="testing"></a> Statistical testing vs. different conditions
+### <a name="testing"></a> Statistical testing
 
 
 There is two ways of using statistical testing implemented in the toolbox. In the first one, we have some trials or subjects that pertain to one condition, and some other trials or subjects that pertain to another conditions. We would here be interested on how these two groups differ. This is done with the _hmmtest()_ function. In the second one, we want to see how the state activations is modulated by some stimulus or decision. In this case, we perform statistical testing for each time point in the trial (across trials). This is done with the function _hmmtest_epoched()_.
