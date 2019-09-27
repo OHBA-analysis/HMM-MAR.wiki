@@ -443,7 +443,7 @@ Here, _beta_ is a (no. states by no. channels by no. predicted features) array o
 
 Also, it is possible to recompute the state time courses (or apply the TUDA decoding models to a different data set), using a precomputed tuda model (obtained with _tudatrain_):
 
-    [Gamma,vpath] = tudadecode(X,Y,T,tuda,options)   
+    [Gamma,vpath] = tudadecode(X,Y,T,tuda)   
 
 The output arguments are: 
 
