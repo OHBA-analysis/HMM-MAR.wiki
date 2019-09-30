@@ -20,10 +20,11 @@ Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
     hmmtrue.train.zeromean = 0;
     hmmtrue.train.order = 0;
 
+    r0 = randn(ndim); % common factor
     for k = 1:K
         hmmtrue.state(k).W.Mu_W = rand(1,ndim);
         r = randn(ndim);
-        hmmtrue.state(k).Omega.Gam_rate = 1000 * (0.1 * r' * r + eye(ndim));
+        hmmtrue.state(k).Omega.Gam_rate = 1000 * (0.75 * r0' * r0 + 0.25 * r' * r + eye(ndim));
         hmmtrue.state(k).Omega.Gam_shape = 1000;
     end
 
@@ -122,7 +123,7 @@ Training an HMM-MAR model (even when the data was generated with a HMM-Gaussian)
     options.K = K; 
     options.Fs = Fs; 
     options.covtype = 'full';
-    options.order = 2;
+    options.order = 1;
     options.DirichletDiag = 2; 
     options.zeromean = 1;
     options.verbose = 1;
