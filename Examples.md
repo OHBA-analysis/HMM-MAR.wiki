@@ -1,5 +1,7 @@
 The next shows some basic examples of the basic HMM-MAR toolbox functionality. Other more up-to-date examples can be found within the [code repository](https://github.com/OHBA-analysis/HMM-MAR/tree/master/examples). These examples are not intended to be particularly interesting, but rather to provide a basic illustration of the toolbox's functionality, and a starting point to analyse real data. 
 
+Within the OSL toolbox, there is another [example](https://github.com/OHBA-analysis/osl-core/blob/master/examples/osl_example_hmmmar.m) of how to run different types of HMMs on task MEG data, with more detailed comments and explanations.
+
 ***
 
 Initialising the parameters:
