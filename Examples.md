@@ -132,6 +132,7 @@ Training an HMM-MAR model (even when the data was generated with a HMM-Gaussian)
 
 Using cross-validation to assess this configuration of parameters:
 
+    options.cvfolds = 2;
     [mcv,cv] = cvhmmmar(X,T,options);
 
 Re-compute the free energy:
