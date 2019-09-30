@@ -583,6 +583,7 @@ Input arguments
 * **_X_**: a (no. of time points X no. of channels) matrix containing the time series.
 * **_T_**: a vector containing the length of each trial/segment/subject (the sum of T must be equal to the number of rows of _X_.
 * **_options_**: a structure with the HMM-MAR training options, which are the same than for the HMM-MAR model plus the following options:
+* **_options.cvfolds_**: either the number of CV folds, or the result of calling to the Matlab function _cvpartition_, which contains the CV structure. 
 * **_options.cvrep_**: the number of HMM-MAR per CV iteration, out of which the best according to the free energy will be selected (default to 1).
 * **_options.cvverbose_**: whether to show algorithm progress (default to 0). 
 
