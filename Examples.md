@@ -177,9 +177,9 @@ Plotting the non-parametric spectra:
 
 Getting different measures about the state dynamics:
 
-    FO = getFractionalOccupancy (Gamma,T); % state fractional occupancies per session
-    LifeTimes = getStateLifeTimes (Gamma,T); % state life times
-    Intervals = getStateIntervalTimes (Gamma,T); % interval times between state visits
-    SwitchingRate =  getSwitchingRate(Gamma,T); % rate of switching between stats
+    FO = getFractionalOccupancy (Gamma,T,hmm.train); % state fractional occupancies per session
+    LifeTimes = getStateLifeTimes (Gamma,T,hmm.train); % state life times
+    Intervals = getStateIntervalTimes (Gamma,T,hmm.train); % interval times between state visits
+    SwitchingRate =  getSwitchingRate(Gamma,T,hmm.train); % rate of switching between stats
 
 
