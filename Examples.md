@@ -59,7 +59,6 @@ Using the sign disambiguity to unflip them:
     options_sf = struct(); 
     options_sf.maxlag = 10; 
     options_sf.noruns = 20; 
-    options_sf.nbatch = 3;
     options_sf.verbose = 1;
     flips = findflip(X,T,options_sf);
     X = flipdata(X,T,flips);
