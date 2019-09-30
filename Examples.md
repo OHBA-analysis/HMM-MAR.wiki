@@ -122,7 +122,7 @@ Training an HMM-MAR model (even when the data was generated with a HMM-Gaussian)
     options = struct();
     options.K = K; 
     options.Fs = Fs; 
-    options.covtype = 'full';
+    options.covtype = 'diag';
     options.order = 1;
     options.DirichletDiag = 2; 
     options.zeromean = 1;
