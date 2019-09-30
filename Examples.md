@@ -23,7 +23,7 @@ Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
     for k = 1:K
         hmmtrue.state(k).W.Mu_W = rand(1,ndim);
         r = randn(ndim);
-        hmmtrue.state(k).Omega.Gam_rate = 0.1 * 1000 * r' * r + eye(ndim);
+        hmmtrue.state(k).Omega.Gam_rate = 1000 * (0.1 * r' * r + eye(ndim));
         hmmtrue.state(k).Omega.Gam_shape = 1000;
     end
 
