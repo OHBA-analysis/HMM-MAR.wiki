@@ -387,6 +387,8 @@ Assuming that the data for a given subject is stored in _{X_subj,T_subj}_ and th
 
 With the structure _hmm_subj_, we can estimate subject-specific spectral information exactly as detailed above.
 
+Importantly, the data should have been standardised beforehand, using the entire data set. Otherwise, if the standardisation were done within hmmdual, the properties of the data would change with respect to the rest of the data, and the (dual) estimation would not be correct. 
+
 ***
 ***
 
