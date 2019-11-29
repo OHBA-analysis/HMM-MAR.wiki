@@ -60,7 +60,7 @@ Plot (a segment of the) true state path
     plot(Gammatrue(1:1000,:)), set(gca,'Title',text('String','True state path'))
     set(gca,'ylim',[-0.2 1.2]); ylabel('state #')
 
-Plot estimated probabilistic state time courses
+Plot estimated probabilistic state time courses (note that the order of the states is random)
 
     subplot(3,1,2)
     plot(Gamma(1:1000,:)), set(gca,'Title',text('String','True state path'))
