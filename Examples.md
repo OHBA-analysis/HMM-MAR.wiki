@@ -122,11 +122,7 @@ Getting the parametric MAR spectra:
 
 Plotting the MAR spectra:
 
-    figure
-    for k=1:2
-        subplot(1,2,k)
-        plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k', 'LineWidth',3)
-    end
+    plot_hmmspectra (spectral_info);
 
 Getting the non-parametric spectra:
 
@@ -140,11 +136,7 @@ Getting the non-parametric spectra:
 
 Plotting the non-parametric spectra:
 
-    figure
-    for k=1:2
-        subplot(1,2,k)
-        plot(spectral_info.state(k).f,spectral_info.state(k).psd(:,1,1),'k')
-    end
+    plot_hmmspectra (spectral_info);
 
 Getting different measures about the state dynamics:
 
