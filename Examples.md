@@ -41,36 +41,6 @@ Generating some data:
 
     [X,T,Gammatrue] = simhmmmar(T,hmmtrue,[]);
 
-Flipping some channels:
-
-    Flips = binornd(1,0.2,N,3);
-    unflipped_X = X; 
-    for n = 1:N
-        if mean(Flips(n,:))>0.5 % we force to be more unflipped than flipped
-            Flips(n,:) = 1 - Flips(n,:);
-        end
-        for d = 1:ndim
-            ind = (1:T(n)) + sum(T(1:n-1));
-            if Flips(n,d) 
-                X(ind,d) = -X(ind,d);
-            end
-        end
-    end 
-
-Using the sign disambiguity to unflip them:
-
-    options_sf = struct(); 
-    options_sf.maxlag = 10; 
-    options_sf.noruns = 20; 
-    options_sf.verbose = 1;
-    flips = findflip(X,T,options_sf);
-    X = flipdata(X,T,flips);
-
-Compare the estimated flipping and the flipping that we generated earlier
-
-    flips
-    Flips
-
 Training a HMM model with Gaussian states:
 
     options = struct();
