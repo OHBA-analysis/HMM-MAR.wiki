@@ -55,11 +55,9 @@ The MAR (Multivariate AutoRegressive model) was the model used in our first publ
 
 ## <a name="Q5"></a> Why, every time I run it, I don’t get exactly the same solution? 
 
-Same than with ICA and many other computational methods, the inference process that is used to estimate the parameters of the model can be a bit complex. The optimisation problem that this process is trying to solve often has different local minima, and, since there is some randomness in the initial conditions of the inference, this can converge differently in each run. This depends on the data and the specification of the model, but, in our experience, the optimisation problem often has one single solution, sometimes two, and only occasionally more than that. In any case, these solutions are always valid, the information is there, but is represented slightly differently. 
+Same than with ICA and many other computational methods, the inference process that is used to estimate the parameters of the model can be a bit complex. The optimisation problem that this process is trying to solve often has different local minima, and, since there is some randomness in the initial conditions of the inference, this can converge differently in each run. This depends on the data and the specification of the model, but, in our experience, the optimisation problem often has one single solution, sometimes two, and only occasionally more than that. In any case, these solutions are always valid, the information is there, but is represented slightly differently. For this reason, we would recommend run the model various times and inspect every solution separately.  
 
-We can however use this stochasticity to our advantage. For example, if we want to find differences in certain feature (e.g. fractional occupancy) between two groups, we could combine the different runs into a single test to boost statistical power; see [this](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.24442) for details about how to to that in practice. 
-
-For this reason, we would recommend run the model various times and inspect every solution separately. 
+We can also use this stochasticity to our advantage. For example, if we want to find differences in certain feature (e.g. fractional occupancy) between two groups, we could combine the different runs into a single test to boost statistical power; see [this](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.24442) for details about how to to that in practice. 
 
 ## <a name="Q6"></a> It takes too long to run, what can I do? 
 
