@@ -77,7 +77,7 @@ There is not really an exact answer to this one. More states will give a more fi
 
 When looking at whole brain, it is normal to use a 30-60 regions parcellation. This recommendation is not specific to the HMM, but more due to the fact that we normally use leakage correction (correction for volume conduction), which removes a lot of variance from the signal. A higher number will result in removing too much signal for an HMM analysis (or any other analysis) to be useful. Of course, one should always use a parcellation that suits the scientific question at hand. 
 
-About the subcortical areas, the signal-to-noise ratio for those is obviously lower, so it would make sense to check the SNR first. If that is too low, then adding the subcortical areas would just make the HMM estimation noisier. 
+About the subcortical areas, the signal-to-noise ratio for those is obviously lower, so it would make sense to check the SNR first. If that is too low, then adding the subcortical areas would just make the HMM estimation noisier – but still primarily driven by the regions with a higher SNR (e.g. motor)  
 
 ## <a name="Q81"></a> How can I interrogate the properties of the states?
 
