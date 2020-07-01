@@ -18,6 +18,8 @@ Slowly growing FAQ – will keep adding question as they come up.
 
 - [How many states should I choose?](#Q8)
 
+- [Which parcellation should I use in MEG? How many parcels? Should I use subcortical ones?](#Q811)
+
 - [How can I interrogate the properties of the states?](#Q81)
 
 - [Do you really think the brain has a discrete number of states?](#Q9)
@@ -70,6 +72,12 @@ Same answer.
 ## <a name="Q8"></a> How many states should I choose?
 
 There is not really an exact answer to this one. More states will give a more fine-grained solution; fewer states will be coarser. It depends on the question and data, but, in general, running the model in half-splits of the data and comparing the robustness of the estimations is a good way to decide an upper bound in the number of states. 
+
+## <a name="Q811"></a>Which parcellation should I use in MEG? How many parcels? Should I use subcortical ones?
+
+When looking at whole brain, it is normal to use a 30-60 regions parcellation. This recommendation is not specific to the HMM, but more due to the fact that we normally use leakage correction (correction for volume conduction), which removes a lot of variance from the signal. A higher number will result in removing too much signal for an HMM analysis (or any other analysis) to be useful. Of course, one should always use a parcellation that suits the scientific question at hand. 
+
+About the subcortical areas, the signal-to-noise ratio for those is obviously lower, so it would make sense to check the SNR first. If that is too low, then adding the subcortical areas would just make the HMM estimation noisier. 
 
 ## <a name="Q81"></a> How can I interrogate the properties of the states?
 
