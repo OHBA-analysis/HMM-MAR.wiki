@@ -202,7 +202,7 @@ The toolbox offers a few basic preprocessing options:
 
 - PCA: The data can be projected in a low-dimensional PCA space in order to alleviate computations. See [Working in a (PCA) reduced space](#pca) later. 
 
-- Downsampling: The data can be downsampled to a new frequency, indicated (in Hz) in the field _options.downsample_. This is particularly convenient when working on the power time series, given that changes in power are known to be relatively slow.  
+- Downsampling: The data can be downsampled to a new frequency, indicated (in Hz) in the field _options.downsample_. This is particularly convenient when working on the power time series, given that changes in power are known to be relatively slow. Note that if _options.downsample_ is specified, _options.Fs_ should be too. 
 
 Importantly, the preprocessing is done *in this order*. Change of the order of the steps could change the results. For example, doing PCA after downsampling is different than doing PCA before (as it is implemented). Currently, it is not an option to change the order of these steps, so, if desired, the preprocessing must be done manually. 
 
