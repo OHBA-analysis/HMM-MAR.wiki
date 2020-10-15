@@ -391,15 +391,24 @@ Given a spectral estimation **_sp_fit_** as returned for example by **_hmmspectr
 
     sp_fit = spectbands(sp_fit,bands);
 
-For a data-driven frequency decomposition (into frequency modes) as in [Vidaurre et al. (2018)](https://www.nature.com/articles/s41467-018-05316-z), we normacan instead use: 
+For a data-driven frequency decomposition (into frequency modes) as in [Vidaurre et al. (2018)](https://www.nature.com/articles/s41467-018-05316-z), we typically use a subject by subject spectral estimation which must be stored in a cell:
+
+    Gamma = padGamma(Gamma,T,hmm_train_options);
+    sp_fit_subj = cell(nsubjects,1); Tacc = 0;
+    for j = 1:nsubjects
+      ind = Tacc + (1:T{j}); Tacc = Tacc + length(ind);
+      sp_fit_subj{j} = hmmspectramt(X{j},T{j},hmm,Gamma(ind,:),options_spectra);
+    end
+
+And then apply **_spectdecompose_**
 
     params_fac = struct();
     params_fac.Base = 'coh';
     params_fac.Method = 'NNMF';
-    params_fac.Ncomp = 2;
-    [spectral_factors,spectral_profiles] = spectdecompose(spectra_tde,params_fac);
+    params_fac.Ncomp = 4;
+    [spectral_factors,spectral_profiles] = spectdecompose(sp_fit_subj,params_fac);
 
-
+In this case, we asked for four modes, and used non-negative matrix factorisation (NNMF) as the decomposing method. 
 
 
 ***
