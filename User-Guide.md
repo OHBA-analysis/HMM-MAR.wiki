@@ -387,7 +387,7 @@ In the simpler case, we would define the bands as a matrix with one row per band
 
     bands = [0 5; 5 10; 10 20; 20 40; 40 Inf];
 
-Given a spectral estimation **_sp_fit_** as returned for example by **_hmmspectramt_**, we would then apply
+Given a spectral estimation _sp_fit_ as returned for example by _hmmspectramt()_, we would then apply
 
     sp_fit = spectbands(sp_fit,bands);
 
@@ -400,16 +400,22 @@ For a data-driven frequency decomposition (into frequency modes) as in [Vidaurre
       sp_fit_subj{j} = hmmspectramt(X{j},T{j},hmm,Gamma(ind,:),options_spectra);
     end
 
-And then apply **_spectdecompose_**
+And then apply _spectdecompose()_
 
     params_fac = struct();
-    params_fac.Base = 'coh';
     params_fac.Method = 'NNMF';
     params_fac.Ncomp = 4;
-    [spectral_factors,spectral_profiles] = spectdecompose(sp_fit_subj,params_fac);
+    [spectral_factors,spectral_profiles,spectral_factors_subj] = spectdecompose(sp_fit_subj,params_fac);
 
 In this case, we asked for four modes, and used non-negative matrix factorisation (NNMF) as the decomposing method. 
-
+Here, _spectral_factors_ contains the group estimation of the frequency modes, i.e. a struct as returned by _hmmspectramt()_ but
+where, instead of having for instance 250 frequency bins, we have 4 frequency modes; 
+the equivalent estimation is stored subject by subject in _spectral_factors_subj_.
+Finally, _spectral_profiles_ contains a matrix (frequency bins by frequency modes) with the frequency profile of each mode.
+Note that the NNMF estimation depends on an optimisation process with a random initialisation; 
+therefore, it is recommended to inspect _spectral_profiles_ visually and rerun if the frequency modes look too unclear. 
+Within the function, NNMF is run a few times, and the solution with the most clearly unimodal modes (i.e. with just one peak per mode) 
+is the chosen one. 
 
 ***
 ### <a name="dual"></a> Finding subject-specific states
