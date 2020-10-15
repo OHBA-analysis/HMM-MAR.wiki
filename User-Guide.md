@@ -422,15 +422,26 @@ is the chosen one.
 ***
 ### <a name="brainmaps"></a> Generating state brain maps
 
-The toolbox contains functions to depict the HMM states in brain space in terms of both amount of connectivity or connectivity.
+The toolbox contains functions to depict the HMM states in brain space in terms of both amount of connectivity or connectivity. First, we will assume that the states are estimated as Gaussian distributions (as we normally do in fMRI). Later on, we provide some details on how to generate brain maps in M/EEG source space. 
 
-To generate brain activity maps, we can either project the states' activity into NIFTI format (volumetric space) or CIFTI format (surface space); which one of the two options to use will depend on the original space of the data. Either way, we would use
-
+To generate brain activity maps, we can either project the states' activity into NIFTI format (volumetric space) or CIFTI format (surface space); which one of the two options to use will depend on the original space of the data. In either case, the HMM should have been trained using the mean parameter (_options.zeromean=0_); if not, the channel variance will be used instead. To generate the maps, we would use: 
+ 
     maps = makeMap(hmm,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
 
-If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified then the maps will be projected to surface space (CIFTI) also. For this the HCP workbench has to be installed. 
+If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified, then it should contain the route to the HCP Workbench; then the maps will be projected to surface space (CIFTI) also. If _parcellationfile_ is a CIFTI file, then the HMM states will be made into CIFTI files only. In this case, _wbdir_ must be specified, and _maskfile_ can be left empty. See the within-file function documentation for more details about the different options. 
 
-See the within-file function documentation for more details about the different options. 
+About connectivity, there are two ways to plot the states: as a glass connectivity brain, or as a circle graph (with nodes/regions placed on the circumference and coloured lines indicating the connections). For a glass connectivity brain map, we would use
+
+    graphs = makeBrainGraph(hmm,parcellationfile,maskfile,centergraphs,scalegraphs,partialcorr,threshold,outputfile)
+
+where _partialcorr_ would be use to base the plots on partial (directed) correlations, and _threshold_ would be used to only display the strongest connections (for example, _threshold=0.95_ only the 5% strongest connections would be shown); see function documentation for more details. For this, we need to have [OSL](https://ohba-analysis.github.io/osl-docs/) installed and on the path. 
+
+For a circle graph, we would do
+
+    graph = makeConnectivityCircle(hmm,labels,centergraphs,scalegraphs,partialcorr,threshold)
+
+
+
 
 
 
