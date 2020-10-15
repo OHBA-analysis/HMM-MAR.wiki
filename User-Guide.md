@@ -440,11 +440,7 @@ For a circle graph, we would do
 
     graph = makeConnectivityCircle(hmm,labels,centergraphs,scalegraphs,partialcorr,threshold)
 
-
-
-
-
-
+where _labels_ would contain the name of the regions, in a cell of strings. 
 
 ***
 ### <a name="dual"></a> Finding subject-specific states
