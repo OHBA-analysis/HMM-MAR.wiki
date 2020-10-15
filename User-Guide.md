@@ -24,6 +24,8 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Factorising the states spectra into frequency bands](#bands)
 
+  - [Generating state brain maps](#brainmaps)
+
   - [Finding subject-specific states](#dual)
 
 - [Other model varieties](#varieties)
@@ -416,6 +418,22 @@ Note that the NNMF estimation depends on an optimisation process with a random i
 therefore, it is recommended to inspect _spectral_profiles_ visually and rerun if the frequency modes look too unclear. 
 Within the function, NNMF is run a few times, and the solution with the most clearly unimodal modes (i.e. with just one peak per mode) 
 is the chosen one. 
+
+***
+### <a name="brainmaps"></a> Generating state brain maps
+
+The toolbox contains functions to depict the HMM states in brain space in terms of both amount of connectivity or connectivity.
+
+To generate brain activity maps, we can either project the states' activity into NIFTI format (volumetric space) or CIFTI format (surface space); which one of the two options to use will depend on the original space of the data. Either way, we would use
+
+    maps = makeMap(hmm,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
+
+If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified then the maps will be projected to surface space (CIFTI) also. For this the HCP workbench has to be installed. 
+
+See the within-file function documentation for more details about the different options. 
+
+
+
 
 ***
 ### <a name="dual"></a> Finding subject-specific states
