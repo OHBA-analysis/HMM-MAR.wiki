@@ -22,6 +22,8 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Computing the states spectra](#spectra)
 
+  - [Factorising the states spectra into frequency bands](#bands)
+
   - [Finding subject-specific states](#dual)
 
 - [Other model varieties](#varieties)
@@ -375,6 +377,30 @@ Once all the spectra is computed either way, we use the evoked state probabiliti
     [psd_tf,coh_tf,pdc_tf] = hmmtimefreq(fit,Gamma,centered);
 
 where the frequency information will be centered for each frequency bin if _centered_ is 1.
+
+***
+### <a name="bands"></a> Factorising the states spectra into frequency bands
+
+The spectral information computed by either the multitaper or the MAR approach contains (states by frequency bins by channels by channels) values, just for the coherence estimation. This can be an overwhelming amount of information. For this reason, it could be advisable to factorise the frequency bins into a handful of frequency modes or bands. There are two ways of doing this: by defining the bands manually (e.g. theta, alpha, gamma), or by performing the factorisation in a data driven way. 
+
+In the simpler case, we would define the bands as a matrix with one row per band, and two columns indicating the beginning and the end of each band, such as
+
+    bands = [0 5; 5 10; 10 20; 20 40; 40 Inf];
+
+Given a spectral estimation **_sp_fit_** as returned for example by **_hmmspectramt_**, we would then apply
+
+    sp_fit = spectbands(sp_fit,bands);
+
+For a data-driven frequency decomposition (into frequency modes) as in [Vidaurre et al. (2018)](https://www.nature.com/articles/s41467-018-05316-z), we normacan instead use: 
+
+    params_fac = struct();
+    params_fac.Base = 'coh';
+    params_fac.Method = 'NNMF';
+    params_fac.Ncomp = 2;
+    [spectral_factors,spectral_profiles] = spectdecompose(spectra_tde,params_fac);
+
+
+
 
 ***
 ### <a name="dual"></a> Finding subject-specific states
