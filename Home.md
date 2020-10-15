@@ -23,6 +23,8 @@ Apart from this Wiki, a quick way to understand the usage of the toolbox is to l
 
 Please cite the references below if this toolbox turns out to be useful. If there is something in this documentation that is not clear enough or does not make sense, please get in touch! We would be grateful if bugs are reported to diego dot vidaurre at ohba dot ox dot ac dot uk. 
 
+Some additional examples can be found [here](https://ohba-analysis.github.io/osl-docs/matlab/osl_example_hmmmar.html)
+
 ***
 ### Documentation index
 
