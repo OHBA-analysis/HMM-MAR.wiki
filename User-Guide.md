@@ -426,27 +426,27 @@ The toolbox contains functions to depict the HMM states in brain space in terms 
 
 To generate brain activity maps, we can either project the states' activity into NIFTI format (volumetric space) or CIFTI format (surface space); which one of the two options to use will depend on the original space of the data. In either case, the HMM should have been trained using the mean parameter (_options.zeromean=0_); if not, the channel variance will be used instead. To generate the maps, we would use: 
  
-    maps = makeMap(hmm,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
+    maps = makeMap(hmm,k,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
 
-If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified, then it should contain the route to the HCP Workbench; then the maps will be projected to surface space (CIFTI) also. If _parcellationfile_ is a CIFTI file, then the HMM states will be made into CIFTI files only. In this case, _wbdir_ must be specified, and _maskfile_ can be left empty. The output of the function, _maps_, is a (voxels by states) matrix with the projected maps. See the within-file function documentation for more details about the different options. 
+where _k_ specifies which states will be projected into brain space, which can be a single number, a vector, or empty, in which case it projects all the states. If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified, then it should contain the route to the HCP Workbench; then the maps will be projected to surface space (CIFTI) also. If _parcellationfile_ is a CIFTI file, then the HMM states will be made into CIFTI files only. In this case, _wbdir_ must be specified, and _maskfile_ can be left empty. The output of the function, _maps_, is a (voxels by states) matrix with the projected maps. See the within-file function documentation for more details about the different options. 
 
 About connectivity, there are two ways to plot the states: as a glass connectivity brain, or as a circle graph (with nodes/regions placed on the circumference and coloured lines indicating the connections). For a glass connectivity brain map, we would use
 
-    graphs = makeGraph(hmm,parcellationfile,maskfile,centergraphs,scalegraphs,partialcorr,threshold,outputfile)
+    graphs = makeGraph(hmm,k,parcellationfile,maskfile,centergraphs,scalegraphs,partialcorr,threshold,outputfile)
 
-where _partialcorr_ would be use to base the plots on partial (directed) correlations, and _threshold_ would be used to only display the strongest connections (for example, _threshold=0.95_ only the 5% strongest connections would be shown). The output _graphs_ is a (voxels by voxels by states) matrix with the projected connectivity graphs. see function documentation for more details. For this, we need to have [OSL](https://ohba-analysis.github.io/osl-docs/) installed and on the path. 
+where as before _k_ specifies which states will be projected into brain space (see above), _partialcorr_ would be use to base the plots on partial (directed) correlations, and _threshold_ would be used to only display the strongest connections (for example, _threshold=0.95_ only the 5% strongest connections would be shown). The output _graphs_ is a (voxels by voxels by states) matrix with the projected connectivity graphs. see function documentation for more details. For this, we need to have [OSL](https://ohba-analysis.github.io/osl-docs/) installed and on the path. 
 
 For a circle graph, we would do
 
-    graphs = makeConnectivityCircle(hmm,labels,centergraphs,scalegraphs,partialcorr,threshold)
+    graphs = makeConnectivityCircle(hmm,k,labels,centergraphs,scalegraphs,partialcorr,threshold)
 
-where _labels_ would contain the name of the regions, in a cell of strings. The output _graphs_ is a (regions by regions by states) matrix with the connectivity graphs.
+where _labels_ would contain the name of the regions, in a cell of strings, and _k_ is as before. The output _graphs_ is a (regions by regions by states) matrix with the connectivity graphs.
 
 As mentioned, these functions are used to map either instantaneous activity or connectivity into brain space. In the case of MEG or EEG (when ran in source space), this information is normally a function of frequency. The following functions are made to create maps and graphs that are analogous to the above but using the frequency information, _sp_fit_, as estimated from _hmmspectramar()_, _hmmspectramar()_, _spectbands()_ or _spectdecompose()_ (see above for details about those):
 
-    maps = makeSpectralMap(sp_fit,freqindex,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
-    graphs = makeSpectralGraph(sp_fit,freqindex,type,parcellationfile,maskfile,centergraphs,scalegraphs,threshold,outputfile)
-    graphs = makeSpectralConnectivityCircle(sp_fit,freqindex,type,labels,centergraphs,scalegraphs,threshold)
+    maps = makeSpectralMap(sp_fit,k,freqindex,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
+    graphs = makeSpectralGraph(sp_fit,k,freqindex,type,parcellationfile,maskfile,centergraphs,scalegraphs,threshold,outputfile)
+    graphs = makeSpectralConnectivityCircle(sp_fit,k,freqindex,type,labels,centergraphs,scalegraphs,threshold)
 
 In all these functions, _freqindex_ tells which frequency bin or band to plot: it can be an index (e.g. band 2, or frequency bin 10) or a range to sum across (e.g. 1:10). In the connectivity functions, _type_ refers to the spectral estimate to use: 1 for coherence, 2 for partial coherence. 
 
@@ -457,7 +457,7 @@ Once we have run the inference process on the entire data, we have state time co
 
 Assuming that the data for a given subject is stored in _{X_subj,T_subj}_ and that we have the state time courses for this subject in Gamma_subj, we would do
 
-    [hmm_subj,Gamma_subj,vpath_subj]  = hmmdual(data_subj,T_subj,hmm);
+    [hmm_subj,Gamma_subj,vpath_subj] = hmmdual(data_subj,T_subj,hmm);
 
 With the structure _hmm_subj_, we can estimate subject-specific spectral information exactly as detailed above.
 
