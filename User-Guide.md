@@ -422,25 +422,33 @@ is the chosen one.
 ***
 ### <a name="brainmaps"></a> Generating state brain maps
 
-The toolbox contains functions to depict the HMM states in brain space in terms of both amount of connectivity or connectivity. First, we will assume that the states are estimated as Gaussian distributions (as we normally do in fMRI). Later on, we provide some details on how to generate brain maps in M/EEG source space. 
+The toolbox contains functions to depict the HMM states in brain space in terms of both amount of connectivity or connectivity. First, we will assume that the states are estimated as Gaussian distributions (as we normally do in fMRI, or when running the HMM on MEG power time series). After, some details are provided on how to generate brain maps in M/EEG source space using frequency information. 
 
 To generate brain activity maps, we can either project the states' activity into NIFTI format (volumetric space) or CIFTI format (surface space); which one of the two options to use will depend on the original space of the data. In either case, the HMM should have been trained using the mean parameter (_options.zeromean=0_); if not, the channel variance will be used instead. To generate the maps, we would use: 
  
     maps = makeMap(hmm,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
 
-If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified, then it should contain the route to the HCP Workbench; then the maps will be projected to surface space (CIFTI) also. If _parcellationfile_ is a CIFTI file, then the HMM states will be made into CIFTI files only. In this case, _wbdir_ must be specified, and _maskfile_ can be left empty. See the within-file function documentation for more details about the different options. 
+If _parcellationfile_ (which contains the original parcellation or ICA decomposition) is a NIFTI file, then also a maskfile needs to be specified, and [OSL](https://ohba-analysis.github.io/osl-docs/) needs to be installed an in the path. If _wbdir_ is specified, then it should contain the route to the HCP Workbench; then the maps will be projected to surface space (CIFTI) also. If _parcellationfile_ is a CIFTI file, then the HMM states will be made into CIFTI files only. In this case, _wbdir_ must be specified, and _maskfile_ can be left empty. The output of the function, _maps_, is a (voxels by states) matrix with the projected maps. See the within-file function documentation for more details about the different options. 
 
 About connectivity, there are two ways to plot the states: as a glass connectivity brain, or as a circle graph (with nodes/regions placed on the circumference and coloured lines indicating the connections). For a glass connectivity brain map, we would use
 
-    graphs = makeBrainGraph(hmm,parcellationfile,maskfile,centergraphs,scalegraphs,partialcorr,threshold,outputfile)
+    graphs = makeGraph(hmm,parcellationfile,maskfile,centergraphs,scalegraphs,partialcorr,threshold,outputfile)
 
-where _partialcorr_ would be use to base the plots on partial (directed) correlations, and _threshold_ would be used to only display the strongest connections (for example, _threshold=0.95_ only the 5% strongest connections would be shown); see function documentation for more details. For this, we need to have [OSL](https://ohba-analysis.github.io/osl-docs/) installed and on the path. 
+where _partialcorr_ would be use to base the plots on partial (directed) correlations, and _threshold_ would be used to only display the strongest connections (for example, _threshold=0.95_ only the 5% strongest connections would be shown). The output _graphs_ is a (voxels by voxels by states) matrix with the projected connectivity graphs. see function documentation for more details. For this, we need to have [OSL](https://ohba-analysis.github.io/osl-docs/) installed and on the path. 
 
 For a circle graph, we would do
 
-    graph = makeConnectivityCircle(hmm,labels,centergraphs,scalegraphs,partialcorr,threshold)
+    graphs = makeConnectivityCircle(hmm,labels,centergraphs,scalegraphs,partialcorr,threshold)
 
-where _labels_ would contain the name of the regions, in a cell of strings. 
+where _labels_ would contain the name of the regions, in a cell of strings. The output _graphs_ is a (regions by regions by states) matrix with the connectivity graphs.
+
+As mentioned, these functions are used to map either instantaneous activity or connectivity into brain space. In the case of MEG or EEG (when ran in source space), this information is normally a function of frequency. The following functions are made to create maps and graphs that are analogous to the above but using the frequency information, _sp_fit_, as estimated from _hmmspectramar()_, _hmmspectramar()_, _spectbands()_ or _spectdecompose()_ (see above for details about those):
+
+    maps = makeSpectralMap(sp_fit,freqindex,parcellationfile,maskfile,centermaps,scalemaps,outputfile,wbdir)
+    graphs = makeSpectralGraph(sp_fit,freqindex,type,parcellationfile,maskfile,centergraphs,scalegraphs,threshold,outputfile)
+    graphs = makeSpectralConnectivityCircle(sp_fit,freqindex,type,labels,centergraphs,scalegraphs,threshold)
+
+In all these functions, _freqindex_ tells which frequency bin or band to plot: it can be an index (e.g. band 2, or frequency bin 10) or a range to sum across (e.g. 1:10). In the connectivity functions, _type_ refers to the spectral estimate to use: 1 for coherence, 2 for partial coherence. 
 
 ***
 ### <a name="dual"></a> Finding subject-specific states
