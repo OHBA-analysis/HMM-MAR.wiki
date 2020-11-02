@@ -452,6 +452,9 @@ In all these functions, _freqindex_ tells which frequency bin or band to plot: i
 
 As a support for this functions, two utilities are provided: _parc_gii2dtseries()_ which maps from func.gii to dtseries.nii, so that the parcellation can be used for example by _makeMap()_; and _parc_surf2vol()_ to convert a parcellation from surface (CIFTI) into volumetric space (NIFTI). 
 
+    parc_surf2vol(input,surface,volume_space,output,wbdir)
+    parc_gii2dtseries(input,output,wbdir)
+
 ***
 ### <a name="dual"></a> Finding subject-specific states
 
