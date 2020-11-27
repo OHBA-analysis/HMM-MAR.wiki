@@ -195,6 +195,17 @@ Each element of the _state_ field contains the information of one state in a str
 
 For more information about the Bayesian hierarchy, please refer to [(Vidaurre et al., 2016)](http://www.sciencedirect.com/science/article/pii/S1053811915010691).
 
+#### State time courses 
+
+The second argument _Gamma_ is a matrix (time points by states), with the probabilities for each state to be active at each time point.
+Note that the number of time points of _Gamma_ will not coincide with the number of time points in the data when: (i) we use a MAR/TUDA model, (ii) when we use a TDE model (see below), or when we downsample the data using _options.downsample_. In order to put _Gamma_ in the same dimensions of the data, we can use: 
+
+    Gamma = padGamma (Gamma,T,options);
+
+The third argument _Xi_ is the probability of having states _k1_ and _k2_ in subsequent time points. For large data sets, this can be quite large, so it can be left unassigned.
+
+The fourth argument _vp_ is the Viterbi path (Vidaurre et al., 2016). 
+
 ***
 ### <a name="preproc"></a> Preprocessing 
 
