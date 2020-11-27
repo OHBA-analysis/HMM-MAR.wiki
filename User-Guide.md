@@ -166,9 +166,15 @@ Note that _data_ and _T_ must be either both on cell format or both in matrix/ve
 
 ### <a name="struct"></a> Format of the outputs
 
-In the current version of the toolbox, the observation model can be Gaussian (if _options.order=0_), a MAR model (if _options.order>0_), or a TUDA model (see below). If the states are modelled as Gaussian distributions, the states are described by mean (_hmm.state(k).W.Mu\_W_ for state _k_) and covariance, which expected value can be retrieved by using _getFuncConn(hmm,k)_. Note that both mean and covariance are themselves distributed as Gaussian and Wishart, respectively; the parameters of these distributions can be found in _hmm.state(k).W_ and _hmm.state(k).Omega_. If the states are modelled as MAR or TUDA, the states are described by the MAR/TUDA coefficients in _hmm.state(k).W.Mu\_W_ and covariance matrix of the MAR/TUDA error, which can also be retrieved by using _getFuncConn(hmm,k)_. Depending on the specified model options, one of these two elements might be missing (for instance, if the model is Gaussian and the mean was not modelled, then _hmm.state(k).W.Mu\_W_ is empty).
+#### Struct _hmm_
 
-The HMM-MAR structure _hmm_ has the following fields: 
+In the current version of the toolbox, the observation model can be Gaussian (if _options.order=0_), a MAR model (if _options.order>0_), or a TUDA model (see below). 
+
+If the states are modelled as Gaussian distributions, the states are described by mean (_hmm.state(k).W.Mu\_W_ for state _k_) and covariance, which expected value can be retrieved by using _getFuncConn(hmm,k)_. Note that both mean and covariance are themselves distributed as Gaussian and Wishart, respectively; the parameters of these distributions can be found in _hmm.state(k).W_ and _hmm.state(k).Omega_. 
+
+If the states are modelled as MAR or TUDA, the states are described by the MAR/TUDA coefficients in _hmm.state(k).W.Mu\_W_ and covariance matrix of the MAR/TUDA error, which can also be retrieved by using _getFuncConn(hmm,k)_. Depending on the specified model options, one of these two elements might be missing (for instance, if the model is Gaussian and the mean was not modelled, then _hmm.state(k).W.Mu\_W_ is empty).
+
+More in detail, the HMM-MAR structure _hmm_ has the following fields: 
 
 * **_state_**: a struct array with the posterior and prior distributions of each state (see below).
 * **_K_**: the number of inferred states (note that this number can be lower than the specified _K_, because some states were dropped).
