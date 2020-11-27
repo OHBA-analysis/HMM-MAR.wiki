@@ -8,7 +8,7 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Format of the inputs](#inputs)
 
-  - [Structure of the HMM-MAR object](#struct)
+  - [Format of the outputs](#struct)
 
   - [Preprocessing](#preproc)
 
@@ -164,9 +164,9 @@ Note that _data_ and _T_ must be either both on cell format or both in matrix/ve
 
 ***
 
-### <a name="struct"></a> Structure of the HMM-MAR object
+### <a name="struct"></a> Format of the outputs
 
-The states are described by (i) the distribution of the MAR autoregressive coefficients (and mean if modelled), which expected value for state _k_ is provided in _hmm.state(k).W.Mu\_W_, and (ii) the covariance matrix of the error, which expected value can be obtained by using _getFuncConn(hmm,k)_. Depending on the specified model options, one of these two elements might be missing (for instance, if the model is Gaussian and the mean was not modelled, then _hmm.state(k).W.Mu\_W_ is empty).
+In the current version of the toolbox, the observation model can be Gaussian (if _options.order=0_), a MAR model (if _options.order>0_), or a TUDA model (see below). If the states are modelled as Gaussian distributions, the states are described by mean (_hmm.state(k).W.Mu\_W_ for state _k_) and covariance, which expected value can be retrieved by using _getFuncConn(hmm,k)_. Note that both mean and covariance are themselves distributed as Gaussian and Wishart, respectively; the parameters of these distributions can be found in _hmm.state(k).W_ and _hmm.state(k).Omega_. If the states are modelled as MAR or TUDA, the states are described by the MAR/TUDA coefficients in _hmm.state(k).W.Mu\_W_ and covariance matrix of the MAR/TUDA error, which can also be retrieved by using _getFuncConn(hmm,k)_. Depending on the specified model options, one of these two elements might be missing (for instance, if the model is Gaussian and the mean was not modelled, then _hmm.state(k).W.Mu\_W_ is empty).
 
 The HMM-MAR structure _hmm_ has the following fields: 
 
@@ -182,8 +182,8 @@ The HMM-MAR structure _hmm_ has the following fields:
 
 Each element of the _state_ field contains the information of one state in a struct with fields:
 
-* **_W_**: the Gaussian-distributed MAR autoregressive coefficients containing fields _Mu\_W_ and _S\_W_ with, respectively, the mean and the covariance matrix of the MAR coefficients - not to be confused with the covariance matrix of the error, which is modelled in _Omega_. _Mu\_W_ is (no. of channels by no. of lags  X  number of channels), with an additional row -the first- if the mean is being modelled. If the covariance matrix is "full" or "uniquefull", _S\_W_ is (no. of channels^2 by no. of lags  X  no. of channels^2 by no. of lags), otherwise it is (no. of channels by no. of lags  X  no. of channels by no. of lags  X  no. of channels).
-* **_Omega_**: the parameters of the distribution of the covariance matrix that models the error, if this is modelled statewise. If the covariance matrix is "full", then it corresponds to a Wishart distribution, with parameters _Gam\_rate_, which is (no. of channels by no. of channels), and _Gam\_shape_, which is a scalar. If the covariance matrix is "diag", then it corresponds to a Gamma distribution (one per channel), with parameters _Gam\_rate_, which is (1 by no. of channels), and _Gam\_shape_, which is a scalar. 
+* **_W_**: either the mean if this is a Gaussian distribution or the Gaussian-distributed MAR/TUDA coefficients. It contains fields _Mu\_W_ and _S\_W_ with, respectively, the mean and the covariance matrix of the MAR coefficients - not to be confused with the covariance matrix of the error, which is modelled in _Omega_. _Mu\_W_ is (no. of channels by no. of lags  X  number of channels), with an additional row -the first- if the mean is being modelled. If the covariance matrix is "full" or "uniquefull", _S\_W_ is (no. of channels^2 by no. of lags  X  no. of channels^2 by no. of lags), otherwise it is (no. of channels by no. of lags  X  no. of channels by no. of lags  X  no. of channels).
+* **_Omega_**: the parameters of the distribution of the covariance matrix that models the error or the covariance if this is a Gaussian distribution, and if this is modelled statewise. If the covariance matrix is "full", then it corresponds to a Wishart distribution, with parameters _Gam\_rate_, which is (no. of channels by no. of channels), and _Gam\_shape_, which is a scalar. If the covariance matrix is "diag", then it corresponds to a Gamma distribution (one per channel), with parameters _Gam\_rate_, which is (1 by no. of channels), and _Gam\_shape_, which is a scalar. 
 * **_alpha_**: the parameters of the Gamma prior distribution on the lags (time domain), with fields _Gam\_rate_, which is a (1 by no. of lags) vector, and _Gam\_shape_, which is a scalar.
 * **_sigma_**: the parameters of the Gamma prior distribution on the channels (space domain), with fields _Gam\_rate_, which is a (no. of channels by no. of channels) vector, and _Gam\_shape_, which is a scalar.
 
