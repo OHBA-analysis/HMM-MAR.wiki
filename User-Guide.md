@@ -143,6 +143,7 @@ The structure _options_ has, or can have, the following fields:
 * **_decodeGamma_**: if 1, the Viterbi algorithm will be run at the end of the traning to provide the Viterbi path in the output argument _vpath_ (default to 1). 
 * **_useParallel_**: if 1, it uses the Matlab parallel computation engine; set 0 for architectures that are incompatible with parallel computing (default to 1). 
 * **_DirStats_**: if supplied with a directory name, information about the computation time of the run will be saved therein.  
+* **_plotGamma_**: use it display graphical progress during training. If 1, it shows a piece of the state courses; if 2, it shows a matrix representation of the state time courses and the across-trial average (default to 0, which does not show anything). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
 ***
