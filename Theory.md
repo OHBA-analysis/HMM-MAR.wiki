@@ -5,7 +5,7 @@ HMM-MAR produces a probabilistic segmentation of multichannel data into states o
 - The [time-delay embedded HMM](https://www.nature.com/articles/s41467-018-05316-z), where each state can be interpreted as a truncated Gaussian process. 
 - A [decoding model](https://academic.oup.com/cercor/article/29/2/863/5232535?login=true), where each state is a decoding model relating brain data and stimulus or action. 
 
-This section, however, places some emphasis on the MAR, because the other models can be considered specific cases of the MAR (e.g. the Gaussian model is a MAR with autoregressive order equal to zero). A general reference can be found in [(Vidaurre et al., 2017a)](http://www.sciencedirect.com/science/article/pii/S1053811917305487). To go straight to the practicalities (including ideas of what to do with the HMM results) visit the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
+This section, however, places some emphasis on the MAR, because the other models can be considered specific cases of the MAR (e.g. the Gaussian model is a MAR with autoregressive order equal to zero). A general reference containing also details on the inference can be found in [(Vidaurre et al., 2018)](http://www.sciencedirect.com/science/article/pii/S1053811917305487). To go straight to the practicalities (including ideas of what to do with the HMM results) visit the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
 
 Contents of this page: 
 
