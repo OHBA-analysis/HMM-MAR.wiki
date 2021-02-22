@@ -92,10 +92,10 @@ The toolbox does not have any external dependency, except for SPM if one intends
 The toolbox offer different possibilities (i.e. different families of probability distributions) to model the states.  Which one to use will depend on the data modality and other characteristics of the data, as well as the on research question. In brief, the different possibilities and the basic parameters used to set up these are
 
 
-- In the [multivariate autoregressive model](http://www.sciencedirect.com/science/article/pii/S1053811915010691) each state is a linear dynamical system, where time point _t_ is expressed as a linear combination of the previous times points. This is set through **_options.order_**, indicating how many time points one goes back to predict the time point at _t_. 
+- In the [multivariate autoregressive model](http://www.sciencedirect.com/science/article/pii/S1053811915010691) each state is a linear dynamical system, where time point _t_ is expressed as a linear combination of the previous times points. This is set through _options.order_, indicating how many time points one goes back to predict the time point at _t_. 
 - In the [Gaussian model](http://www.pnas.org/content/114/48/12827), each state is a multivariate normal distribution with mean and covariance (or one of the two). The key parameter here are _options.zeromean_ and _options.covtype_, which will determine whether the mean is modelled as state-specific, whether the covariance is modelled as state-specific, as well as the form of the covariance (diagonal or full matrix). 
 - In the [time-delay embedded HMM](https://www.nature.com/articles/s41467-018-05316-z), each state can be interpreted as a truncated Gaussian process. Here, the key parameters are _options.embeddedlags_ and _options.pca_; see below for details.  
-- In [TUDA](https://academic.oup.com/cercor/article/29/2/863/5232535?login=true), each state is a decoding model relating brain data and stimulus or action. To use this option, a different function, _tudatrain_, is used altogether; see below for details. 
+- In [TUDA](https://academic.oup.com/cercor/article/29/2/863/5232535?login=true), each state is a decoding model relating brain data and stimulus or action. To use this, a different function (_tudatrain_) is used altogether and does not require a specific option; see below for details. 
 
 The next section lists all parameters. 
 
