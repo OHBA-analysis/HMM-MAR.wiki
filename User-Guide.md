@@ -4,7 +4,9 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Installation](#installation)
 
-  - [HMM-MAR model estimation](#estimation)
+  - [Types of HMMs](#types)
+
+  - [HMM estimation](#estimation)
 
   - [Format of the inputs](#inputs)
 
@@ -82,9 +84,16 @@ The toolbox does not have any external dependency, except for SPM if one intends
 
     addpath(genpath('my_HMM-MAR_directory'))
 
+
 ***
 
-### <a name="estimation"></a> HMM-MAR model estimation
+### <a name="types"></a> Types of HMMs
+
+
+
+***
+
+### <a name="estimation"></a> HMM estimation
 
 The estimation of the HMM-MAR model is done through the function _hmmmar()_. 
 Further details about the format of the inputs is provided in the next section. 
