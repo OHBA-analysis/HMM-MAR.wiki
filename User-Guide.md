@@ -70,7 +70,9 @@ In particular, we found that using a Gaussian observation model (i.e. set the MA
 
 In EEG/MEG/intracraneal data, it again depends on the question. If one is aiming to model the evoked response given certain task, the Gaussian model with a unique covariance matrix might be the simplest option. If we are interested in changes in the spectra in a specific set of regions, the MAR (order higher than zero and preferably an odd number) is recommended, preferably with no state-wise modelling of the mean (**_options.zeromean=1_**). It is suggested to start with an order not very high to avoid overfitting, and then increase it if needed. The MAR tends to overfit nevertheless when applied on a large number of regions (e.g. MEG/EEG whole brain). In order to model whole brain M/EEG data, the time-delay embedded model (TDE-HMM), presented in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607), is a more useful approach. This is briefly explained in the section [Time-delay embedded HMM](#embedded).
 
-If one is interested in investigating states of brain activity that are specific to a given stimulus or behaviour (where a state is where and how the stimulus is represented in the brain), then the Temporally Unconstrained Decoding Analysis (TUDA) approach is recommended [(Vidaurre et al., 2018)](https://www.biorxiv.org/content/early/2018/02/06/260943). This is explained in the section [Temporal unconstrained decoding analysis](#tuda)
+If one is interested in investigating states of brain activity that are specific to a given stimulus or behaviour (where a state is where and how the stimulus is represented in the brain), then the Temporally Unconstrained Decoding Analysis (TUDA) approach is recommended [(Vidaurre et al., 2018)](https://www.biorxiv.org/content/early/2018/02/06/260943). This is explained in the section [Temporal unconstrained decoding analysis](#tuda).
+
+Alternatively to the HMM, the model can be set up to be a mixture of distributions (e.g. of Gaussian distributions, or of decoders), so that we dispense with the temporal structure of the data. 
 
 Another consideration somewhat related to the choice of model and the data modality is the use of bandpass filtering. When using the MAR as an observation model (i.e. MAR order higher than zero), one must bear in mind that too aggressive bandpass filtering can quite strongly interact with the estimation of the MAR parameters. That can not only heavily interfere the estimation of the spectra (when computed using the MAR parameters - see below), but can also affect with the HMM inference. As a general rule of thumb, whenever bandpass filtering is a necessity, we might consider to downsample the data such that the sampling frequency is not much more than double the frequency cutoff. For example, if we bandpass filter our data to be between 0.1 and 50Hz, it is advised not to have a sampling frequency higher than 100Hz. Some basic preprocessing tools are provided as part of the toolbox (see below). 
 
@@ -128,6 +130,7 @@ Output arguments
 The structure _options_ has, or can have, the following fields: 
 
 * **_K_**: maximum number of HMM states (mandatory, with no default).
+* **_id_mixture_**: if false, the model will be a mixture of distributions instead of an HMM, ignoring the temporal structure of the data (default to false). 
 * **_Fs_**: Sampling frequency (default to 1). 
 * **_order_**: maximum order of the MAR model; if zero, an HMM with Gaussian observations is trained (mandatory, with no default).
 * **_timelag_**: the lapse between lags; for example, _timelag==2_ skips one sample for each sample that is taken, _time_lag=3_ skips 2, etc (default to 1). 
