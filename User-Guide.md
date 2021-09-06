@@ -38,7 +38,10 @@ This page contains the manual of how to use the toolbox, divided in sections:
 
   - [Temporal unconstrained decoding analysis](#tuda)
 
+  - [Time-varying PCA models](#tvpca)
+
   - [Leading Eigenvector Dynamics Analysis](#leida)
+
 
 - [Advanced topics](#advanced)
 
@@ -513,7 +516,7 @@ Importantly, the data should have been standardised beforehand, using the entire
 
 ## <a name="varieties"></a> Other model varieties
 
-The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Leading Eigenvector Analysis (LEidA), and Temporally Unconstrained Decoding Analysis (TUDA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
+The basic state distribution is the Gaussian model, of which the MAR model can be considered an extension. Next, we describe some additional state distributions: the Time-Delay Embedded HMM (TDE-HMM), Temporally Unconstrained Decoding Analysis (TUDA), time-varying PCA, and Leading Eigenvector Analysis (LEidA). Some basic intuition about when to use what is given in the [General Guidelines](#guide) above
 
 ***
 ### <a name="embedded"> Time-delay embedded HMM </a>
@@ -574,6 +577,16 @@ The output arguments are:
 * **_vpath_**: a (no. of time points X 1) vector with the most likely sequence of states (referred to as Viterbi path). 
 
 Importantly, each state corresponds to a standard Bayesian regression model. That is, the response is treated as a continuous variable (i.e. the noise is assumed to be Gaussian-distributed). In practice, this means that the model is not optimally suited to decode a categorical variable. Exceptionally, given the correspondence between linear regression and linear discriminant analyses, a binary variable (e.g. a stimulus with two possible values) can be codified using -1 and +1 and used normally. If the stimulus is categorical and has more than two values, then the best option (currently) is to codify it using dummy variables; that is, using a (time by no. of categories) or (no. of trials by categories) matrix where we set to 1 to indicate if a time point or trial belongs to a category and 0 otherwise. The implementation of a logistic regression observational model in order to deal more naturally with categorical data is work in progress at the moment. 
+
+***
+### <a name="tvpca"> Time-varying PCA models </a>
+
+When faced with high-dimensional data (eg fMRI data parcellated over many parcels, or high-density EEG data in sensor space), a typical approach would be to apply PCA on the data and then use the HMM on PCA space — which we would do here with the _options.pca_ parameter. However, whenever the data covariance is very stationary this approach might be suboptimal; furthermore, as explained in [Vidaurre (2017)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008580), even if the data covariance is stationary, this approach can bias the results in non trivial ways. An alternative is to have a HMM where the observation model itself is a probabilistic PCA model, which not only effects dimensionality reduction but also encodes a pattern of functional connectivity (simply because PCA is based on the data covariance), therefore doing both things in one single step. To use HMM-PCA
+
+* **_options.lowrank=p_**
+
+where _p_ would indicate the number of PCA component with the observation model. This option is not compatible with _options.pca_.
+Note that the HMM-PCA model does not model the mean, as a standard Gaussian would do. Therefore, it only appropriate to model changes in covariance (more specifically, any change in amplitude would be absorbed into the covariance) 
 
 ***
 ### <a name="leida"> Leading Eigenvector Dynamics Analysis </a>
