@@ -4,8 +4,9 @@ HMM-MAR produces a probabilistic segmentation of multichannel data into states o
 - The [Gaussian model](http://www.pnas.org/content/114/48/12827), with state-specific mean and covariance, or with state-specific mean, or with state-specific covariance. The covariance itself can be diagonal or a full matrix.
 - The [time-delay embedded HMM](https://www.nature.com/articles/s41467-018-05316-z), where each state can be interpreted as a truncated Gaussian process. 
 - A [decoding model](https://academic.oup.com/cercor/article/29/2/863/5232535?login=true), where each state is a decoding model relating brain data and stimulus or action. 
+- a [PCA model](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008580), where each state is a PCA projection, simultaneously encoding a time-varying functional-connectivity pattern and a time-varying dimensionality reduction. 
 
-This section, however, places some emphasis on the MAR, because the other models can be considered specific cases of the MAR (e.g. the Gaussian model is a MAR with autoregressive order equal to zero). A general reference containing also details on the inference can be found in [(Vidaurre et al., 2018)](http://www.sciencedirect.com/science/article/pii/S1053811917305487). To go straight to the practicalities (including ideas of what to do with the HMM results) visit the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
+This section, however, places some emphasis on the MAR, because the other models (except the PCA model) can be considered specific cases of the MAR (e.g. the Gaussian model is a MAR with autoregressive order equal to zero). A general reference containing also details on the inference can be found in [(Vidaurre et al., 2018)](http://www.sciencedirect.com/science/article/pii/S1053811917305487). To go straight to the practicalities (including ideas of what to do with the HMM results) visit the [User Guide](https://github.com/OHBA-analysis/HMM-MAR/wiki/User-Guide).
 
 Contents of this page: 
 
