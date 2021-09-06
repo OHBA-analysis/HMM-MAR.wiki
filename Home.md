@@ -13,7 +13,7 @@ The toolbox comprises a number of additional features:
 * Semi-supervised prediction of events.
 * Extension to the classical inference to work with very big data sets. 
 * Routines for cross-validation and model selection.
-* Simulation of data from an HMM-MAR model. 
+* Simulation of data. 
 * Sign disambiguation for source reconstructed M/EEG data.
 
 HMM-MAR is experimental software. It is IMPORTANT to use the latest version, as we do continuous maintenance of the code. The toolbox has no dependencies and only requires Matlab, unless:
