@@ -629,7 +629,7 @@ Input arguments
 * **_Y_**: Design matrix, which can be (no. subjects by conditions) if testing is at the group level or (no. trials by conditions) if testing is at the subject level.
 * **_options_**: Permutation testing options.
 * **_hmm_**: the HMM structure obtained from _hmmmar()_.
-* **_Xi_**: joint probability of past and future states conditioned on data (optional and only used if options.testP==true), as obtained from _hmmmar()_.
+* **_Xi_**: joint probability of past and future states conditioned on data (optional and only used if options.testP==true), as obtained from _hmmmar()_. If unspecified, it will be approximated. 
 
 The structure options has, or can have, the following fields:
 
@@ -645,7 +645,7 @@ The output argument, _tests_, is a struct with either of the following fields:
 * **_subjectlevel_**: subject-level tests, with fields containing p-values for the different measures: _p_fractional_occupancy_ (no. states by no. subjects), _p_switching_rate_  (1 by no. subjects) and _p_transProbMat_ (no. states by no. states by no. subjects).
 * **_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1), _p_switching_rate_ (one p-value) and _p_transProbMat_ (no. states by no. states).
 
-Additionally, the fractional occupancy is also tested across states using the NPC algorithm [Vidaurre et al. (2019)](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.24442), giving combined p-values _grouplevel.p_aggr_fractional_occupancy_ (one value) or 
+Additionally, the fractional occupancy is also tested across states using the NPC algorithm [Vidaurre et al. (2019)](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.24442), giving (across states) combined p-values _grouplevel.p_aggr_fractional_occupancy_ (one value) or 
 _subjectlevel.p_aggr_fractional_occupancy_ (one value per subject). 
 
 On the other hand, the function _hmmtest_epoched()_ will do regression-based permutation testing for each time point within the trial. In this case, the function expects a paradigm where all the trials (or elements of _T_) have the same length.  
