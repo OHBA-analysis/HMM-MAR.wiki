@@ -285,7 +285,7 @@ The HMM inference provides the state time courses (_Gamma_) indicating the proba
 
 - The state **interval times**. The function _ getStateIntervalTimes_ returns, per subject/session/trial, a vector of interval times per state, containing the number of time points between visits. The interval times, the life times, the fractional occupancies and the switching rates are sometimes referred to collectively as the "chronnectome". 
 
-- The **maximum fractional occupancy**, used to measure whether the HMM is effectively capturing the dynamics on the data. The function _getMaxFractionalOccupancy_ finds the maximum fractional occupancy for each subject/trial. This is a useful statistic to diagnose whether the HMM solution is "mixing well" or states are assigned to describe entire subjects (in which case the HMM is doing a poor job in finding the data dynamics).
+- The **maximum fractional occupancy**, used to measure whether the HMM is effectively capturing the dynamics on the data. The function _getMaxFractionalOccupancy_ finds the maximum fractional occupancy for each subject/trial. This is a useful statistic to diagnose whether the HMM solution is "mixing well" or states are assigned to describe entire subjects (in which case the HMM is doing a poor job in finding the data dynamics). See this [reference](https://www.biorxiv.org/content/10.1101/2021.07.28.454017v1.abstract) for more information about this criterion. 
 
 - The **onset time** of the states for each session. The function _getStateOnsets_ provides a vector per session and state of when specifically the state becomes active. That can be used to relate to task information. 
 
@@ -615,34 +615,38 @@ We next introduce some advanced topics. These basically are some specific option
 ### <a name="testing"></a> Statistical testing
 
 
-There is two ways of using statistical testing implemented in the toolbox. In the first one, we have some trials or subjects that pertain to one condition, and some other trials or subjects that pertain to another conditions. We would here be interested on how these two groups differ. This is done with the _hmmtest()_ function. In the second one, we want to see how the state activations is modulated by some stimulus or decision. In this case, we perform statistical testing for each time point in the trial (across trials). This is done with the function _hmmtest_epoched()_.
+There are two ways of using statistical testing implemented in the toolbox. In the first one, we have trials or subjects distributed across a number of conditions, and we would like to test whether or not there are differences across conditions. This is done with the _hmmtest()_ function. In the second one, we want to see how the state activations is modulated by some stimulus or decision. In this case, we perform statistical testing for each time point in the trial (across trials). This is done with the function _hmmtest_epoched()_.
 
-More specifically, assuming the data is divided into different conditions (e.g. a block-design task), the function _hmmtest()_ runs GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies and switching rate between the conditions across trials or subjects. The function receives a (no. trials by no. conditions) design matrix Y. Tests are done at the subject and/or at the group level. In either case, permutations are done at the subject level, and the statistic used to evaluate the surrogates and unpermuted data is the squared error. 
+More specifically, assuming the data is divided into different conditions (e.g. a block-design task), the function _hmmtest()_ runs GLM-based permutation testing in order to see if there is any difference in terms of fractional occupancies, switching rates and (optionally) transition probability matrices between the conditions across trials or subjects. The function receives a (no. trials by no. conditions) or (no. subjects by no. conditions) design matrix Y. Tests are done at the subject or at the group level, and, in the group level case, the tests can be paired or unpaired. The statistic used to evaluate the surrogates and unpermuted data is the squared error. Please note that tests are not corrected across multiple comparisons so that must be done manually. 
 
-    tests = hmmtest (Gamma,T,Tsubject,Y,options,hmm)
+    tests = hmmtest (Gamma,T,Tsubject,Y,options,hmm,Xi)
 
 Input arguments
 
 * **_Gamma_**: Inferred state time courses (from the _hmmmar()_ function).
 * **_T_**: Length of time series (no. trials by 1) in number of time points.
 * **_Tsubject_**: Length of time series per subject (no. subjects by 1); if empty it will be interpreted that there is only one subject.
-* **_Y_**: Design matrix.
+* **_Y_**: Design matrix, which can be (no. subjects by conditions) if testing is at the group level or (no. trials by conditions) if testing is at the subject level.
 * **_options_**: Permutation testing options.
 * **_hmm_**: the HMM structure obtained from _hmmmar()_.
+* **_Xi_**: joint probability of past and future states conditioned on data (optional and only used if options.testP==true), as obtained from _hmmmar()_.
 
 The structure options has, or can have, the following fields:
 
 * **_Nperm_**: Number of permutations (default 1000)
-* **_subjectlevel_**: run subject-level tests? 
-* **_grouplevel_**: run group-level tests? 
+* **_subjectlevel_**: run subject-level tests? if 0, group-level testing will be run. If unspecified it will be guess based on the dimensions of _Y_.
 * **_confounds_**: (no. trials by no. confounds) matrix of confounds, which will be regressed out before permuting.
+* **_paired_**: paired tests? false by default (ie unpaired testing).
+* **_pairs_**: if paired testing, a vector indicating the pairs (eg [ 1 1 2 2 ... ]), with as many elements as subjects. 
+* **_testP_**: testing on the transition probability matrices? false by default.
 
-The output argument, _tests_, is a struct with fields
+The output argument, _tests_, is a struct with either of the following fields:
 
-* **_subjectlevel_**: subject-level tests, with fields containing p-values for the different measures: _p_fractional_occupancy_ (no. states by no. subjects) and _p_switching_rate_  (1 by no. subjects).
-* **_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1) and _p_switching_rate_ (one p-value).
+* **_subjectlevel_**: subject-level tests, with fields containing p-values for the different measures: _p_fractional_occupancy_ (no. states by no. subjects), _p_switching_rate_  (1 by no. subjects) and _p_transProbMat_ (no. states by no. states by no. subjects).
+* **_grouplevel_**: group-level tests, with fields: _p_fractional_occupancy_ (no. states by 1), _p_switching_rate_ (one p-value) and _p_transProbMat_ (no. states by no. states).
 
-Either _.subjectlevel_ or _.grouplevel_ will be structs with empty fields if the corresponding level of testing is not run. 
+Additionally, the fractional occupancy is also tested across states using the NPC algorithm [Vidaurre et al. (2019)](https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.24442), giving combined p-values _grouplevel.p_aggr_fractional_occupancy_ (one value) or 
+_subjectlevel.p_aggr_fractional_occupancy_ (one value per subject). 
 
 On the other hand, the function _hmmtest_epoched()_ will do regression-based permutation testing for each time point within the trial. In this case, the function expects a paradigm where all the trials (or elements of _T_) have the same length.  
 
