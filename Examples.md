@@ -20,6 +20,7 @@ Creating a HMM-MAR structure, with Gaussian observations (order equal to 0):
     hmmtrue.train.covtype = 'full';
     hmmtrue.train.zeromean = 0;
     hmmtrue.train.order = 0;
+    hmmtrue.train.lowrank = 0;
 
     r0 = randn(ndim); % common factor
     for k = 1:K
