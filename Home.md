@@ -68,5 +68,5 @@ An HMM-based model to find dynamic decoding models, where the states define how,
 
 > Diego Vidaurre, Nicholas Myers, Mark Stokes, Anna C Nobre and Mark W. Woolrich (2018). [Temporally unconstrained decoding reveals consistent but time-varying stages of stimulus processing](https://academic.oup.com/cercor/article/29/2/863/5232535). **Cerebral Cortex**.
 
-And an extension of this which provides interpretable spatial and temporal maps of activity on single trials:
+And an extension of this which provides interpretable spatial and temporal maps of activity on single trials, whilst also supporting temporally unconstrained decoding:
 > Cameron Higgins, Diego Vidaurre, Nils Kolling, Yunzhe Liu, Tim Behrens and Mark Woolrich (2022). [Spatiotemporally resolved multivariate pattern analysis for M/EEG](http://doi.org/10.1002/hbm.25835). **Human Brain Mapping*

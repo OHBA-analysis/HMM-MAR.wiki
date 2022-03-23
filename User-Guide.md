@@ -75,7 +75,7 @@ In particular, we found that using a Gaussian observation model (i.e. set the MA
 
 In EEG/MEG/intracraneal data, it again depends on the question. If one is aiming to model the evoked response given certain task, the Gaussian model with a unique covariance matrix might be the simplest option. If we are interested in changes in the spectra in a specific set of regions, the MAR (order higher than zero and preferably an odd number) is recommended, preferably with no state-wise modelling of the mean (**_options.zeromean=1_**). It is suggested to start with an order not very high to avoid overfitting, and then increase it if needed. The MAR tends to overfit nevertheless when applied on a large number of regions (e.g. MEG/EEG whole brain). In order to model whole brain M/EEG data, the time-delay embedded model (TDE-HMM), presented in [Vidaurre et al. (2017c)](https://www.biorxiv.org/content/early/2017/06/16/150607), is a more useful approach. This is briefly explained in the section [Time-delay embedded HMM](#embedded).
 
-If one is interested in investigating states of brain activity that are specific to a given stimulus or behaviour (where a state is where and how the stimulus is represented in the brain), then the Temporally Unconstrained Decoding Analysis (TUDA) approach is recommended [(Vidaurre et al., 2018)](https://www.biorxiv.org/content/early/2018/02/06/260943). This is explained in the section [Temporal unconstrained decoding analysis](#tuda).
+If one is interested in investigating states of brain activity that are specific to a given stimulus or behaviour (where a state is where and how the stimulus is represented in the brain), then we recommend using [Supervised HMM models](#tuda), in which HMM states explicitly model the relationship between the brain activity and the stimulus.
 
 Alternatively to the HMM, the model can be set up to be a mixture of distributions (e.g. of Gaussian distributions, or of decoders), so that we dispense with the temporal structure of the data. 
 
@@ -102,7 +102,7 @@ The toolbox offer different possibilities (i.e. different families of probabilit
 - In the [multivariate autoregressive model](http://www.sciencedirect.com/science/article/pii/S1053811915010691) each state is a linear dynamical system, where time point _t_ is expressed as a linear combination of the previous times points. This is set through _options.order_, indicating how many time points one goes back to predict the time point at _t_. 
 - In the [Gaussian model](http://www.pnas.org/content/114/48/12827), each state is a multivariate normal distribution with mean and covariance (or one of the two). The key parameter here are _options.zeromean_ and _options.covtype_, which will determine whether the mean is modelled as state-specific, whether the covariance is modelled as state-specific, as well as the form of the covariance (diagonal or full matrix). 
 - In the [time-delay embedded HMM](https://www.nature.com/articles/s41467-018-05316-z), each state can be interpreted as a truncated Gaussian process. Here, the key parameters are _options.embeddedlags_ and _options.pca_; see below for details.  
-- In [TUDA](https://academic.oup.com/cercor/article/29/2/863/5232535?login=true), each state is a decoding model relating brain data and stimulus or action. To use this, a different function (_tudatrain_) is used altogether and does not require a specific option; see below for details. 
+- In [Supervised HMM Models](#tuda), each state is either an encoding or decoding model relating brain data and stimulus or action. To use this, a different function (_tudatrain_) is used altogether and does not require a specific option; see below for details. 
 - In [HMM-PCA](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1008580), each state is a PCA projection, simultaneously encoding a time-varying functional-connectivity pattern and a time-varying dimensionality reduction. 
 
 The next section lists all parameters. 
@@ -540,37 +540,42 @@ Intuitively, using a larger window (_options.embeddedlags_) will make the model 
 
 
 ***
-### <a name="tuda"> Temporal unconstrained decoding analysis </a>
+### <a name="tuda"> Supervised HMM Models </a>
 
-Temporal unconstrained decoding analysis, or TUDA, can be used to track trial-specific neural dynamics of stimulus processing and decision making with high temporal precision, addressing a major limitation of the traditional decoding approach: that it relies on consistent timing of these processes over trials. Here, unlike the standard HMM, each state is a decoding model, which predicts the stimulus as a function of brain activity, as described in [Vidaurre et al. (2019)](https://academic.oup.com/cercor/article/29/2/863/5232535). The main function to perform this analysis is invoked as 
+For experimental data where different stimuli are presented on different trials, supervised HMM models can be used where each state explicitly models the relationship between the brain activity and the stimulus design matrix. Supervised HMM models allow researchers to track trial-specific neural dynamics of stimulus processing and decision making with high temporal precision, addressing a major limitation of traditional analysis approaches: that they rely on consistent timing of these processes over trials. 
+
+Here, unlike the standard HMM, each state is either a decoding model, called TUDA (as in [Vidaurre et. al. (2019)](https://academic.oup.com/cercor/article/29/2/863/5232535)) or an encoding model, called STRM (as in [Higgins et. al. (2022)](http://doi.org/10.1002/hbm.25835)). In our more recent work, we show that the STRM model can achieve the same functions as decoding model HMMs, but with number of additional benefits. These include being more interpretable, achieving slightly higher classification accuracy and overcoming specific technical challenges in some experimental designs. For these reasons, we currently recommend users to use the STRM model formulation of the HMM as outlined in [Higgins et. al. (2022)](http://doi.org/10.1002/hbm.25835).
+
+For either of these analyses, the main function to perform this analysis is invoked as:
 
     [tuda,Gamma] = tudatrain (X,Y,T,options)
 
 The input arguments are:
 
-* **_X_**: The neural data, specified as a (time by regions) matrix. The other input formats are not yet implemented for TUDA. 
+* **_X_**: The neural data, specified as a (time by regions) matrix. The other input formats are not yet implemented for supervised HMMs. 
 * **_Y_**: The value of the stimulus or behavioural action to relate the brain activity to. It can either be a (time by features) matrix with the same number of time points as _X_, or a (trials by features) matrix with the same number of rows as trials are specified in _T_. See below about important considerations about the nature and format of the stimulus.
 * **_T_**: The length of each trial or segment.
-* **_options_**: a structure with the TUDA training options (see below for further specification).
+* **_options_**: a structure with the training options (see below for further specification).
 
 The output arguments are:
 
-* **_tuda_**: The TUDA model, which fields are analogous to those of an HMM model (for details about how to extract the state decoding parameters see below). 
+* **_tuda_**: The TUDA or STRM model, which fields are analogous to those of an HMM model (for details about how to extract the state decoding parameters see below). 
 * **_Gamma_**: A (no. of time points X no. of states) matrix containing the state time courses. 
 
 Many of the options that can be specified in the _options_ struct match those of the HMM explained above, although stochastic inference is not yet implemented for TUDA. Apart from the preprocessing options (go [here](#preproc) for details), the main options for TUDA (specified as fields in _options_) are: 
 
-* **_K_**: maximum number of TUDA states (mandatory, with no default).
+* **_K_**: maximum number of TUDA/STRM states (mandatory, with no default).
+* **_encodemodel_**: a Boolean value, if true the HMM is fit as an encoding model, if false it is fit as a decoding model (default is true).
 * **_parallel_trials_**: set to _true_ if the data is a collection of stimulus repetitions or trials; and _false_ for continuous data, or data where the trials are not consistent in terms of stimulus presentation of behavioural action. 
 * **_Nfeatures_**: it is possible to perform some preselection of the channels that will be fed into TUDA, based on their predictive power. This is useful when the number of channels is too large. This option indicates how many channels are going to be preselected (not to confuse with the features to be predicted). The default is not to do channel screening and include all in the model. 
 
-Once the TUDA model is trained, we can extract the decoding coefficients for each state using
+Once the model is trained, we can extract the decoding or encoding coefficients for each state using
 
     beta = tudabeta(tuda)
 
-Here, _beta_ is a (no. states by no. channels by no. predicted features) array of decoding coefficients.
+Here, _beta_ is a (no. states by no. channels by no. predicted features) array of decoding or encoding coefficients.
 
-Also, it is possible to recompute the state time courses (or apply the TUDA decoding models to a different data set), using a precomputed tuda model (obtained with _tudatrain_):
+Also, it is possible to recompute the state time courses (or apply the TUDA decoding models or STRM encoding models to a different data set), using a precomputed model (obtained with _tudatrain_):
 
     [Gamma,vpath] = tudadecode(X,Y,T,tuda)   
 
@@ -579,7 +584,7 @@ The output arguments are:
 * **_Gamma_**: a (no. of time points X no. of states) matrix containing the state time courses. Note that if the MAR order is higher than 0, _Gamma_ has less rows than _data_ because the first _order_ time points of each trial do not have an associated state time course estimation. 
 * **_vpath_**: a (no. of time points X 1) vector with the most likely sequence of states (referred to as Viterbi path). 
 
-Importantly, each state corresponds to a standard Bayesian regression model. That is, the response is treated as a continuous variable (i.e. the noise is assumed to be Gaussian-distributed). In practice, this means that the model is not optimally suited to decode a categorical variable. Exceptionally, given the correspondence between linear regression and linear discriminant analyses, a binary variable (e.g. a stimulus with two possible values) can be codified using -1 and +1 and used normally. If the stimulus is categorical and has more than two values, then the best option (currently) is to codify it using dummy variables; that is, using a (time by no. of categories) or (no. of trials by categories) matrix where we set to 1 to indicate if a time point or trial belongs to a category and 0 otherwise. The implementation of a logistic regression observational model in order to deal more naturally with categorical data is work in progress at the moment. 
+Importantly, each state corresponds to a standard Bayesian regression model. That is, the response is treated as a continuous variable (i.e. the noise is assumed to be Gaussian-distributed). In practice, this means that the TUDA model is not optimally suited to decode a categorical variable, for which we again recommend using the STRM model implementation as outlined in [Higgins et. al. (2022)](http://doi.org/10.1002/hbm.25835).
 
 ***
 ### <a name="tvpca"> Time-varying PCA models </a>
