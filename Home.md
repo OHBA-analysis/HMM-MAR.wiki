@@ -1,6 +1,5 @@
 UPDATING TO THE LATEST VERSION IS STRONGLY RECOMMENDED, DUE TO AN ERROR THAT WAS INTRODUCED AT THE END OF JANUARY 2021, AND CLANED AT THE END OF MARCH 2021.
 
-
 ## Introduction
 
 HMM-MAR (Hidden Markov Model - Multivariate Autoregressive) is a toolbox to segment multivariate time series into states that are characterised by their unique quasi-stationary spectral properties. In the context of neuroscience applications, it can be used on both resting and task data, and on different data modalities (EEG, MEG, LFP, fMRI, etc). Although when it started it had just the MAR and Gaussian model, it has nowadays grown to allow for other non-MAR state definitions (and it is too late to change the name now). Those include the Gaussian distribution, a (Wishart) distribution where the states describe time-delayed cross-correlation patterns (a sort of truncated Gaussian Process), a distribution representing decoding models (or GLM), etc (see references below). 
@@ -68,3 +67,6 @@ A version designed to model coherence in fMRI is presented in
 An HMM-based model to find dynamic decoding models, where the states define how, when and where the stimulus is encoded in the brain
 
 > Diego Vidaurre, Nicholas Myers, Mark Stokes, Anna C Nobre and Mark W. Woolrich (2018). [Temporally unconstrained decoding reveals consistent but time-varying stages of stimulus processing](https://academic.oup.com/cercor/article/29/2/863/5232535). **Cerebral Cortex**.
+
+And an extension of this which provides interpretable spatial and temporal maps of activity on single trials:
+> Cameron Higgins, Diego Vidaurre, Nils Kolling, Yunzhe Liu, Tim Behrens and Mark Woolrich (2022). [Spatiotemporally resolved multivariate pattern analysis for M/EEG](http://doi.org/10.1002/hbm.25835). **Human Brain Mapping*
