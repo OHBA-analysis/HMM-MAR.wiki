@@ -172,6 +172,13 @@ The structure _options_ has, or can have, the following fields:
 * **_plotGamma_**: use it display graphical progress during training. If 1, it shows a piece of the state courses; if 2, it shows a matrix representation of the state time courses and the across-trial average (default to 0, which does not show anything). 
 * **_verbose_**: whether to show algorithm progress (default to 1). 
 
+Note that, in the current implementation, the option _dropstates_ cannot be used when using stochastic learning. It is however possible to call _hmmprune()_ after the training to remove the unused states, if _dropstates_ wasn't (or couldn't be) used. 
+
+    [hmm, Gamma, Xi] = hmmprune (hmm, Gamma, Xi, threshold)
+
+Where threshold indicates the minimum fractional occupancy for a state to be kept (default value to 1). Xi is also an optional argument. 
+
+
 ***
 ### <a name="inputs"></a> Format of the inputs
 
