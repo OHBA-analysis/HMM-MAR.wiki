@@ -162,7 +162,6 @@ The structure _options_ has, or can have, the following fields:
 * **_inittype_**: "hmmmar" for HMM-MAR initialisation, "sequential" for an initialisation where trials or segments start on state 1 and progress in sequence towards state _K_, or "random" for random initialisation. (default to "hmmmar").
 * **_initrep_**: number of repetitions of the initialisation algorithm, out of which the best will be used as a starting point for the variational inference (default to 5). 
 * **_initcyc_**: maximum number of optimisation cycles in the initialisation algorithm, per repetition (default is 25).
-* **_repetitions_**: The variational inference algorithm is not guaranteed to find the global best solution; a potential solution to skip local minima is to run the algorithm more than once by specifying _repetitions_ higher than 1 and keep the one with the best free energy (default to 1). 
 * **_Gamma_**: initial estimate for the states probabilities; if provided the initialisation procedure will not be run (optional)
 * **_hmm_**: initial estimate for the HMM-MAR structure; this is typically used as a warm restart using the output of a previous run as a starting point. 
 * **_updateGamma_**: If 0, the posterior state probabilities are left fixed to the initial value, which needs to be specified by parameter _Gamma_ (default to 1). 
@@ -678,16 +677,18 @@ The only output argument, _ pvalues_, is a vector with one p-value per time poin
 
 The HMM variational inference iteratively estimates the state distributions and the state time courses from data. When the data set is very large, estimating the state time courses (which can be parallelizable across trials but requires sequential computations within each trial) can take a significant amount of time. Likewise, the estimation of the state distributions needs to have the entire data set in memory, which in turn can take a significant amount of space in memory and can potentially lead to time-consuming memory swapping. For this case, an alternative [stochastic inference scheme](https://www.sciencedirect.com/science/article/pii/S1053811917305487) is included in the toolbox. Details apart, this is based on taking subsets or batches of subjects at each iteration instead of the entire data set.  Stochastic inference will be run when the parameter _options.BIGNbatch_ is specified. This parameter indicates the amount of subject in each batch. A very small number (e.g. 1) will lead to very noise but quick and memory-cheap estimations at each iteration. A higher number (approaching the total number of subjects) will resemble the non-stochastic inference. In practice, a small but not too small number will provide good solutions at a cheap cost. For example, for the HCP resting-state fMRI data set, which has up to 1000 subjects, we found 50 to be a good trade-off. For the MEG data set, with ~50 subjects, we used _options.BIGNbatch=5_. (More details about the algorithm and the experiments are provided in the NeuroImage paper). 
 
-Another relevant aspect is the initialisation. The initialisation for the stochastic inference method is implemented by running the standard inference on subsets of subjects, and combine all runs (see the paper for more details). Importantly, when stochastic inference is used, the parameters _cyc_, _tol_, _inittype_, _initrep_ and _initcyc_ refer only to this initialisation step. The size of these subsets of subjects on which we build the initial model is specified by the parameter _BIGNinitbatch_. 
+Another relevant aspect is the initialisation. The initialisation for the stochastic inference method is implemented by running the standard inference on subsets of subjects, and combine all runs (see the paper for more details). Importantly, when stochastic inference is used, the parameters _tol_, _inittype_, _initrep_ and _initcyc_ refer only to this initialisation step. The size of these subsets of subjects on which we build the initial model is specified by the parameter _BIGNinitbatch_. 
 
 Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most relevant parameters, there are other parameters which have a modest impact in the inference. 
 
 * **_BIGcyc_**: maximum number of variational inference cycles. The algorithm with stop earlier if _BIGtol_ is reached. (Default to 1000).
+* **_BIGinitcyc_**: The solution is initialised in batches, each with using the standard HMM inference. _BIGinitcyc_ (and not _options.cyc_) tells how many iterations do these inferences run.
 * **_BIGtol_**: minimum relative decrement of free energy (in comparison to the total decrement during the run) for convergence to be considered (default to 1E-5). See also _BIGundertol_tostop_. 
 * **_BIGmincyc_**: minimum number of inference cycles to run, considering that the estimations in the first iterations can be quite noisy (default 10).  
 * **_BIGundertol_tostop_**:  number of inference steps with free energy decrements under _options.BIGtol_ for the algorithm to stop (default 5). 
 * **_BIGcycnobetter_tostop_**: number of iterations without improvement before stopping, given that stochastic inference can have occasional no improvements in the free energy (default 20).
 * **_BIGinitrep_**: number of stochastic initialisations, of which the best will be chosen (default 1). 
+* **_repetitions_**: If _repetitions_ is higher than 1, it will run the training (after initialisation) and keep the run with the best free energy (default to 1). 
 * **_BIGforgetrate_** and **_BIGdelay_** define the learning rate function (see paper for details). Defaults are to 0.9 and 1.0. 
 * **_BIGbase_weights_**: The use of this parameter is designed to promote a democratic sampling of the subjects (see paper). The smaller, the more frequently-sampled subjects are discouraged to be sampled again; a value of 1 indicates standard (unbiased) sampling (default 0.9). 
 * **_BIGcomputeGamma_**: If 1, a non-stochastic estimation of _Gamma_ will be provided at the last iteration (default to 1).
@@ -695,6 +696,8 @@ Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most rele
 * **_BIGverbose_**: whether to show progress in the stochastic inference (default to 1). 
 
 Importantly, if stochastic inference is to be used, the inputs (both _data_ and _T_; see above) must be specified as a cell, with one element per subject. That is, data{1} will be a matrix with the data for subject 1, and T{1} will contain a vector with the trial lengths for subject 1 (or just _length(data{1})_ if this is continuous data with no breaks). 
+
+Also note that _options.cyc_ does not have any functionality if stochastic learning is used
 
 ***
 ### <a name="semi"></a> Semisupervised estimation
