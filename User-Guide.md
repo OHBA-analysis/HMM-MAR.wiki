@@ -697,8 +697,6 @@ Although _options.BIGNbatch_ (and secondarily _BIGNinitbatch_) are the most rele
 
 Importantly, if stochastic inference is to be used, the inputs (both _data_ and _T_; see above) must be specified as a cell, with one element per subject. That is, data{1} will be a matrix with the data for subject 1, and T{1} will contain a vector with the trial lengths for subject 1 (or just _length(data{1})_ if this is continuous data with no breaks). 
 
-Also note that _options.cyc_ does not have any functionality if stochastic learning is used
-
 ***
 ### <a name="semi"></a> Semisupervised estimation
 
