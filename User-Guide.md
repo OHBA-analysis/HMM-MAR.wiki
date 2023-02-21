@@ -1,5 +1,3 @@
-UPDATING TO THE LATEST VERSION IS STRONGLY RECOMMENDED, DUE TO AN ERROR THAT WAS INTRODUCED AT THE END OF JANUARY 2021, AND CLEANED AT THE END OF MARCH 2021.
-
 This page contains the manual of how to use the toolbox, divided in sections: 
 
 - [General guidelines](#guide)
